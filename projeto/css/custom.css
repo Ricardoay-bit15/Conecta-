@@ -139,3 +139,34 @@ body.dark-theme .table th {
 body.dark-theme .table td {
   color: #d1d1d1;
 }
+
+/* Adicionando estilos para o modo escuro */
+body.dark-theme {
+  background-color: #121212; /* Fundo escuro */
+  color: #ffffff; /* Texto claro */
+}
+
+body.dark-theme a {
+  color: #1e90ff; /* Links em azul claro */
+}
+
+body.dark-theme .navbar {
+  background-color: #1e2537; /* Fundo da navbar no modo escuro */
+}
+
+body.dark-theme .btn {
+  background-color: #158ecc; /* Botões no modo escuro */
+  color: #ffffff;
+}
+
+body.dark-theme .btn:hover {
+  background-color: #11adb5; /* Hover dos botões no modo escuro */
+}
+
+body.dark-theme .text-primary {
+  color: #11adb5 !important; /* Ajuste para textos primários */
+}
+
+body.dark-theme .bg-primary {
+  background-color: #11adb5 !important; /* Ajuste para fundos primários */
+}
