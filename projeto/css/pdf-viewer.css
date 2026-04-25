@@ -1,0 +1,20 @@
+/* Styles for PDF Viewer */
+.resource-card {
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 15px;
+  margin: 10px;
+  text-align: center;
+  background-color: #f9f9f9;
+}
+.resource-card h5 {
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+.resource-card p {
+  font-size: 0.9rem;
+  color: #666;
+}
+.resource-card .btn {
+  margin-top: 10px;
+}
