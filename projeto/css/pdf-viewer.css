@@ -18,3 +18,8 @@
 .resource-card .btn {
   margin-top: 10px;
 }
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
