@@ -108,3 +108,18 @@ const library = document.getElementById("div-library");
 library.addEventListener("click", function (event) {
   window.location.href = "resources.html";
 });
+
+const aboutUs = document.getElementById("div-about_us");
+aboutUs.addEventListener("click", function (event) {
+  window.location.href = "about.html";
+});
+
+const courses = document.getElementById("div-courses");
+courses.addEventListener("click", function (event) {
+  window.location.href = "courses.html";
+});
+
+const register = document.getElementById("div-register");
+register.addEventListener("click", function (event) {
+  window.location.href = "contact.html";
+});
