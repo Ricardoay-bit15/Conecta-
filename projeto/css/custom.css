@@ -170,3 +170,196 @@ body.dark-theme .text-primary {
 body.dark-theme .bg-primary {
   background-color: #11adb5 !important; /* Ajuste para fundos primários */
 }
+
+/* ===== Estilos para Página de Cursos ===== */
+
+/* Cursor pointer */
+.cursor-pointer {
+  cursor: pointer;
+}
+
+/* Featured Card */
+.featured-card {
+  transition: all 0.3s ease;
+}
+
+.featured-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Module Card */
+.module-card {
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.module-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 1.5rem 2.5rem rgba(0, 0, 0, 0.2) !important;
+}
+
+.module-card:hover .btn {
+  transform: scale(1.05);
+}
+
+/* Sidebar */
+.module-sidebar {
+  max-height: calc(100vh - 250px);
+  overflow-y: auto;
+}
+
+.module-sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.module-sidebar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.module-sidebar::-webkit-scrollbar-thumb {
+  background: #06bbcc;
+  border-radius: 3px;
+}
+
+.module-sidebar::-webkit-scrollbar-thumb:hover {
+  background: #049ba5;
+}
+
+/* Submodule List Items */
+.submodule-item {
+  padding: 0.75rem 1rem !important;
+  border-left: 4px solid transparent !important;
+  transition: all 0.2s ease !important;
+}
+
+.submodule-item:hover {
+  background-color: #f0f8ff !important;
+  border-left-color: #06bbcc !important;
+}
+
+.submodule-item.active {
+  background-color: #f0fbfc !important;
+  border-left-color: #06bbcc !important;
+  font-weight: 600;
+}
+
+.submodule-item.active i {
+  color: #06bbcc !important;
+}
+
+/* Main Content Card */
+.main-content-card {
+  animation: fadeInUp 0.4s ease;
+}
+
+/* Animações */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Video Container */
+.ratio-16x9 {
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+/* PDF Buttons */
+.btn-outline-primary {
+  transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+  transform: translateY(-2px);
+}
+
+.btn-outline-info {
+  color: #17a2b8;
+  border-color: #17a2b8;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-info:hover {
+  background-color: #17a2b8;
+  border-color: #17a2b8;
+  transform: translateY(-2px);
+}
+
+/* Alert Recomendado */
+.alert {
+  animation: slideInDown 0.3s ease;
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Badge */
+.badge {
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .module-sidebar {
+    max-height: 300px;
+    margin-bottom: 2rem;
+    order: 2;
+  }
+
+  .main-content-card {
+    order: 1;
+  }
+
+  .featured-card .card-body {
+    padding: 2rem 1.5rem !important;
+  }
+
+  .featured-card h3 {
+    font-size: 1.5rem;
+  }
+
+  .featured-card p {
+    font-size: 0.9rem;
+  }
+
+  .btn-lg {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.95rem;
+  }
+}
+
+/* Scrollbar melhorado para Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #06bbcc #f1f1f1;
+}
