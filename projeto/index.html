@@ -75,7 +75,7 @@
     <!-- Spinner Start -->
     <div
       id="spinner"
-      class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center"
+      class="bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center"
     >
       <div
         class="spinner-border text-primary"
@@ -130,20 +130,6 @@
         <button id="theme-toggle" class="btn btn-outline-dark ms-3">🌙</button>
       </div>
     </nav>
-
-    <!-- Adicionando botão de alternância de tema na navbar -->
-    <script>
-      // Alternância de tema escuro
-      const themeToggle = document.getElementById("theme-toggle");
-      themeToggle.addEventListener("click", () => {
-        document.body.classList.toggle("dark-theme");
-        if (document.body.classList.contains("dark-theme")) {
-          themeToggle.textContent = "☀️";
-        } else {
-          themeToggle.textContent = "🌙";
-        }
-      });
-    </script>
 
     <!-- Navbar End -->
 
@@ -374,7 +360,7 @@
         </div>
         <div class="row g-4">
           <div class="col-md-6 col-lg-4">
-            <div class="bg-light p-4 rounded text-center">
+            <div class="bg-light p-4">
               <h5 class="text-primary">O aparelho e a conexão</h5>
               <p>
                 Aprenda a como usar seu celular, acessar a internet e se
@@ -383,7 +369,7 @@
             </div>
           </div>
           <div class="col-md-6 col-lg-4">
-            <div class="bg-light p-4 rounded text-center">
+            <div class="bg-light p-4">
               <h5 class="text-primary">Comunicação e Navegação</h5>
               <p>
                 Descubra como se comunicar online, navegar em redes sociais e
@@ -392,7 +378,7 @@
             </div>
           </div>
           <div class="col-md-6 col-lg-4">
-            <div class="bg-light p-4 rounded text-center">
+            <div class="bg-light p-4">
               <h5 class="text-primary">Segurança e Serviços</h5>
               <p>
                 Aprenda a proteger suas informações pessoais e financeiras no

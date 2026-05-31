@@ -48,7 +48,7 @@
     <!-- Spinner Start -->
     <div
       id="spinner"
-      class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center"
+      class="bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center"
     >
       <div
         class="spinner-border text-primary"
@@ -325,8 +325,8 @@
         <div class="row g-5">
           <div class="col-lg-3 col-md-6">
             <h4 class="text-white mb-3">Quick Link</h4>
-            <a class="btn btn-link" href="">About Us</a>
-            <a class="btn btn-link" href="">Contact Us</a>
+            <a class="btn btn-link" href="about.html">About Us</a>
+            <a class="btn btn-link" href="contact.html">Contact Us</a>
             <a class="btn btn-link" href="">Privacy Policy</a>
             <a class="btn btn-link" href="">Terms & Condition</a>
             <a class="btn btn-link" href="">FAQs & Help</a>
@@ -897,12 +897,7 @@
           li.innerHTML = `
             <button
               class="list-group-item list-group-item-action border-0 text-start submodule-item ${currentSubmoduleId === submodule.id ? "active" : ""}"
-              onclick="selectSubmodule('${moduleId}', '${submodule.id}')"
-              style="animation: slideInLeft 0.3s ease forwards; animation-delay: ${index * 0.05}s; opacity: 0"
-            >
-              <div class="d-flex justify-content-between align-items-center">
-                <span>${submodule.title}</span>
-                <i class="fa fa-play-circle ${currentSubmoduleId === submodule.id ? "text-primary" : "text-muted"}"></i>
+              onclick="selectSubmodule('${moduleId}', '${submodule.id}', event)"
               </div>
             </button>
           `;
@@ -954,14 +949,17 @@
       }
 
       // Selecionar sub-módulo
-      function selectSubmodule(moduleId, submoduleId) {
+      function selectSubmodule(moduleId, submoduleId, event) {
         currentSubmoduleId = submoduleId;
 
         // Atualizar estado visual
         document.querySelectorAll(".submodule-item").forEach((item) => {
           item.classList.remove("active");
         });
-        event.target.closest(".submodule-item").classList.add("active");
+
+        if (event && event.target) {
+          event.target.closest(".submodule-item").classList.add("active");
+        }
 
         // Carregar conteúdo
         loadSubmoduleContent(moduleId, submoduleId);

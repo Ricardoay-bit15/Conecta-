@@ -167,8 +167,9 @@ body.dark-theme .text-primary {
   color: #11adb5 !important; /* Ajuste para textos primários */
 }
 
-body.dark-theme .bg-primary {
-  background-color: #11adb5 !important; /* Ajuste para fundos primários */
+body.dark-theme .bg-light {
+  background-color: #1e2537 !important; /* Ajuste para fundos primários */
+  color: #ffffff !important; /* Garantir contraste */
 }
 
 /* ===== Estilos para Página de Cursos ===== */

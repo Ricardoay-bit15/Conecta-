@@ -4,8 +4,9 @@
   // Spinner
   var spinner = function () {
     setTimeout(function () {
-      if ($("#spinner").length > 0) {
-        $("#spinner").removeClass("show");
+      var spinnerEl = document.getElementById("spinner");
+      if (spinnerEl) {
+        spinnerEl.classList.remove("show");
       }
     }, 1);
   };
@@ -101,25 +102,49 @@
 })(jQuery);
 
 document.addEventListener("DOMContentLoaded", function () {
-  // Carregar recursos PDF
-  loadPDFResources();
-});
-const library = document.getElementById("div-library");
-library.addEventListener("click", function (event) {
-  window.location.href = "resources.html";
+  // Carregar recursos PDF apenas se a função existir
+  if (typeof loadPDFResources === "function") {
+    loadPDFResources();
+  }
+
+  const library = document.getElementById("div-library");
+  if (library) {
+    library.addEventListener("click", function () {
+      window.location.href = "resources.html";
+    });
+  }
+
+  const aboutUs = document.getElementById("div-about_us");
+  if (aboutUs) {
+    aboutUs.addEventListener("click", function () {
+      window.location.href = "about.html";
+    });
+  }
+
+  const courses = document.getElementById("div-courses");
+  if (courses) {
+    courses.addEventListener("click", function () {
+      window.location.href = "courses.html";
+    });
+  }
+
+  const register = document.getElementById("div-register");
+  if (register) {
+    register.addEventListener("click", function () {
+      window.location.href = "contact.html";
+    });
+  }
 });
 
-const aboutUs = document.getElementById("div-about_us");
-aboutUs.addEventListener("click", function (event) {
-  window.location.href = "about.html";
-});
-
-const courses = document.getElementById("div-courses");
-courses.addEventListener("click", function (event) {
-  window.location.href = "courses.html";
-});
-
-const register = document.getElementById("div-register");
-register.addEventListener("click", function (event) {
-  window.location.href = "contact.html";
-});
+//alternacia de tema
+const themeToggle = document.getElementById("theme-toggle");
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark-theme");
+    if (document.body.classList.contains("dark-theme")) {
+      themeToggle.textContent = "☀️";
+    } else {
+      themeToggle.textContent = "🌙";
+    }
+  });
+}
