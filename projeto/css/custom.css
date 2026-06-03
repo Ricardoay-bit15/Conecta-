@@ -163,13 +163,48 @@ body.dark-theme .btn:hover {
   background-color: #11adb5; /* Hover dos botões no modo escuro */
 }
 
-body.dark-theme .text-primary {
-  color: #11adb5 !important; /* Ajuste para textos primários */
+body.dark-theme .form-floating > label {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+body.dark-theme .form-floating > .form-control {
+  background-color: #1e2537 !important;
+  border-color: #3a3f4a !important;
+  color: #ffffff !important;
+}
+
+body.dark-theme .form-floating > .form-control:focus {
+  background-color: #1e2537 !important;
+  border-color: var(--secondary-color) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 0 0.2rem rgba(21, 142, 204, 0.25) !important;
+}
+
+body.dark-theme .form-floating > .form-control:focus ~ label,
+body.dark-theme .form-floating > .form-control:not(:placeholder-shown) ~ label {
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+body.dark-theme .form-floating > .form-control::placeholder {
+  color: transparent !important;
+}
+
+body.dark-theme .text-primary,
+body.dark-theme .text-primary * {
+  color: var(--primary-color) !important;
 }
 
 body.dark-theme .bg-light {
   background-color: #1e2537 !important; /* Ajuste para fundos primários */
   color: #ffffff !important; /* Garantir contraste */
+}
+
+body.dark-theme .mb-5 {
+  color: #ffffff !important; /* Garantir que o título do curso seja legível no modo escuro */
+}
+
+body.dark-theme .section-title {
+  color: var(--accent-color) !important; /* Ajuste para títulos de seção */
 }
 
 /* ===== Estilos para Página de Cursos ===== */
