@@ -722,15 +722,32 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 });
 
+const about_us = document.getElementById("div-about_us");
+if (about_us) {
+  about_us.addEventListener("click", function () {
+    window.location.href = "about.html";
+  });
+}
+
+const courses = document.getElementById("div-courses");
+if (courses) {
+  courses.addEventListener("click", function () {
+    window.location.href = "courses.html";
+  });
+}
 // alternância de tema
 const themeToggle = document.getElementById("theme-toggle");
 if (themeToggle) {
   themeToggle.addEventListener("click", () => {
     document.body.classList.toggle("dark-theme");
     if (document.body.classList.contains("dark-theme")) {
-      themeToggle.textContent = "🌙";
+      themeToggle.innerHTML = '<i data-lucide="sun"></i>';
+      lucide.createIcons();
     } else {
-      themeToggle.textContent = "☀️";
+      themeToggle.innerHTML = '<i data-lucide="moon"></i>';
+      lucide.createIcons();
     }
   });
 }
+
+lucide.createIcons();

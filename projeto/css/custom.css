@@ -5,6 +5,11 @@
   --dark-color: #1e2537;
 }
 
+* {
+  transition: all 0.3s ease;
+  font-family: "Poppins", sans-serif;
+}
+
 .text-primary {
   color: var(--primary-color) !important;
 }
@@ -21,6 +26,18 @@
 .btn-primary:hover {
   background-color: var(--secondary-color) !important;
   border-color: var(--secondary-color) !important;
+}
+
+.btn-outline-dark {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+  padding: 0.375rem 0.75rem;
+  transition: all 0.3s ease;
+  display: inline-block;
+  margin-top: 0.5rem;
+  margin-right: 2.5rem;
+  margin-bottom: 0.5rem;
+  border-radius: 25rem;
 }
 
 /* Tema escuro */
@@ -398,4 +415,18 @@ body.dark-theme .section-title {
 * {
   scrollbar-width: thin;
   scrollbar-color: #06bbcc #f1f1f1;
+}
+
+svg {
+  width: 24px;
+  height: 24px;
+  display: inline-block;
+}
+
+.btn.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
 }
