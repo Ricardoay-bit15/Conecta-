@@ -34,6 +34,7 @@
       {
         id: "email",
         name: "Criando seu Email",
+        category: "comunicacao",
         description:
           "Aprenda a criar, gerenciar e usar seu email com segurança",
         icon: "📧",
@@ -41,8 +42,8 @@
           {
             id: "email-intro",
             title: "O que é Email e para que serve?",
-            videoUrl: "https://www.youtube.com/embed/U3qgEPgI0bo",
-            videoCredit: "Crédito: Canal do YouTube",
+            videoUrl: "https://www.youtube.com/embed/71l14mCZs_A",
+            videoCredit: "Crédito: Link Nacional",
             pdfUrl: "documents/04_criando_seu_email.pdf",
             featured: true,
           },
@@ -65,6 +66,7 @@
       {
         id: "redes",
         name: "Redes Sociais",
+        category: "comunicacao",
         description:
           "Entenda e use as principais redes sociais de forma segura",
         icon: "📱",
@@ -95,6 +97,7 @@
       {
         id: "seguranca",
         name: "Segurança Online",
+        category: "seguranca",
         description: "Proteja-se na internet e evite fraudes e golpes",
         icon: "🔒",
         submodules: [
@@ -124,6 +127,7 @@
       {
         id: "celular",
         name: "Fundamentos do Celular",
+        category: "aparelho",
         description:
           "Aprenda o básico de como usar um celular e suas principais funções",
         icon: "📱",
@@ -155,6 +159,7 @@
       {
         id: "fotos",
         name: "Fotos e Vídeos",
+        category: "aparelho",
         description:
           "Aprenda a capturar, editar e organizar suas fotos e vídeos",
         icon: "📷",
@@ -186,6 +191,7 @@
       {
         id: "whatsapp",
         name: "WhatsApp Iniciante",
+        category: "comunicacao",
         description:
           "Comece do zero com WhatsApp e aprenda a se comunicar facilmente",
         icon: "💬",
@@ -217,6 +223,7 @@
       {
         id: "internet",
         name: "Navegação na Internet",
+        category: "aparelho",
         description:
           "Aprenda a navegar com segurança e encontrar tudo que precisa na web",
         icon: "🌐",
@@ -248,6 +255,7 @@
       {
         id: "curriculo",
         name: "Currículo Online",
+        category: "seguranca",
         description:
           "Crie e compartilhe seu currículo profissional na internet",
         icon: "📝",
@@ -279,6 +287,7 @@
       {
         id: "linkedin",
         name: "LinkedIn Iniciante",
+        category: "seguranca",
         description:
           "Conheça e domine a rede profissional mais importante do mundo",
         icon: "💼",
@@ -310,6 +319,7 @@
       {
         id: "excel",
         name: "Excel e Planilhas",
+        category: "seguranca",
         description:
           "Aprenda a criar e trabalhar com planilhas eletrônicas de forma eficiente",
         icon: "📊",
@@ -341,6 +351,7 @@
       {
         id: "governo",
         name: "Governo Digital",
+        category: "seguranca",
         description:
           "Acesse serviços públicos e documentos pelo computador de forma segura",
         icon: "🏛️",
@@ -372,6 +383,7 @@
       {
         id: "banco",
         name: "Banco Digital e PIX",
+        category: "seguranca",
         description:
           "Aprenda a usar banco digital e PIX para suas transferências",
         icon: "🏦",
@@ -403,20 +415,55 @@
     ],
   };
 
+  // Categorias das seções de módulos
+  const categories = [
+    {
+      id: "aparelho",
+      title: "O Aparelho e a Conexão",
+      description:
+        "Aprenda a como usar seu celular, acessar a internet e se conectar com o mundo digital.",
+    },
+    {
+      id: "comunicacao",
+      title: "Comunicação e Redes Sociais",
+      description:
+        "Descubra como se comunicar online, navegar em redes sociais e usar aplicativos de mensagens.",
+    },
+    {
+      id: "seguranca",
+      title: "Segurança e Serviços",
+      description:
+        "Aprenda a proteger suas informações pessoais e financeiras no ambiente digital.",
+    },
+  ];
+
   let currentModuleId = null;
   let currentSubmoduleId = null;
 
-  // Renderizar lista de módulos
+  // Renderizar lista de módulos agrupados por categoria
   function renderModulesList() {
-    const grid = document.getElementById("modules-grid");
-    grid.innerHTML = "";
+    const container = document.getElementById("modules-sections-container");
+    if (!container) return;
+    container.innerHTML = "";
 
-    coursesData.modules.forEach((module, index) => {
-      const delay = (index * 0.1 + 0.3).toFixed(1);
-      const card = document.createElement("div");
-      card.className = "col-lg-4 col-md-6 wow fadeInUp";
-      card.setAttribute("data-wow-delay", `${delay}s`);
-      card.innerHTML = `
+    let delayIndex = 0;
+
+    categories.forEach((cat) => {
+      const modulesInCategory = coursesData.modules.filter(
+        (m) => m.category === cat.id,
+      );
+      if (modulesInCategory.length === 0) return;
+
+      const section = document.createElement("div");
+      section.id = `category-${cat.id}`;
+      section.className = "category-section mb-5";
+
+      let cardsHtml = "";
+      modulesInCategory.forEach((module) => {
+        const delay = (delayIndex * 0.1 + 0.1).toFixed(1);
+        delayIndex++;
+        cardsHtml += `
+          <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="${delay}s">
             <div class="card border-0 shadow-sm h-100 cursor-pointer module-card" onclick="openModule('${module.id}')">
               <div class="card-body p-4 text-center">
                 <div style="font-size: 3rem; margin-bottom: 1rem">${module.icon}</div>
@@ -427,11 +474,56 @@
                 </button>
               </div>
             </div>
+          </div>
+        `;
+      });
+
+      section.innerHTML = `
+        <div class="text-center mb-5 wow fadeInUp" data-wow-delay="0.1s">
+          <h6 class="section-title bg-white text-center text-primary px-3">
+            Módulos
+          </h6>
+          <h1 class="mb-3">${cat.title}</h1>
+          <p class="text-muted mb-0">${cat.description}</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+          ${cardsHtml}
+        </div>
+      `;
+
+      container.appendChild(section);
+    });
+
+    // Reiniciar WOW animation
+    new WOW().init();
+  }
+
+  // Renderizar cursos populares (3 primeiros módulos) na página inicial
+  function renderPopularCourses() {
+    const grid = document.getElementById("popular-courses-grid");
+    if (!grid) return;
+    grid.innerHTML = "";
+
+    coursesData.modules.slice(0, 3).forEach((module, index) => {
+      const delay = (index * 0.2 + 0.1).toFixed(1);
+      const card = document.createElement("div");
+      card.className = "col-lg-4 col-md-6 wow fadeInUp";
+      card.setAttribute("data-wow-delay", `${delay}s`);
+      card.innerHTML = `
+            <div class="card border-0 shadow-sm h-100 cursor-pointer module-card" onclick="window.location.href='courses.html#category-${module.category}'">
+              <div class="card-body p-4 text-center">
+                <div style="font-size: 3rem; margin-bottom: 1rem">${module.icon}</div>
+                <h5 class="card-title mb-2">${module.name}</h5>
+                <p class="card-text text-muted small mb-3">${module.description}</p>
+                <button class="btn btn-primary btn-sm">
+                  Ver Curso <i class="fa fa-arrow-right ms-1"></i>
+                </button>
+              </div>
+            </div>
           `;
       grid.appendChild(card);
     });
 
-    // Reiniciar WOW animation
     new WOW().init();
   }
 
@@ -578,15 +670,18 @@
 
   // Renderizar card recomendado
   function renderFeaturedCard() {
+    const titleEl = document.getElementById("featured-title");
+    const descEl = document.getElementById("featured-description");
+    if (!titleEl || !descEl) return;
+
     const featured = coursesData.featured;
     const module = coursesData.modules.find((m) => m.id === featured.moduleId);
     const submodule = module.submodules.find(
       (s) => s.id === featured.submoduleId,
     );
 
-    document.getElementById("featured-title").textContent = submodule.title;
-    document.getElementById("featured-description").textContent =
-      module.description;
+    titleEl.textContent = submodule.title;
+    descEl.textContent = module.description;
   }
 
   // Expose page actions for inline onclick handlers
@@ -599,6 +694,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     renderFeaturedCard();
     renderModulesList();
+    renderPopularCourses();
   });
 
   // Auto-initialize on DOMContentLoaded if we're on courses page

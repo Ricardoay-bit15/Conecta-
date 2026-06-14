@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Conecta+ | Bem-vindo</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta
+      content="Plataforma de inclusão digital para adultos com baixa letragem digital."
+      name="description"
+    />
+
+    <!-- Favicon -->
+    <link href="img/tech.png" rel="icon" />
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Nunito:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icon Font Stylesheet -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/custom.css" class="css" />
+
+    <style>
+      :root {
+        --primary-color: #1b5ceb;
+        --secondary-color: #158ecc;
+        --accent-color: #11adb5;
+        --dark-color: #1e2537;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "poopins", sans-serif;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 1.25rem;
+        position: relative;
+        overflow-x: hidden;
+        background-color: #ffffff;
+        background-image:
+          radial-gradient(
+            circle at 12% 18%,
+            rgba(27, 92, 235, 0.16),
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 88% 82%,
+            rgba(17, 173, 181, 0.14),
+            transparent 45%
+          );
+      }
+      button {
+        position: fixed;
+        top: 1rem;
+        right: 1rem;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        border: 1px solid #e7ecf5;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 6px 18px rgba(30, 37, 55, 0.08);
+        transition: all 0.3s ease;
+        z-index: 10;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="welcome-card">
+      <div class="welcome-icon">
+        <i class="fa fa-book"></i>
+      </div>
+
+      <h1 class="welcome-title">Conecta<span>+</span></h1>
+      <p class="welcome-tagline">Conectando você ao futuro</p>
+      <button id="theme-toggle" class="btn btn-outline-dark ms-3">
+        <i data-lucide="moon"></i>
+      </button>
+
+      <p class="welcome-text">
+        Aprenda no seu ritmo, sem pressa e sem julgamento. A tecnologia está
+        aqui para facilitar sua vida — e nós vamos te guiar em cada passo dessa
+        jornada.
+      </p>
+
+      <div class="welcome-features">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fa fa-wifi"></i>
+          </div>
+          <p>Internet sem mistérios</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fa fa-heart"></i>
+          </div>
+          <p>Conecte-se com quem ama</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fa fa-seedling"></i>
+          </div>
+          <p>Aprenda sem pressa</p>
+        </div>
+      </div>
+
+      <a href="index.html" class="welcome-cta">
+        Começar minha jornada <i class="fa fa-arrow-right"></i>
+      </a>
+    </div>
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+  </body>
+</html>

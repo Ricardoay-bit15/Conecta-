@@ -180,6 +180,29 @@ body.dark-theme .btn:hover {
   background-color: #11adb5; /* Hover dos botões no modo escuro */
 }
 
+/* Links Rápidos (btn-link) não devem virar blocos sólidos no modo escuro */
+body.dark-theme .btn-link {
+  background-color: transparent !important;
+  color: var(--accent-color) !important;
+  border: none !important;
+  padding-left: 0;
+  text-align: left;
+}
+
+body.dark-theme .btn-link:hover {
+  color: var(--secondary-color) !important;
+  text-decoration: underline;
+  transform: translateX(4px);
+}
+
+/* Layout minimalista para a lista de Links Rápidos no rodapé */
+.footer .btn-link {
+  display: block;
+  width: fit-content;
+  padding: 0.25rem 0;
+  text-decoration: none;
+}
+
 body.dark-theme .form-floating > label {
   color: rgba(255, 255, 255, 0.85) !important;
 }
@@ -222,6 +245,72 @@ body.dark-theme .mb-5 {
 
 body.dark-theme .section-title {
   color: var(--accent-color) !important; /* Ajuste para títulos de seção */
+}
+
+/* ===== Section Title: estilo minimalista =====
+   Remove o bloco branco/linhas laterais do template e usa
+   um rótulo de seção com uma linha de destaque abaixo. */
+.section-title,
+h6.section-title {
+  background: transparent !important;
+  display: block;
+  width: 100%;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 0 !important;
+}
+
+.section-title.text-center,
+h6.section-title.text-center {
+  text-align: center;
+}
+
+.section-title.text-start,
+h6.section-title.text-start {
+  text-align: left;
+}
+
+.section-title::before,
+h6.section-title::before {
+  content: none !important;
+  display: none !important;
+}
+
+.section-title.text-center::after,
+h6.section-title.text-center::after {
+  content: "" !important;
+  position: static !important;
+  width: 120px !important;
+  height: 4px !important;
+  background: #158ecc !important;
+  display: block !important;
+  margin: 10px auto 0 auto !important;
+  transform: none !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+}
+
+.section-title.text-start::after,
+h6.section-title.text-start::after {
+  content: "" !important;
+  position: static !important;
+  width: 120px !important;
+  height: 4px !important;
+  background: #158ecc !important;
+  display: block !important;
+  margin: 10px 0 0 0 !important;
+  transform: none !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+}
+
+body.dark-theme .section-title::after,
+body.dark-theme h6.section-title::after {
+  background: var(--accent-color) !important;
 }
 
 /* ===== Estilos para Página de Cursos ===== */
@@ -429,4 +518,168 @@ svg {
   gap: 0.5rem;
   margin-top: 0.5rem;
   margin-bottom: 0.5rem;
+}
+.welcome-card {
+  width: 100%;
+  max-width: 620px;
+  text-align: center;
+  animation: fadeInUp 0.7s ease both;
+}
+
+.welcome-icon {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 1.75rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    135deg,
+    var(--primary-color),
+    var(--accent-color)
+  );
+  box-shadow: 0 12px 30px rgba(27, 92, 235, 0.28);
+  animation: floatIcon 4s ease-in-out infinite;
+}
+
+.welcome-icon i {
+  font-size: 2.4rem;
+  color: #ffffff;
+}
+
+.welcome-title {
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+  font-size: 3rem;
+  color: var(--dark-color);
+  letter-spacing: -1px;
+  margin-bottom: 0.5rem;
+}
+
+.welcome-title span {
+  color: var(--primary-color);
+}
+
+.welcome-tagline {
+  font-family: "Nunito", sans-serif;
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--primary-color);
+  margin-bottom: 1.5rem;
+}
+
+.welcome-text {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #5a6478;
+  max-width: 520px;
+  margin: 0 auto 2.5rem;
+}
+
+.welcome-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.feature-card {
+  background: #ffffff;
+  border: 1px solid #e7ecf5;
+  border-radius: 1rem;
+  padding: 1.75rem 1rem;
+  box-shadow: 0 6px 20px rgba(30, 37, 55, 0.05);
+}
+
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 0.9rem;
+  border-radius: 50%;
+  background: #eaf1ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feature-icon i {
+  font-size: 1.3rem;
+  color: var(--primary-color);
+}
+
+.feature-card p {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--dark-color);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.welcome-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 2.25rem;
+  border-radius: 0.85rem;
+  border: none;
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-family: "Heebo", sans-serif;
+  color: #ffffff;
+  text-decoration: none;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+  box-shadow: 0 10px 25px rgba(27, 92, 235, 0.25);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.welcome-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(27, 92, 235, 0.35);
+  color: #ffffff;
+}
+
+.welcome-cta i {
+  transition: transform 0.25s ease;
+}
+
+.welcome-cta:hover i {
+  transform: translateX(4px);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatIcon {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (max-width: 576px) {
+  .welcome-title {
+    font-size: 2.25rem;
+  }
+
+  .welcome-tagline {
+    font-size: 1.1rem;
+  }
+
+  .welcome-features {
+    grid-template-columns: 1fr;
+  }
 }
