@@ -62,6 +62,188 @@
         background-color: var(--secondary-color) !important;
         border-color: var(--secondary-color) !important;
       }
+      /* Links Rápidos (btn-link) não devem virar blocos sólidos no modo escuro */
+      body.dark-theme .btn-link {
+        background-color: transparent !important;
+        color: var(--accent-color) !important;
+        border: none !important;
+        padding-left: 0;
+        text-align: left;
+      }
+
+      body.dark-theme .btn-link:hover {
+        color: var(--secondary-color) !important;
+        text-decoration: underline;
+        transform: translateX(4px);
+      }
+      *
+        Layout
+        minimalista
+        para
+        a
+        lista
+        de
+        Links
+        Rápidos
+        no
+        rodapé
+        */
+        .footer
+        .btn-link {
+        display: block;
+        width: fit-content;
+        padding: 0.25rem 0;
+        text-decoration: none;
+      }
+      .btn-outline-dark {
+        color: var(--primary-color);
+        border-color: var(--primary-color);
+        padding: 0.375rem 0.75rem;
+        transition: all 0.3s ease;
+        display: inline-block;
+        margin-top: 0.5rem;
+        margin-right: 2.5rem;
+        margin-bottom: 0.5rem;
+        border-radius: 25rem;
+      }
+      body.dark-theme {
+        background-color: #1e2537;
+        color: #ffffff;
+      }
+
+      body.dark-theme .navbar {
+        background-color: #1e2537 !important;
+        color: #ffffff;
+      }
+
+      body.dark-theme .navbar .nav-link {
+        color: #ffffff !important;
+      }
+
+      body.dark-theme .navbar .nav-link.active {
+        color: var(--primary-color) !important;
+      }
+
+      body.dark-theme .btn-outline-dark {
+        color: #a97d7d;
+        border-color: #ffffff;
+      }
+
+      body.dark-theme .btn-outline-dark:hover {
+        background-color: var(--primary-color);
+        color: #ffffff;
+      }
+
+      /* Tema escuro completo */
+      body.dark-theme {
+        background-color: #1e2537;
+        color: #ffffff;
+      }
+
+      body.dark-theme .navbar {
+        background-color: #1e2537 !important;
+        color: #ffffff;
+      }
+
+      body.dark-theme .navbar .nav-link {
+        color: #ffffff !important;
+      }
+
+      body.dark-theme .navbar .nav-link.active {
+        color: var(--primary-color) !important;
+      }
+
+      body.dark-theme .btn-primary {
+        background-color: var(--secondary-color) !important;
+        border-color: var(--secondary-color) !important;
+      }
+
+      body.dark-theme .btn-primary:hover {
+        background-color: var(--accent-color) !important;
+        border-color: var(--accent-color) !important;
+      }
+
+      body.dark-theme .btn-outline-dark {
+        color: #ffffff;
+        border-color: #ffffff;
+      }
+
+      body.dark-theme .btn-outline-dark:hover {
+        background-color: var(--primary-color);
+        color: #ffffff;
+      }
+
+      body.dark-theme .bg-primary {
+        background-color: var(--dark-color) !important;
+      }
+
+      body.dark-theme .text-primary {
+        color: var(--accent-color) !important;
+      }
+
+      body.dark-theme .footer {
+        background-color: #121826;
+        color: #ffffff;
+      }
+
+      body.dark-theme .footer a {
+        color: var(--accent-color) !important;
+      }
+
+      body.dark-theme .footer a:hover {
+        color: var(--secondary-color) !important;
+      }
+
+      body.dark-theme .card {
+        background-color: #2a2f3a;
+        color: #ffffff;
+        border: 1px solid #3a3f4a;
+      }
+
+      body.dark-theme .card h5 {
+        color: var(--primary-color);
+      }
+
+      body.dark-theme .card p {
+        color: #d1d1d1;
+      }
+
+      body.dark-theme .table {
+        background-color: #2a2f3a;
+        color: #ffffff;
+      }
+
+      body.dark-theme .table th {
+        background-color: #3a3f4a;
+        color: #ffffff;
+      }
+
+      body.dark-theme .table td {
+        color: #d1d1d1;
+      }
+
+      /* Adicionando estilos para o modo escuro */
+      body.dark-theme {
+        background-color: #121212; /* Fundo escuro */
+        color: #ffffff; /* Texto claro */
+      }
+
+      body.dark-theme a {
+        color: #1e90ff; /* Links em azul claro */
+      }
+
+      body.dark-theme .navbar {
+        background-color: #1e2537; /* Fundo da navbar no modo escuro */
+      }
+
+      body.dark-theme .btn {
+        background-color: #158ecc; /* Botões no modo escuro */
+        color: #ffffff;
+      }
+
+      body.dark-theme .btn:hover {
+        background-color: #11adb5; /* Hover dos botões no modo escuro */
+      }
     </style>
   </head>
 
