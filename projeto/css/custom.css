@@ -702,3 +702,10 @@ body.dark-theme .mb-0 {
     min-height: 320px;
   }
 }
+
+#login {
+  margin-left: 10rem;
+}
+#theme-toggle {
+  margin-right: 1.5rem;
+}
