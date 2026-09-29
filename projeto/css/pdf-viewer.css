@@ -1,4 +1,24 @@
 /* Styles for PDF Viewer */
+.skip-link {
+  position: absolute;
+  z-index: 10000;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: #ffffff;
+  color: #1e2537;
+  border: 2px solid #1b5ceb;
+  transform: translateY(-150%);
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+.skip-link:focus-visible,
+:focus-visible {
+  outline: 3px solid #d14b00;
+  outline-offset: 3px;
+}
+
 .resource-card {
   border: 1px solid #ddd;
   border-radius: 5px;

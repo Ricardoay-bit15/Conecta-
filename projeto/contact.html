@@ -43,6 +43,7 @@
   </head>
 
   <body>
+    <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
     <!-- Spinner Start -->
     <div
       id="spinner"
@@ -60,6 +61,7 @@
 
     <!-- Navbar Start -->
     <nav
+      aria-label="Navegação principal"
       class="navbar navbar-expand-lg bg-white navbar-light shadow sticky-top p-0"
     >
       <a
@@ -75,194 +77,240 @@
         class="navbar-toggler me-4"
         data-bs-toggle="collapse"
         data-bs-target="#navbarCollapse"
+        aria-controls="navbarCollapse"
+        aria-expanded="false"
+        aria-label="Navegação principal"
       >
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navbarCollapse">
         <div class="navbar-nav ms-auto p-4 p-lg-0">
-          <a href="index.html" class="nav-item nav-link active">Início</a>
+          <a href="index.html" class="nav-item nav-link">Início</a>
           <a href="about.html" class="nav-item nav-link">Sobre</a>
           <a href="courses.html" class="nav-item nav-link">Cursos</a>
           <div class="nav-item dropdown">
-            <a
-              href="#"
-              class="nav-link dropdown-toggle"
+            <button
+              type="button"
+              class="nav-link dropdown-toggle border-0 bg-transparent"
               data-bs-toggle="dropdown"
-              >Páginas</a
+              aria-controls="pages-menu"
+              aria-expanded="false"
             >
-            <div class="dropdown-menu fade-down m-0">
+              Páginas
+            </button>
+            <div id="pages-menu" class="dropdown-menu fade-down m-0">
               <a href="team.html" class="dropdown-item">Nossa Equipe</a>
               <a href="testimonial.html" class="dropdown-item">Depoimentos</a>
               <a href="404.html" class="dropdown-item">Página 404</a>
             </div>
           </div>
-          <a href="contact.html" class="nav-item nav-link">Contato</a>
+          <a
+            href="contact.html"
+            class="nav-item nav-link active"
+            aria-current="page"
+            >Contato</a
+          >
         </div>
-        <button id="theme-toggle" class="btn btn-outline-dark ms-3">
+        <button
+          id="theme-toggle"
+          class="btn btn-outline-dark ms-3"
+          type="button"
+          aria-label="Tema escuro"
+          aria-pressed="false"
+        >
           <i data-lucide="moon"></i>
         </button>
 
-        <button
+        <a
           id="login"
           class="btn btn-outline-dark ms-3"
-          a
           href="login.html"
+          aria-label="Entrar"
         >
           <i data-lucide="user"></i>
-        </button>
+        </a>
       </div>
     </nav>
     <!-- Navbar End -->
 
     <!-- Header Start -->
-    <div class="container-fluid bg-primary py-5 mb-5 page-header">
-      <div class="container py-5">
-        <div class="row justify-content-center">
-          <div class="col-lg-10 text-center">
-            <h1 class="display-3 text-white animated slideInDown">Contato</h1>
-            <nav aria-label="breadcrumb">
-              <ol class="breadcrumb justify-content-center">
-                <li class="breadcrumb-item">
-                  <a class="text-white" href="#">Início</a>
-                </li>
-                <li class="breadcrumb-item">
-                  <a class="text-white" href="#">Páginas</a>
-                </li>
-                <li
-                  class="breadcrumb-item text-white active"
-                  aria-current="page"
+    <main id="main-content" tabindex="-1">
+      <div class="container-fluid bg-primary py-5 mb-5 page-header">
+        <div class="container py-5">
+          <div class="row justify-content-center">
+            <div class="col-lg-10 text-center">
+              <h1 class="display-3 text-white animated slideInDown">Contato</h1>
+              <nav aria-label="Trilha de navegação">
+                <ol class="breadcrumb justify-content-center">
+                  <li class="breadcrumb-item">
+                    <a class="text-white" href="#">Início</a>
+                  </li>
+                  <li class="breadcrumb-item">
+                    <a class="text-white" href="#">Páginas</a>
+                  </li>
+                  <li
+                    class="breadcrumb-item text-white active"
+                    aria-current="page"
+                  >
+                    Contato
+                  </li>
+                </ol>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Header End -->
+
+      <!-- Contact Start -->
+      <div class="container-xxl py-5">
+        <div class="container">
+          <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+            <h6 class="section-title bg-white text-center text-primary px-3">
+              Contato
+            </h6>
+            <h1 class="mb-5">Contate para qualquer dúvida</h1>
+          </div>
+          <div class="row g-4">
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+              <h5>Entre em Contato</h5>
+              <p class="mb-4">
+                Este contato é para dúvidas, sugestões ou qualquer outra questão
+                relacionada aos nossos cursos. Estamos aqui para ajudar e
+                garantir que você tenha a melhor experiência possível. Não
+                hesite em nos contatar, seja por telefone, email ou visitando
+                nosso escritório. Agradecemos seu interesse e estamos ansiosos
+                para ouvir de você!
+              </p>
+              <div class="d-flex align-items-center mb-3">
+                <div
+                  class="d-flex align-items-center justify-content-center flex-shrink-0 bg-primary"
+                  style="width: 50px; height: 50px"
                 >
-                  Contato
-                </li>
-              </ol>
+                  <i class="fa fa-map-marker-alt text-white"></i>
+                </div>
+                <div class="ms-3">
+                  <h5 class="text-primary">Localização</h5>
+                  <p class="mb-0">Rua Exemplo, 123 - São Paulo/SP</p>
+                </div>
+              </div>
+              <div class="d-flex align-items-center mb-3">
+                <div
+                  class="d-flex align-items-center justify-content-center flex-shrink-0 bg-primary"
+                  style="width: 50px; height: 50px"
+                >
+                  <i class="fa fa-phone-alt text-white"></i>
+                </div>
+                <div class="ms-3">
+                  <h5 class="text-primary">Telefone</h5>
+                  <p class="mb-0">+012 345 67890</p>
+                </div>
+              </div>
+              <div class="d-flex align-items-center">
+                <div
+                  class="d-flex align-items-center justify-content-center flex-shrink-0 bg-primary"
+                  style="width: 50px; height: 50px"
+                >
+                  <i class="fa fa-envelope-open text-white"></i>
+                </div>
+                <div class="ms-3">
+                  <h5 class="text-primary">Email</h5>
+                  <p class="mb-0">info@example.com</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+              <div class="map-responsive">
+                <iframe
+                  title="Mapa da Etec Raposo Tavares em São Paulo"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3656.464710952039!2d-46.80318752163864!3d-23.587661124071907!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce5512fe5dccf3%3A0x37f373c3fcadeccc!2sEtec%20Raposo%20Tavares!5e0!3m2!1spt-BR!2sbr!4v1785431285115!5m2!1spt-BR!2sbr"
+                  width="100%"
+                  height="450"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                ></iframe>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-12 wow fadeInUp" data-wow-delay="0.5s">
+              <form>
+                <p id="required-fields-note" class="small text-muted">
+                  Todos os campos são obrigatórios.
+                </p>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <div class="form-floating">
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="name"
+                        name="name"
+                        autocomplete="name"
+                        aria-describedby="required-fields-note"
+                        required
+                        placeholder="Seu Nome"
+                      />
+                      <label for="name">Seu Nome</label>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-floating">
+                      <input
+                        type="email"
+                        class="form-control"
+                        id="email"
+                        name="email"
+                        autocomplete="email"
+                        aria-describedby="required-fields-note"
+                        required
+                        placeholder="Seu Email"
+                      />
+                      <label for="email">Seu Email</label>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-floating">
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="subject"
+                        name="subject"
+                        aria-describedby="required-fields-note"
+                        required
+                        placeholder="Assunto"
+                      />
+                      <label for="subject">Assunto</label>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-floating">
+                      <textarea
+                        class="form-control"
+                        placeholder="Deixe uma mensagem aqui"
+                        id="message"
+                        name="message"
+                        aria-describedby="required-fields-note"
+                        required
+                        style="height: 150px"
+                      ></textarea>
+                      <label for="message">Mensagem</label>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <button class="btn btn-primary w-100 py-3" type="submit">
+                      Enviar Mensagem
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-    <!-- Header End -->
+      <!-- Contact End -->
 
-    <!-- Contact Start -->
-    <div class="container-xxl py-5">
-      <div class="container">
-        <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
-          <h6 class="section-title bg-white text-center text-primary px-3">
-            Contato
-          </h6>
-          <h1 class="mb-5">Contate para qualquer dúvida</h1>
-        </div>
-        <div class="row g-4">
-          <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
-            <h5>Entre em Contato</h5>
-            <p class="mb-4">
-              Este contato é para dúvidas, sugestões ou qualquer outra questão
-              relacionada aos nossos cursos. Estamos aqui para ajudar e garantir
-              que você tenha a melhor experiência possível. Não hesite em nos
-              contatar, seja por telefone, email ou visitando nosso escritório.
-              Agradecemos seu interesse e estamos ansiosos para ouvir de você!
-            </p>
-            <div class="d-flex align-items-center mb-3">
-              <div
-                class="d-flex align-items-center justify-content-center flex-shrink-0 bg-primary"
-                style="width: 50px; height: 50px"
-              >
-                <i class="fa fa-map-marker-alt text-white"></i>
-              </div>
-              <div class="ms-3">
-                <h5 class="text-primary">Localização</h5>
-                <p class="mb-0">Rua Exemplo, 123 - São Paulo/SP</p>
-              </div>
-            </div>
-            <div class="d-flex align-items-center mb-3">
-              <div
-                class="d-flex align-items-center justify-content-center flex-shrink-0 bg-primary"
-                style="width: 50px; height: 50px"
-              >
-                <i class="fa fa-phone-alt text-white"></i>
-              </div>
-              <div class="ms-3">
-                <h5 class="text-primary">Telefone</h5>
-                <p class="mb-0">+012 345 67890</p>
-              </div>
-            </div>
-            <div class="d-flex align-items-center">
-              <div
-                class="d-flex align-items-center justify-content-center flex-shrink-0 bg-primary"
-                style="width: 50px; height: 50px"
-              >
-                <i class="fa fa-envelope-open text-white"></i>
-              </div>
-              <div class="ms-3">
-                <h5 class="text-primary">Email</h5>
-                <p class="mb-0">info@example.com</p>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
-            <div class="map-responsive">
-              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3656.464710952039!2d-46.80318752163864!3d-23.587661124071907!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce5512fe5dccf3%3A0x37f373c3fcadeccc!2sEtec%20Raposo%20Tavares!5e0!3m2!1spt-BR!2sbr!4v1785431285115!5m2!1spt-BR!2sbr" width="100%" height="450" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-12 wow fadeInUp" data-wow-delay="0.5s">
-            <form>
-              <div class="row g-3">
-                <div class="col-md-6">
-                  <div class="form-floating">
-                    <input
-                      type="text"
-                      class="form-control"
-                      id="name"
-                      placeholder="Seu Nome"
-                    />
-                    <label for="name">Seu Nome</label>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="form-floating">
-                    <input
-                      type="email"
-                      class="form-control"
-                      id="email"
-                      placeholder="Seu Email"
-                    />
-                    <label for="email">Seu Email</label>
-                  </div>
-                </div>
-                <div class="col-12">
-                  <div class="form-floating">
-                    <input
-                      type="text"
-                      class="form-control"
-                      id="subject"
-                      placeholder="Assunto"
-                    />
-                    <label for="subject">Assunto</label>
-                  </div>
-                </div>
-                <div class="col-12">
-                  <div class="form-floating">
-                    <textarea
-                      class="form-control"
-                      placeholder="Deixe uma mensagem aqui"
-                      id="message"
-                      style="height: 150px"
-                    ></textarea>
-                    <label for="message">Mensagem</label>
-                  </div>
-                </div>
-                <div class="col-12">
-                  <button class="btn btn-primary w-100 py-3" type="submit">
-                    Enviar Mensagem
-                  </button>
-                </div>
-              </div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- Contact End -->
-
-    <!-- Footer Start -->
+      <!-- Footer Start -->
+    </main>
     <div
       class="container-fluid bg-dark text-light footer pt-5 mt-5 wow fadeIn"
       data-wow-delay="0.1s"
@@ -296,7 +344,10 @@
     <!-- Footer End -->
 
     <!-- Back to Top -->
-    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"
+    <a
+      href="#"
+      class="btn btn-lg btn-primary btn-lg-square back-to-top"
+      aria-label="Voltar ao topo"
       ><i class="bi bi-arrow-up"></i
     ></a>
 

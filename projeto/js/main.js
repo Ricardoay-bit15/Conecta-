@@ -439,6 +439,7 @@
 
   let currentModuleId = null;
   let currentSubmoduleId = null;
+  let lastModuleTrigger = null;
 
   // Renderizar lista de módulos agrupados por categoria
   function renderModulesList() {
@@ -464,12 +465,12 @@
         delayIndex++;
         cardsHtml += `
           <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="${delay}s">
-            <div class="card border-0 shadow-sm h-100 cursor-pointer module-card" onclick="openModule('${module.id}')">
+            <div class="card border-0 shadow-sm h-100 module-card">
               <div class="card-body p-4 text-center">
                 <div style="font-size: 3rem; margin-bottom: 1rem">${module.icon}</div>
                 <h5 class="card-title mb-2">${module.name}</h5>
                 <p class="card-text text-muted small mb-3">${module.description}</p>
-                <button class="btn btn-primary btn-sm">
+                <button type="button" class="btn btn-primary btn-sm" onclick="openModule('${module.id}', this)">
                   Explorar <i class="fa fa-arrow-right ms-1"></i>
                 </button>
               </div>
@@ -510,12 +511,12 @@
       card.className = "col-lg-4 col-md-6 wow fadeInUp";
       card.setAttribute("data-wow-delay", `${delay}s`);
       card.innerHTML = `
-            <div class="card border-0 shadow-sm h-100 cursor-pointer module-card" onclick="window.location.href='courses.html#category-${module.category}'">
+            <div class="card border-0 shadow-sm h-100">
               <div class="card-body p-4 text-center">
                 <div style="font-size: 3rem; margin-bottom: 1rem">${module.icon}</div>
                 <h5 class="card-title mb-2">${module.name}</h5>
                 <p class="card-text text-muted small mb-3">${module.description}</p>
-                <button class="btn btn-primary btn-sm">
+                <button type="button" class="btn btn-primary btn-sm" onclick="window.location.href='courses.html#category-${module.category}'">
                   Ver Curso <i class="fa fa-arrow-right ms-1"></i>
                 </button>
               </div>
@@ -544,6 +545,7 @@
             <button
               type="button"
               class="list-group-item list-group-item-action border-0 text-start submodule-item ${currentSubmoduleId === submodule.id ? "active" : ""}"
+              aria-pressed="${currentSubmoduleId === submodule.id}"
               onclick="selectSubmodule('${moduleId}', '${submodule.id}', event)">
               ${submodule.title}
             </button>
@@ -555,7 +557,8 @@
   }
 
   // Abrir módulo
-  function openModule(moduleId) {
+  function openModule(moduleId, trigger) {
+    lastModuleTrigger = trigger || document.activeElement;
     currentModuleId = moduleId;
     const module = coursesData.modules.find((m) => m.id === moduleId);
 
@@ -583,6 +586,7 @@
         listSection.style.display = "none";
         detailSection.style.display = "block";
         detailSection.style.opacity = "0";
+        document.getElementById("current-module-title").focus();
 
         setTimeout(() => {
           detailSection.style.transition = "opacity 0.3s ease";
@@ -599,10 +603,12 @@
     // Atualizar estado visual
     document.querySelectorAll(".submodule-item").forEach((item) => {
       item.classList.remove("active");
+      item.setAttribute("aria-pressed", "false");
     });
 
-    if (event && event.target) {
-      event.target.closest(".submodule-item").classList.add("active");
+    if (event && event.currentTarget) {
+      event.currentTarget.classList.add("active");
+      event.currentTarget.setAttribute("aria-pressed", "true");
     }
 
     // Carregar conteúdo
@@ -656,6 +662,9 @@
       setTimeout(() => {
         listSection.style.transition = "opacity 0.3s ease";
         listSection.style.opacity = "1";
+        if (lastModuleTrigger && lastModuleTrigger.isConnected) {
+          lastModuleTrigger.focus();
+        }
       }, 10);
     }, 300);
 
@@ -664,8 +673,8 @@
   }
 
   // Abrir banner recomendado
-  function openFeatured() {
-    openModule(coursesData.featured.moduleId);
+  function openFeatured(trigger) {
+    openModule(coursesData.featured.moduleId, trigger);
   }
 
   // Renderizar card recomendado
@@ -742,22 +751,42 @@
     }
   });
   $(".back-to-top").click(function () {
-    $("html, body").animate({ scrollTop: 0 }, 1500, "easeInOutExpo");
+    $("html, body").animate(
+      {
+        scrollTop: 0,
+      },
+      1500,
+      "easeInOutExpo",
+      function () {
+        const mainContent = document.getElementById("main-content");
+        if (mainContent) mainContent.focus();
+      },
+    );
     return false;
   });
 
   // Header carousel
-  $(".header-carousel").owlCarousel({
-    autoplay: true,
+  const $headerCarousel = $(".header-carousel");
+  $headerCarousel.owlCarousel({
+    autoplay: false,
     smartSpeed: 1500,
     items: 1,
     dots: false,
-    loop: true,
+    loop: false,
     nav: true,
+    navElement: "button",
     navText: [
-      '<i class="bi bi-chevron-left"></i>',
-      '<i class="bi bi-chevron-right"></i>',
+      '<i class="bi bi-chevron-left" aria-hidden="true"></i>',
+      '<i class="bi bi-chevron-right" aria-hidden="true"></i>',
     ],
+  });
+  $headerCarousel.find(".owl-prev").removeAttr("role").attr({
+    type: "button",
+    "aria-label": "Slide anterior",
+  });
+  $headerCarousel.find(".owl-next").removeAttr("role").attr({
+    type: "button",
+    "aria-label": "Próximo slide",
   });
 
   // Testimonials carousel
@@ -788,55 +817,14 @@ document.addEventListener("DOMContentLoaded", function () {
   if (typeof loadPDFResources === "function") {
     loadPDFResources();
   }
-
-  const library = document.getElementById("div-library");
-  if (library) {
-    library.addEventListener("click", function () {
-      window.location.href = "resources.html";
-    });
-  }
-
-  const aboutUs = document.getElementById("div-about_us");
-  if (aboutUs) {
-    aboutUs.addEventListener("click", function () {
-      window.location.href = "about.html";
-    });
-  }
-
-  const courses = document.getElementById("div-courses");
-  if (courses) {
-    courses.addEventListener("click", function () {
-      window.location.href = "courses.html";
-    });
-  }
-
-  const register = document.getElementById("div-register");
-  if (register) {
-    register.addEventListener("click", function () {
-      window.location.href = "contact.html";
-    });
-  }
 });
-
-const about_us = document.getElementById("div-about_us");
-if (about_us) {
-  about_us.addEventListener("click", function () {
-    window.location.href = "about.html";
-  });
-}
-
-const courses = document.getElementById("div-courses");
-if (courses) {
-  courses.addEventListener("click", function () {
-    window.location.href = "courses.html";
-  });
-}
 // alternância de tema
 const themeToggle = document.getElementById("theme-toggle");
 if (themeToggle) {
   themeToggle.addEventListener("click", () => {
-    document.body.classList.toggle("dark-theme");
-    if (document.body.classList.contains("dark-theme")) {
+    const darkThemeEnabled = document.body.classList.toggle("dark-theme");
+    themeToggle.setAttribute("aria-pressed", String(darkThemeEnabled));
+    if (darkThemeEnabled) {
       themeToggle.innerHTML = '<i data-lucide="sun"></i>';
       lucide.createIcons();
     } else {

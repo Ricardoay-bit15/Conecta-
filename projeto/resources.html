@@ -9,8 +9,12 @@
     <link href="img/tech.png" rel="icon" />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <nav
+      class="navbar navbar-expand-lg navbar-light bg-light"
+      aria-label="Navegação principal"
+    >
       <a class="navbar-brand" href="index.html">Conecta+</a>
       <button
         class="navbar-toggler"
@@ -19,7 +23,7 @@
         data-target="#navbarNav"
         aria-controls="navbarNav"
         aria-expanded="false"
-        aria-label="Toggle navigation"
+        aria-label="Menu principal"
       >
         <span class="navbar-toggler-icon"></span>
       </button>
@@ -29,7 +33,9 @@
             <a class="nav-link" href="index.html">Início</a>
           </li>
           <li class="nav-item active">
-            <a class="nav-link" href="resources.html">Recursos</a>
+            <a class="nav-link" href="resources.html" aria-current="page"
+              >Recursos</a
+            >
           </li>
           <li class="nav-item">
             <a class="nav-link" href="about.html">Sobre</a>
@@ -42,7 +48,7 @@
     </nav>
 
     <!-- Resource Library -->
-    <div class="container mt-5">
+    <main id="main-content" class="container mt-5" tabindex="-1">
       <h1 class="text-center">Biblioteca de Recursos</h1>
       <p class="text-center">
         Explore nossos guias, tutoriais e manuais disponíveis para download ou
@@ -52,7 +58,7 @@
       <div id="resource-list" class="row">
         <!-- Dynamic resource cards will be injected here -->
       </div>
-    </div>
+    </main>
 
     <script src="js/pdf-handler.js"></script>
   </body>

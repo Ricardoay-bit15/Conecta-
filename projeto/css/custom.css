@@ -5,6 +5,38 @@
   --dark-color: #1e2537;
 }
 
+.skip-link {
+  position: absolute;
+  z-index: 10000;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: #ffffff;
+  color: #1e2537;
+  border: 2px solid #1b5ceb;
+  transform: translateY(-150%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+:focus-visible {
+  outline: 3px solid #d14b00;
+  outline-offset: 3px;
+}
+
+.service-link {
+  display: block;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.service-link:hover {
+  color: inherit;
+}
+
 * {
   font-family: "Poppins", sans-serif;
 }
@@ -332,7 +364,6 @@ body.dark-theme h6.section-title::after {
 /* Module Card */
 .module-card {
   transition: all 0.3s ease;
-  cursor: pointer;
 }
 
 .module-card:hover {

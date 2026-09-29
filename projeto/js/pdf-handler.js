@@ -101,8 +101,21 @@ resources.forEach((resource) => {
         <p>${resource.description}</p>
         <p><strong>Tamanho:</strong> ${resource.fileSize}</p>
         <p><strong>Adicionado em:</strong> ${resource.dateAdded}</p>
-        <a href="${resource.fileName}" class="btn btn-primary" target="_blank">Visualizar</a>
-        <a href="${resource.fileName}" class="btn btn-secondary" download>Baixar</a>
+        <a href="${resource.fileName}" class="btn btn-primary" target="_blank" aria-label="Visualizar ${resource.title} (PDF)">Visualizar</a>
+        <a href="${resource.fileName}" class="btn btn-secondary" download aria-label="Baixar ${resource.title} (PDF)">Baixar</a>
     `;
   resourceList.appendChild(card);
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  const menuToggle = document.querySelector('[data-target="#navbarNav"]');
+  const menu = document.getElementById("navbarNav");
+
+  if (menuToggle && menu) {
+    menuToggle.addEventListener("click", () => {
+      const expanded = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!expanded));
+      menu.classList.toggle("show", !expanded);
+    });
+  }
 });

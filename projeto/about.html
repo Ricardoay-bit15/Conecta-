@@ -42,6 +42,7 @@
   </head>
 
   <body>
+    <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
     <!-- Spinner Start -->
     <div
       id="spinner"
@@ -59,6 +60,7 @@
 
     <!-- Navbar Start -->
     <nav
+      aria-label="Navegação principal"
       class="navbar navbar-expand-lg bg-white navbar-light shadow sticky-top p-0"
     >
       <a
@@ -74,22 +76,33 @@
         class="navbar-toggler me-4"
         data-bs-toggle="collapse"
         data-bs-target="#navbarCollapse"
+        aria-controls="navbarCollapse"
+        aria-expanded="false"
+        aria-label="Navegação principal"
       >
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navbarCollapse">
         <div class="navbar-nav ms-auto p-4 p-lg-0">
-          <a href="index.html" class="nav-item nav-link active">Início</a>
-          <a href="about.html" class="nav-item nav-link">Sobre</a>
+          <a href="index.html" class="nav-item nav-link">Início</a>
+          <a
+            href="about.html"
+            class="nav-item nav-link active"
+            aria-current="page"
+            >Sobre</a
+          >
           <a href="courses.html" class="nav-item nav-link">Cursos</a>
           <div class="nav-item dropdown">
-            <a
-              href="#"
-              class="nav-link dropdown-toggle"
+            <button
+              type="button"
+              class="nav-link dropdown-toggle border-0 bg-transparent"
               data-bs-toggle="dropdown"
-              >Páginas</a
+              aria-controls="pages-menu"
+              aria-expanded="false"
             >
-            <div class="dropdown-menu fade-down m-0">
+              Páginas
+            </button>
+            <div id="pages-menu" class="dropdown-menu fade-down m-0">
               <a href="team.html" class="dropdown-item">Nossa Equipe</a>
               <a href="testimonial.html" class="dropdown-item">Depoimentos</a>
               <a href="404.html" class="dropdown-item">Página 404</a>
@@ -97,311 +110,317 @@
           </div>
           <a href="contact.html" class="nav-item nav-link">Contato</a>
         </div>
-        <button id="theme-toggle" class="btn btn-outline-dark ms-3">
+        <button
+          id="theme-toggle"
+          class="btn btn-outline-dark ms-3"
+          type="button"
+          aria-label="Tema escuro"
+          aria-pressed="false"
+        >
           <i data-lucide="moon"></i>
         </button>
 
-        <button
+        <a
           id="login"
           class="btn btn-outline-dark ms-3"
-          a
           href="login.html"
+          aria-label="Entrar"
         >
           <i data-lucide="user"></i>
-        </button>
+        </a>
       </div>
     </nav>
 
     <!-- Navbar End -->
 
     <!-- Header Start -->
-    <div class="container-fluid bg-primary py-5 mb-5 page-header">
-      <div class="container py-5">
-        <div class="row justify-content-center">
-          <div class="col-lg-10 text-center">
-            <h1 class="display-3 text-white animated slideInDown">Sobre nós</h1>
-            <nav aria-label="breadcrumb">
-              <ol class="breadcrumb justify-content-center">
-                <li class="breadcrumb-item">
-                  <a class="text-white" href="#">Início</a>
-                </li>
-                <li class="breadcrumb-item">
-                  <a class="text-white" href="#">Páginas</a>
-                </li>
-                <li
-                  class="breadcrumb-item text-white active"
-                  aria-current="page"
-                >
-                  Sobre Nós
-                </li>
-              </ol>
-            </nav>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- Header End -->
-
-    <!-- Service Start -->
-    <div class="container-xxl py-5">
-      <div class="container">
-        <div class="row g-4">
-          <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.1s">
-            <div class="service-item text-center pt-3">
-              <div class="p-4" id="div-register">
-                <i class="fa fa-3x fa-graduation-cap text-primary mb-4"></i>
-                <h5 class="mb-3">Cadastre-se</h5>
-                <p>
-                  Crie sua conta e tenha acesso imediato a todos os nossos
-                  cursos e em caso de dúvidas, entre em contato com a nossa
-                  equipe.
-                </p>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.3s">
-            <div class="service-item text-center pt-3">
-              <div class="p-4" id="div-courses">
-                <i class="fa fa-3x fa-globe text-primary mb-4"></i>
-                <h5 class="mb-3">Cursos</h5>
-                <p>
-                  Acesse uma variedade de cursos online, desde habilidades
-                  básicas de informática até tópicos avançados de tecnologia.
-                </p>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.5s">
-            <div class="service-item text-center pt-3">
-              <div class="p-4" id="div-about_us">
-                <i class="fa fa-3x fa-home text-primary mb-4"></i>
-                <h5 class="mb-3">Sobre Nós</h5>
-                <p>
-                  Conheça nossa missão, visão e valores, e saiba como estamos
-                  transformando vidas através da inclusão digital.
-                </p>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.7s">
-            <div class="service-item text-center pt-3">
-              <div class="p-4" id="div-library">
-                <i class="fa fa-3x fa-book-open text-primary mb-4"></i>
-                <h5 class="mb-3">Biblioteca</h5>
-                <p>
-                  Acesse toda a nossa biblioteca de recursos digitais, com
-                  materiais de estudo disponíveis para download ou visualização
-                  online.
-                </p>
-              </div>
+    <main id="main-content" tabindex="-1">
+      <div class="container-fluid bg-primary py-5 mb-5 page-header">
+        <div class="container py-5">
+          <div class="row justify-content-center">
+            <div class="col-lg-10 text-center">
+              <h1 class="display-3 text-white animated slideInDown">
+                Sobre nós
+              </h1>
+              <nav aria-label="Trilha de navegação">
+                <ol class="breadcrumb justify-content-center">
+                  <li class="breadcrumb-item">
+                    <a class="text-white" href="#">Início</a>
+                  </li>
+                  <li class="breadcrumb-item">
+                    <a class="text-white" href="#">Páginas</a>
+                  </li>
+                  <li
+                    class="breadcrumb-item text-white active"
+                    aria-current="page"
+                  >
+                    Sobre Nós
+                  </li>
+                </ol>
+              </nav>
             </div>
           </div>
         </div>
       </div>
-    </div>
-    <!-- Service End -->
+      <!-- Header End -->
 
-    <!-- About Start -->
-    <div class="container-xxl py-5">
-      <div class="container">
-        <div class="row g-5">
-          <div
-            class="col-lg-6 wow fadeInUp"
-            data-wow-delay="0.1s"
-            style="min-height: 400px"
-          >
-            <div class="position-relative h-100">
-              <img
-                class="img-fluid position-absolute w-100 h-100"
-                src="img/about.jpg"
-                alt=""
-                style="object-fit: cover"
-              />
+      <!-- Service Start -->
+      <div class="container-xxl py-5">
+        <div class="container">
+          <div class="row g-4">
+            <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.1s">
+              <div class="service-item text-center pt-3">
+                <div class="p-4" id="div-register">
+                  <i class="fa fa-3x fa-graduation-cap text-primary mb-4"></i>
+                  <h5 class="mb-3">Cadastre-se</h5>
+                  <p>
+                    Crie sua conta e tenha acesso imediato a todos os nossos
+                    cursos e em caso de dúvidas, entre em contato com a nossa
+                    equipe.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.3s">
+              <div class="service-item text-center pt-3">
+                <div class="p-4" id="div-courses">
+                  <i class="fa fa-3x fa-globe text-primary mb-4"></i>
+                  <h5 class="mb-3">Cursos</h5>
+                  <p>
+                    Acesse uma variedade de cursos online, desde habilidades
+                    básicas de informática até tópicos avançados de tecnologia.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.5s">
+              <div class="service-item text-center pt-3">
+                <div class="p-4" id="div-about_us">
+                  <i class="fa fa-3x fa-home text-primary mb-4"></i>
+                  <h5 class="mb-3">Sobre Nós</h5>
+                  <p>
+                    Conheça nossa missão, visão e valores, e saiba como estamos
+                    transformando vidas através da inclusão digital.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.7s">
+              <div class="service-item text-center pt-3">
+                <div class="p-4" id="div-library">
+                  <i class="fa fa-3x fa-book-open text-primary mb-4"></i>
+                  <h5 class="mb-3">Biblioteca</h5>
+                  <p>
+                    Acesse toda a nossa biblioteca de recursos digitais, com
+                    materiais de estudo disponíveis para download ou
+                    visualização online.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
-            <h6 class="section-title bg-white text-start text-primary pe-3">
-              Sobre Nós
+        </div>
+      </div>
+      <!-- Service End -->
+
+      <!-- About Start -->
+      <div class="container-xxl py-5">
+        <div class="container">
+          <div class="row g-5">
+            <div
+              class="col-lg-6 wow fadeInUp"
+              data-wow-delay="0.1s"
+              style="min-height: 400px"
+            >
+              <div class="position-relative h-100">
+                <img
+                  class="img-fluid position-absolute w-100 h-100"
+                  src="img/about.jpg"
+                  alt="Pessoa segurando uma pilha de livros diante do rosto."
+                  style="object-fit: cover"
+                />
+              </div>
+            </div>
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+              <h6 class="section-title bg-white text-start text-primary pe-3">
+                Sobre Nós
+              </h6>
+              <h1 class="mb-4">Bem-vindo ao Conecta+</h1>
+              <p class="mb-4">
+                A Conecta+ é uma plataforma gratuita de educação digital voltada
+                para pessoas com pouca ou nenhuma experiência com tecnologia,
+                como idosos e indivíduos em situação de vulnerabilidade. Seu
+                objetivo é ensinar o uso básico de celular e internet de forma
+                simples e acessível. O acesso é feito por QR code, sem
+                necessidade de cadastro, e as aulas são curtas, visuais e
+                narradas, facilitando o aprendizado mesmo para quem tem
+                dificuldade de leitura.
+              </p>
+              <p class="mb-4">
+                A proposta da Conecta+ é garantir que, ao final do curso, o
+                usuário consiga utilizar o celular com autonomia no dia a dia,
+                realizando tarefas como pagamentos, agendamentos, comunicação e
+                identificação de golpes. O projeto busca reduzir a exclusão
+                digital no Brasil, ampliando o acesso a serviços essenciais.
+                Para isso, conta com o apoio de prefeituras, ONGs e empresas
+                parceiras, que financiam o acesso para comunidades, enquanto a
+                plataforma fornece toda a estrutura de ensino.
+              </p>
+              <div class="row gy-2 gx-4 mb-4">
+                <div class="col-sm-6">
+                  <p class="mb-0">
+                    <i class="fa fa-arrow-right text-primary me-2"></i> Inclusão
+                    Digital para todos
+                  </p>
+                </div>
+                <div class="col-sm-6">
+                  <p class="mb-0">
+                    <i class="fa fa-arrow-right text-primary me-2"></i>Aulas
+                    simples e acessíveis
+                  </p>
+                </div>
+                <div class="col-sm-6">
+                  <p class="mb-0">
+                    <i class="fa fa-arrow-right text-primary me-2"></i>Impacto
+                    Social Positivo e Direto
+                  </p>
+                </div>
+                <div class="col-sm-6">
+                  <p class="mb-0">
+                    <i class="fa fa-arrow-right text-primary me-2"></i>Didática
+                    envolvente
+                  </p>
+                </div>
+                <div class="col-sm-6">
+                  <p class="mb-0">
+                    <i class="fa fa-arrow-right text-primary me-2"></i>Ensino
+                    pratico e direto
+                  </p>
+                </div>
+                <div class="col-sm-6">
+                  <p class="mb-0">
+                    <i class="fa fa-arrow-right text-primary me-2"></i>Ensino
+                    100% online
+                  </p>
+                </div>
+                <br />
+                <p>
+                  O conecta+ surgiu da necessidade de democratizar o acesso à
+                  educação digital em comunidades carentes. Junto disso com um
+                  grande aumento de roubos/fraudes com idosos e pessoas
+                  vulneraveis ou com baixa letragem digital, o projeto tem como
+                  missão capacitar essas pessoas para que possam usar a
+                  tecnologia de forma segura e autônoma, melhorando sua
+                  qualidade de vida e garantindo uma maior segurança no uso da
+                  internet, reduzindo a exclusão digital. A plataforma é
+                  gratuita e acessível, com aulas curtas e rapidas, focadas em
+                  ensinar o uso básico de celular e internet, para que os
+                  usuários possam realizar tarefas essenciais do dia a dia, como
+                  pagamentos, agendamentos e comunicação, de forma simples e
+                  segura.
+                </p>
+                <br />
+                <p>
+                  A plataforma contem uma biblioteca de recursos, com guias,
+                  tutoriais e manuais disponíveis para download ou visualização,
+                  para que os usuários possam consultar sempre que tiverem
+                  dúvidas ou precisarem de ajuda. O projeto conta com o apoio de
+                  prefeituras, ONGs e empresas parceiras, que financiam o acesso
+                  para comunidades, enquanto a plataforma fornece toda a
+                  estrutura de ensino. O conecta+ tem como objetivo reduzir a
+                  exclusão digital no Brasil, ampliando o acesso a serviços
+                  essenciais e promovendo a inclusão social por meio da
+                  tecnologia.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- About End -->
+
+      <!-- Team Start -->
+      <div class="container-xxl py-5">
+        <div class="container">
+          <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+            <h6 class="section-title bg-white text-center text-primary px-3">
+              Nossos Valores
             </h6>
-            <h1 class="mb-4">Bem-vindo ao Conecta+</h1>
-            <p class="mb-4">
-              A Conecta+ é uma plataforma gratuita de educação digital voltada
-              para pessoas com pouca ou nenhuma experiência com tecnologia, como
-              idosos e indivíduos em situação de vulnerabilidade. Seu objetivo é
-              ensinar o uso básico de celular e internet de forma simples e
-              acessível. O acesso é feito por QR code, sem necessidade de
-              cadastro, e as aulas são curtas, visuais e narradas, facilitando o
-              aprendizado mesmo para quem tem dificuldade de leitura.
-            </p>
-            <p class="mb-4">
-              A proposta da Conecta+ é garantir que, ao final do curso, o
-              usuário consiga utilizar o celular com autonomia no dia a dia,
-              realizando tarefas como pagamentos, agendamentos, comunicação e
-              identificação de golpes. O projeto busca reduzir a exclusão
-              digital no Brasil, ampliando o acesso a serviços essenciais. Para
-              isso, conta com o apoio de prefeituras, ONGs e empresas parceiras,
-              que financiam o acesso para comunidades, enquanto a plataforma
-              fornece toda a estrutura de ensino.
-            </p>
-            <div class="row gy-2 gx-4 mb-4">
-              <div class="col-sm-6">
-                <p class="mb-0">
-                  <i class="fa fa-arrow-right text-primary me-2"></i> Inclusão
-                  Digital para todos
-                </p>
-              </div>
-              <div class="col-sm-6">
-                <p class="mb-0">
-                  <i class="fa fa-arrow-right text-primary me-2"></i>Aulas
-                  simples e acessíveis
-                </p>
-              </div>
-              <div class="col-sm-6">
-                <p class="mb-0">
-                  <i class="fa fa-arrow-right text-primary me-2"></i>Impacto
-                  Social Positivo e Direto
-                </p>
-              </div>
-              <div class="col-sm-6">
-                <p class="mb-0">
-                  <i class="fa fa-arrow-right text-primary me-2"></i>Didática
-                  envolvente
-                </p>
-              </div>
-              <div class="col-sm-6">
-                <p class="mb-0">
-                  <i class="fa fa-arrow-right text-primary me-2"></i>Ensino
-                  pratico e direto
-                </p>
-              </div>
-              <div class="col-sm-6">
-                <p class="mb-0">
-                  <i class="fa fa-arrow-right text-primary me-2"></i>Ensino 100%
-                  online
-                </p>
-              </div>
-              <br />
-              <p>
-                O conecta+ surgiu da necessidade de democratizar o acesso à
-                educação digital em comunidades carentes. Junto disso com um
-                grande aumento de roubos/fraudes com idosos e pessoas
-                vulneraveis ou com baixa letragem digital, o projeto tem como
-                missão capacitar essas pessoas para que possam usar a tecnologia
-                de forma segura e autônoma, melhorando sua qualidade de vida e
-                garantindo uma maior segurança no uso da internet, reduzindo a
-                exclusão digital. A plataforma é gratuita e acessível, com aulas
-                curtas e rapidas, focadas em ensinar o uso básico de celular e
-                internet, para que os usuários possam realizar tarefas
-                essenciais do dia a dia, como pagamentos, agendamentos e
-                comunicação, de forma simples e segura.
-              </p>
-              <br />
-              <p>
-                A plataforma contem uma biblioteca de recursos, com guias,
-                tutoriais e manuais disponíveis para download ou visualização,
-                para que os usuários possam consultar sempre que tiverem dúvidas
-                ou precisarem de ajuda. O projeto conta com o apoio de
-                prefeituras, ONGs e empresas parceiras, que financiam o acesso
-                para comunidades, enquanto a plataforma fornece toda a estrutura
-                de ensino. O conecta+ tem como objetivo reduzir a exclusão
-                digital no Brasil, ampliando o acesso a serviços essenciais e
-                promovendo a inclusão social por meio da tecnologia.
-              </p>
-            </div>
+            <br />
           </div>
-        </div>
-      </div>
-    </div>
-    <!-- About End -->
-
-    <!-- Team Start -->
-    <div class="container-xxl py-5">
-      <div class="container">
-        <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
-          <h6 class="section-title bg-white text-center text-primary px-3">
-            Nossos Valores
-          </h6>
-          <br />
-        </div>
-        <div class="row g-4">
-          <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
-            <div class="team-item bg-light">
-              <div class="overflow-hidden">
-                <img class="img-fluid" src="img/team-1.jpg" alt="" />
-              </div>
-              <div
-                class="position-relative d-flex justify-content-center"
-                style="margin-top: -23px"
-              ></div>
-              <div class="text-center p-4">
-                <h5 class="mb-0">Segurança Digital</h5>
-                <small
-                  >Promover a conscientização e práticas seguras no uso da
-                  tecnologia digital, além da segurança de dados.</small
-                >
+          <div class="row g-4">
+            <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+              <div class="team-item bg-light">
+                <div class="overflow-hidden"></div>
+                <div
+                  class="position-relative d-flex justify-content-center"
+                  style="margin-top: -23px"
+                ></div>
+                <div class="text-center p-4">
+                  <h5 class="mb-0">Segurança Digital</h5>
+                  <small
+                    >Promover a conscientização e práticas seguras no uso da
+                    tecnologia digital, além da segurança de dados.</small
+                  >
+                </div>
               </div>
             </div>
-          </div>
-          <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
-            <div class="team-item bg-light">
-              <div class="overflow-hidden">
-                <img class="img-fluid" src="img/team-2.jpg" alt="" />
-              </div>
-              <div
-                class="position-relative d-flex justify-content-center"
-                style="margin-top: -23px"
-              ></div>
-              <div class="text-center p-4">
-                <h5 class="mb-0">Transformação Social</h5>
-                <small
-                  >Utilizar a educação digital como ferramenta para redução das
-                  desigualdades sociais
-                </small>
+            <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+              <div class="team-item bg-light">
+                <div class="overflow-hidden"></div>
+                <div
+                  class="position-relative d-flex justify-content-center"
+                  style="margin-top: -23px"
+                ></div>
+                <div class="text-center p-4">
+                  <h5 class="mb-0">Transformação Social</h5>
+                  <small
+                    >Utilizar a educação digital como ferramenta para redução
+                    das desigualdades sociais
+                  </small>
+                </div>
               </div>
             </div>
-          </div>
-          <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
-            <div class="team-item bg-light">
-              <div class="overflow-hidden">
-                <img class="img-fluid" src="img/team-3.jpg" alt="" />
-              </div>
-              <div
-                class="position-relative d-flex justify-content-center"
-                style="margin-top: -23px"
-              ></div>
-              <div class="text-center p-4">
-                <h5 class="mb-0">Inclusão</h5>
-                <small
-                  >Garantir que todas as pessoas, independentemente de condição
-                  social tenham acesso às tecnologias digitais.</small
-                >
+            <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+              <div class="team-item bg-light">
+                <div class="overflow-hidden"></div>
+                <div
+                  class="position-relative d-flex justify-content-center"
+                  style="margin-top: -23px"
+                ></div>
+                <div class="text-center p-4">
+                  <h5 class="mb-0">Inclusão</h5>
+                  <small
+                    >Garantir que todas as pessoas, independentemente de
+                    condição social tenham acesso às tecnologias
+                    digitais.</small
+                  >
+                </div>
               </div>
             </div>
-          </div>
-          <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.7s">
-            <div class="team-item bg-light">
-              <div class="overflow-hidden">
-                <img class="img-fluid" src="img/team-4.jpg" alt="" />
-              </div>
-              <div
-                class="position-relative d-flex justify-content-center"
-                style="margin-top: -23px"
-              ></div>
-              <div class="text-center p-4">
-                <h5 class="mb-0">Redução de Barreiras</h5>
-                <small
-                  >Temos como foco a redução de barreiras para o acesso à
-                  tecnologia, assim democratizando o conhecimneto</small
-                >
+            <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.7s">
+              <div class="team-item bg-light">
+                <div class="overflow-hidden"></div>
+                <div
+                  class="position-relative d-flex justify-content-center"
+                  style="margin-top: -23px"
+                ></div>
+                <div class="text-center p-4">
+                  <h5 class="mb-0">Redução de Barreiras</h5>
+                  <small
+                    >Temos como foco a redução de barreiras para o acesso à
+                    tecnologia, assim democratizando o conhecimneto</small
+                  >
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-    <!-- Team End -->
+      <!-- Team End -->
 
-    <!-- Footer Start -->
+      <!-- Footer Start -->
+    </main>
     <div
       class="container-fluid bg-dark text-light footer pt-5 mt-5 wow fadeIn"
       data-wow-delay="0.1s"
@@ -435,7 +454,10 @@
     <!-- Footer End -->
 
     <!-- Back to Top -->
-    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"
+    <a
+      href="#"
+      class="btn btn-lg btn-primary btn-lg-square back-to-top"
+      aria-label="Voltar ao topo"
       ><i class="bi bi-arrow-up"></i
     ></a>
 
