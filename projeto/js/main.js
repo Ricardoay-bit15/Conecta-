@@ -42,7 +42,7 @@
           {
             id: "email-intro",
             title: "O que é Email e para que serve?",
-            videoUrl: "https://www.youtube-nocookie.com/embed/5Be2YnlRIg8",
+            videoUrl: "https://www.youtube.com/embed/5Be2YnlRIg8",
             videoCredit: "Crédito: Link Nacional",
             pdfUrl: "documents/04_criando_seu_email.pdf",
             featured: true,
