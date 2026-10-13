@@ -835,3 +835,48 @@ if (themeToggle) {
 }
 
 lucide.createIcons();
+
+
+// VLIBRAS CODIGO API 
+// Aguarda o documento estar pronto para evitar erros de renderização
+window.addEventListener('defer', () => {
+  inicializarVLibras();
+}, { once: true });
+
+// Fallback caso o evento defer/DOMContentLoaded já tenha passado
+if (document.readyState === 'complete' || document.readyState === 'interactive') {
+  inicializarVLibras();
+} else {
+  window.addEventListener('DOMContentLoaded', inicializarVLibras);
+}
+
+function inicializarVLibras() {
+  // Evita duplicar o widget caso a função rode duas vezes
+  if (document.querySelector('[vw]')) return;
+
+  // 1. Injeta a estrutura de marcação HTML necessária do VLibras
+  const vLibrasDiv = document.createElement('div');
+  vLibrasDiv.setAttribute('vw', '');
+  vLibrasDiv.classList.add('enabled');
+  vLibrasDiv.innerHTML = `
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  `;
+  document.body.appendChild(vLibrasDiv);
+
+  // 2. Cria a tag de script para carregar a API externa do governo
+  const scriptVLibras = document.createElement('script');
+  scriptVLibras.src = 'https://vlibras.gov.br/app/vlibras-plugin.js';
+  scriptVLibras.async = true;
+
+  // 3. Inicializa o Widget na tela assim que o download do script terminar
+  scriptVLibras.onload = () => {
+    if (window.VLibras) {
+      new window.VLibras.Widget('https://vlibras.gov.br/app');
+    }
+  };
+
+  document.body.appendChild(scriptVLibras);
+}
