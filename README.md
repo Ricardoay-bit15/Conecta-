@@ -20,3 +20,7 @@ php -S localhost:8000 -t projeto
 ```
 
 Depois acesse `http://localhost:8000`. Em produção, publique apenas atrás de HTTPS. As senhas são armazenadas com `password_hash()` e verificadas com `password_verify()`; e-mail e nome permanecem disponíveis para autenticação e exibição.
+
+## Vídeos dos cursos
+
+Os vídeos do YouTube precisam ser exibidos dentro de uma página servida por HTTP ou HTTPS. Abrir `courses.html` diretamente como arquivo local (`file://`) pode causar o erro 153 por falta de origem/referência para o player. Para testar apenas o site estático, execute `python -m http.server 8000 --directory projeto` na raiz do repositório e acesse `http://localhost:8000/courses.html`.

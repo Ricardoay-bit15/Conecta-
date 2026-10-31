@@ -42,23 +42,20 @@
           {
             id: "email-intro",
             title: "O que é Email e para que serve?",
-            videoUrl: "https://www.youtube.com/embed/5Be2YnlRIg8",
-            videoCredit: "Crédito: Link Nacional",
+            videoUrl: "https://www.youtube.com/embed/I81ZCxFGsuU",
+            videoWatchUrl: "https://www.youtube.com/watch?v=I81ZCxFGsuU",
+            videoCredit: "Crédito: Anny Notícias (YouTube)",
             pdfUrl: "documents/04_criando_seu_email.pdf",
             featured: true,
           },
           {
             id: "email-criar",
             title: "Criando seu Primeiro Email",
-            videoUrl: "https://www.youtube.com/embed/WqLSLHtSdKw",
-            videoCredit: "Crédito: Canal do YouTube",
             pdfUrl: "documents/04_criando_seu_email.pdf",
           },
           {
             id: "email-seguranca",
             title: "Segurança do Email",
-            videoUrl: "https://www.youtube.com/embed/4sPBHNsaHxE",
-            videoCredit: "Crédito: Canal do YouTube",
             pdfUrl: "documents/04_criando_seu_email.pdf",
           },
         ],
@@ -74,22 +71,20 @@
           {
             id: "redes-intro",
             title: "Introdução às Redes Sociais",
-            videoUrl: "https://www.youtube.com/embed/QKkVJHO6fqA",
-            videoCredit: "Crédito: Canal do YouTube",
+            videoUrl: "https://www.youtube.com/embed/BszYeoeiHF0",
+            videoWatchUrl: "https://www.youtube.com/watch?v=BszYeoeiHF0",
+            videoCredit:
+              "Crédito: Vivo (YouTube). Substitui o link enviado, que estava indisponível.",
             pdfUrl: "documents/07_redes_sociais.pdf",
           },
           {
             id: "redes-facebook",
             title: "Facebook: Como Usar",
-            videoUrl: "https://www.youtube.com/embed/u8aRxS8hYSc",
-            videoCredit: "Crédito: Canal do YouTube",
             pdfUrl: "documents/07_redes_sociais.pdf",
           },
           {
             id: "redes-seguranca",
             title: "Segurança nas Redes Sociais",
-            videoUrl: "https://www.youtube.com/embed/Uw8KHBqMZa8",
-            videoCredit: "Crédito: Canal do YouTube",
             pdfUrl: "documents/07_redes_sociais.pdf",
           },
         ],
@@ -104,22 +99,19 @@
           {
             id: "seg-intro",
             title: "Segurança Básica na Internet",
-            videoUrl: "https://www.youtube.com/embed/JLjQ3rXm6_I",
-            videoCredit: "Crédito: Canal do YouTube",
+            videoUrl: "https://www.youtube.com/embed/5iDGQx4dwsY",
+            videoWatchUrl: "https://www.youtube.com/watch?v=5iDGQx4dwsY",
+            videoCredit: "Crédito: Nexo Jornal (YouTube)",
             pdfUrl: "documents/06_seguranca_online.pdf",
           },
           {
             id: "seg-senhas",
             title: "Criando Senhas Seguras",
-            videoUrl: "https://www.youtube.com/embed/nA0sXHqCDFI",
-            videoCredit: "Crédito: Canal do YouTube",
             pdfUrl: "documents/06_seguranca_online.pdf",
           },
           {
             id: "seg-fraudes",
             title: "Evitando Fraudes Online",
-            videoUrl: "https://www.youtube.com/embed/3hZ9-wFFhBA",
-            videoCredit: "Crédito: Canal do YouTube",
             pdfUrl: "documents/06_seguranca_online.pdf",
           },
         ],
@@ -135,23 +127,20 @@
           {
             id: "celular-intro",
             title: "Como Usar seu Celular",
-            videoUrl: "https://www.youtube.com/embed/U3qgEPgI0bo",
-            videoCredit: "Crédito: Canal do YouTube",
+            videoUrl: "https://www.youtube.com/embed/XGW_BuphW3g",
+            videoWatchUrl: "https://www.youtube.com/watch?v=XGW_BuphW3g",
+            videoCredit: "Crédito: Curso Rápido (YouTube)",
             pdfUrl: "documents/01_como_usar_celular.pdf",
             featured: true,
           },
           {
             id: "celular-botoes",
             title: "Conhecendo os Botões",
-            videoUrl: "https://www.youtube.com/embed/QKkVJHO6fqA",
-            videoCredit: "Crédito: Canal do YouTube",
             pdfUrl: "documents/01_como_usar_celular.pdf",
           },
           {
             id: "celular-config",
             title: "Configurações Básicas",
-            videoUrl: "https://www.youtube.com/embed/Uw8KHBqMZa8",
-            videoCredit: "Crédito: Canal do YouTube",
             pdfUrl: "documents/01_como_usar_celular.pdf",
           },
         ],
@@ -167,23 +156,20 @@
           {
             id: "fotos-intro",
             title: "Capturando Fotos e Vídeos",
-            videoUrl: "https://www.youtube.com/embed/WqLSLHtSdKw",
-            videoCredit: "Crédito: Canal do YouTube",
+            videoUrl: "https://www.youtube.com/embed/8J_p9txZYuc",
+            videoWatchUrl: "https://www.youtube.com/watch?v=8J_p9txZYuc",
+            videoCredit: "Crédito: Curso Rápido (YouTube)",
             pdfUrl: "documents/02_tirando_fotos_e_videos.pdf",
             featured: true,
           },
           {
             id: "fotos-galeria",
             title: "Organizando Sua Galeria",
-            videoUrl: "https://www.youtube.com/embed/u8aRxS8hYSc",
-            videoCredit: "Crédito: Canal do YouTube",
             pdfUrl: "documents/02_tirando_fotos_e_videos.pdf",
           },
           {
             id: "fotos-edicao",
             title: "Editando Seus Conteúdos",
-            videoUrl: "https://www.youtube.com/embed/nA0sXHqCDFI",
-            videoCredit: "Crédito: Canal do YouTube",
             pdfUrl: "documents/02_tirando_fotos_e_videos.pdf",
           },
         ],
@@ -199,23 +185,20 @@
           {
             id: "whatsapp-intro",
             title: "Começando com WhatsApp",
-            videoUrl: "https://www.youtube.com/embed/4sPBHNsaHxE",
-            videoCredit: "Crédito: Canal do YouTube",
+            videoUrl: "https://www.youtube.com/embed/rwuCmPJrFfk",
+            videoWatchUrl: "https://www.youtube.com/watch?v=rwuCmPJrFfk",
+            videoCredit: "Crédito: Vivo (YouTube)",
             pdfUrl: "documents/03_whatsapp_do_zero.pdf",
             featured: true,
           },
           {
             id: "whatsapp-mensagens",
             title: "Enviando Mensagens",
-            videoUrl: "https://www.youtube.com/embed/JLjQ3rXm6_I",
-            videoCredit: "Crédito: Canal do YouTube",
             pdfUrl: "documents/03_whatsapp_do_zero.pdf",
           },
           {
             id: "whatsapp-chamadas",
             title: "Ligações e Videochamadas",
-            videoUrl: "https://www.youtube.com/embed/3hZ9-wFFhBA",
-            videoCredit: "Crédito: Canal do YouTube",
             pdfUrl: "documents/03_whatsapp_do_zero.pdf",
           },
         ],
@@ -231,23 +214,21 @@
           {
             id: "internet-intro",
             title: "Navegando a Internet",
-            videoUrl: "https://www.youtube.com/embed/U3qgEPgI0bo",
-            videoCredit: "Crédito: Canal do YouTube",
+            videoUrl: "https://www.youtube.com/embed/kAkohyrTynM",
+            videoWatchUrl: "https://www.youtube.com/watch?v=kAkohyrTynM",
+            videoCredit:
+              "Crédito: Conecta Nuvem - Workspace - Google Cloud Partner (YouTube)",
             pdfUrl: "documents/05_navegando_na_internet.pdf",
             featured: true,
           },
           {
             id: "internet-buscas",
             title: "Fazendo Buscas Eficientes",
-            videoUrl: "https://www.youtube.com/embed/QKkVJHO6fqA",
-            videoCredit: "Crédito: Canal do YouTube",
             pdfUrl: "documents/05_navegando_na_internet.pdf",
           },
           {
             id: "internet-favoritos",
             title: "Favoritos e Histórico",
-            videoUrl: "https://www.youtube.com/embed/WqLSLHtSdKw",
-            videoCredit: "Crédito: Canal do YouTube",
             pdfUrl: "documents/05_navegando_na_internet.pdf",
           },
         ],
@@ -263,23 +244,20 @@
           {
             id: "curriculo-intro",
             title: "Criando Seu Currículo Digital",
-            videoUrl: "https://www.youtube.com/embed/u8aRxS8hYSc",
-            videoCredit: "Crédito: Canal do YouTube",
+            videoUrl: "https://www.youtube.com/embed/-OZImFrCgpY",
+            videoWatchUrl: "https://www.youtube.com/watch?v=-OZImFrCgpY",
+            videoCredit: "Crédito: Carol Indica (YouTube)",
             pdfUrl: "documents/08_curriculo_online.pdf",
             featured: true,
           },
           {
             id: "curriculo-formatacao",
             title: "Formatação Profissional",
-            videoUrl: "https://www.youtube.com/embed/nA0sXHqCDFI",
-            videoCredit: "Crédito: Canal do YouTube",
             pdfUrl: "documents/08_curriculo_online.pdf",
           },
           {
             id: "curriculo-compartilhamento",
             title: "Compartilhando Online",
-            videoUrl: "https://www.youtube.com/embed/4sPBHNsaHxE",
-            videoCredit: "Crédito: Canal do YouTube",
             pdfUrl: "documents/08_curriculo_online.pdf",
           },
         ],
@@ -295,23 +273,21 @@
           {
             id: "linkedin-intro",
             title: "Primeiros Passos no LinkedIn",
-            videoUrl: "https://www.youtube.com/embed/Uw8KHBqMZa8",
-            videoCredit: "Crédito: Canal do YouTube",
+            videoUrl: "https://www.youtube.com/embed/cN2tNMGI6gM",
+            videoWatchUrl: "https://www.youtube.com/watch?v=cN2tNMGI6gM",
+            videoCredit:
+              "Crédito: Bruno Mendes - Empregado Magnético (YouTube)",
             pdfUrl: "documents/09_linkedin_para_iniciantes.pdf",
             featured: true,
           },
           {
             id: "linkedin-perfil",
             title: "Construindo Seu Perfil",
-            videoUrl: "https://www.youtube.com/embed/JLjQ3rXm6_I",
-            videoCredit: "Crédito: Canal do YouTube",
             pdfUrl: "documents/09_linkedin_para_iniciantes.pdf",
           },
           {
             id: "linkedin-conexoes",
             title: "Conectando Profissionalmente",
-            videoUrl: "https://www.youtube.com/embed/3hZ9-wFFhBA",
-            videoCredit: "Crédito: Canal do YouTube",
             pdfUrl: "documents/09_linkedin_para_iniciantes.pdf",
           },
         ],
@@ -327,23 +303,20 @@
           {
             id: "excel-intro",
             title: "Introdução a Planilhas",
-            videoUrl: "https://www.youtube.com/embed/U3qgEPgI0bo",
-            videoCredit: "Crédito: Canal do YouTube",
+            videoUrl: "https://www.youtube.com/embed/IgcGk4bc970",
+            videoWatchUrl: "https://www.youtube.com/watch?v=IgcGk4bc970",
+            videoCredit: "Crédito: Me Ensina (YouTube)",
             pdfUrl: "documents/10_excel_planilhas.pdf",
             featured: true,
           },
           {
             id: "excel-criacao",
             title: "Criando e Formatando",
-            videoUrl: "https://www.youtube.com/embed/QKkVJHO6fqA",
-            videoCredit: "Crédito: Canal do YouTube",
             pdfUrl: "documents/10_excel_planilhas.pdf",
           },
           {
             id: "excel-formulas",
             title: "Fórmulas Básicas",
-            videoUrl: "https://www.youtube.com/embed/WqLSLHtSdKw",
-            videoCredit: "Crédito: Canal do YouTube",
             pdfUrl: "documents/10_excel_planilhas.pdf",
           },
         ],
@@ -359,23 +332,20 @@
           {
             id: "governo-intro",
             title: "Serviços Governamentais Online",
-            videoUrl: "https://www.youtube.com/embed/u8aRxS8hYSc",
-            videoCredit: "Crédito: Canal do YouTube",
+            videoUrl: "https://www.youtube.com/embed/HIkC8jnbQ0g",
+            videoWatchUrl: "https://www.youtube.com/watch?v=HIkC8jnbQ0g",
+            videoCredit: "Crédito: PC DICAS (YouTube)",
             pdfUrl: "documents/11_governo_digital.pdf",
             featured: true,
           },
           {
             id: "governo-portais",
             title: "Acessando Portais Públicos",
-            videoUrl: "https://www.youtube.com/embed/nA0sXHqCDFI",
-            videoCredit: "Crédito: Canal do YouTube",
             pdfUrl: "documents/11_governo_digital.pdf",
           },
           {
             id: "governo-documentos",
             title: "Documentos Digitais",
-            videoUrl: "https://www.youtube.com/embed/4sPBHNsaHxE",
-            videoCredit: "Crédito: Canal do YouTube",
             pdfUrl: "documents/11_governo_digital.pdf",
           },
         ],
@@ -391,23 +361,20 @@
           {
             id: "banco-intro",
             title: "Banco Digital e PIX",
-            videoUrl: "https://www.youtube.com/embed/Uw8KHBqMZa8",
-            videoCredit: "Crédito: Canal do YouTube",
+            videoUrl: "https://www.youtube.com/embed/RdBwmVuvDCI",
+            videoWatchUrl: "https://www.youtube.com/watch?v=RdBwmVuvDCI",
+            videoCredit: "Crédito: Acordo Certo (YouTube)",
             pdfUrl: "documents/12_banco_digital_pix.pdf",
             featured: true,
           },
           {
             id: "banco-transferencias",
             title: "Realizando Transferências",
-            videoUrl: "https://www.youtube.com/embed/JLjQ3rXm6_I",
-            videoCredit: "Crédito: Canal do YouTube",
             pdfUrl: "documents/12_banco_digital_pix.pdf",
           },
           {
             id: "banco-seguranca",
             title: "Segurança Bancária",
-            videoUrl: "https://www.youtube.com/embed/3hZ9-wFFhBA",
-            videoCredit: "Crédito: Canal do YouTube",
             pdfUrl: "documents/12_banco_digital_pix.pdf",
           },
         ],
@@ -618,6 +585,8 @@
   // Carregar conteúdo do submódulo
   function loadSubmoduleContent(moduleId, submoduleId) {
     const module = coursesData.modules.find((m) => m.id === moduleId);
+    if (!module) return;
+
     const submodule = module.submodules.find((s) => s.id === submoduleId);
 
     if (submodule) {
@@ -627,9 +596,22 @@
       const pdfFileName = normalizedPdfUrl.split("/").pop() || "document.pdf";
 
       document.getElementById("submodule-title").textContent = submodule.title;
-      document.getElementById("video-frame").src = submodule.videoUrl;
-      document.getElementById("video-credit").textContent =
-        submodule.videoCredit;
+      const videoSection = document.getElementById("video-section");
+      const videoFrame = document.getElementById("video-frame");
+      const videoCredit = document.getElementById("video-credit");
+      const videoOpenLink = document.getElementById("video-open-link");
+
+      if (submodule.videoUrl) {
+        videoSection.hidden = false;
+        videoFrame.src = submodule.videoUrl;
+        videoFrame.title = `Videoaula: ${submodule.title}`;
+        videoCredit.textContent = submodule.videoCredit;
+        videoOpenLink.href = submodule.videoWatchUrl;
+      } else {
+        videoFrame.removeAttribute("src");
+        videoSection.hidden = true;
+      }
+
       const pdfDownloadBtn = document.getElementById("pdf-download-btn");
       const pdfViewBtn = document.getElementById("pdf-view-btn");
       pdfDownloadBtn.href = normalizedPdfUrl;
@@ -836,28 +818,34 @@ if (themeToggle) {
 
 lucide.createIcons();
 
-
-// VLIBRAS CODIGO API 
+// VLIBRAS CODIGO API
 // Aguarda o documento estar pronto para evitar erros de renderização
-window.addEventListener('defer', () => {
-  inicializarVLibras();
-}, { once: true });
+window.addEventListener(
+  "defer",
+  () => {
+    inicializarVLibras();
+  },
+  { once: true },
+);
 
 // Fallback caso o evento defer/DOMContentLoaded já tenha passado
-if (document.readyState === 'complete' || document.readyState === 'interactive') {
+if (
+  document.readyState === "complete" ||
+  document.readyState === "interactive"
+) {
   inicializarVLibras();
 } else {
-  window.addEventListener('DOMContentLoaded', inicializarVLibras);
+  window.addEventListener("DOMContentLoaded", inicializarVLibras);
 }
 
 function inicializarVLibras() {
   // Evita duplicar o widget caso a função rode duas vezes
-  if (document.querySelector('[vw]')) return;
+  if (document.querySelector("[vw]")) return;
 
   // 1. Injeta a estrutura de marcação HTML necessária do VLibras
-  const vLibrasDiv = document.createElement('div');
-  vLibrasDiv.setAttribute('vw', '');
-  vLibrasDiv.classList.add('enabled');
+  const vLibrasDiv = document.createElement("div");
+  vLibrasDiv.setAttribute("vw", "");
+  vLibrasDiv.classList.add("enabled");
   vLibrasDiv.innerHTML = `
     <div vw-access-button class="active"></div>
     <div vw-plugin-wrapper>
@@ -867,14 +855,14 @@ function inicializarVLibras() {
   document.body.appendChild(vLibrasDiv);
 
   // 2. Cria a tag de script para carregar a API externa do governo
-  const scriptVLibras = document.createElement('script');
-  scriptVLibras.src = 'https://vlibras.gov.br/app/vlibras-plugin.js';
+  const scriptVLibras = document.createElement("script");
+  scriptVLibras.src = "https://vlibras.gov.br/app/vlibras-plugin.js";
   scriptVLibras.async = true;
 
   // 3. Inicializa o Widget na tela assim que o download do script terminar
   scriptVLibras.onload = () => {
     if (window.VLibras) {
-      new window.VLibras.Widget('https://vlibras.gov.br/app');
+      new window.VLibras.Widget("https://vlibras.gov.br/app");
     }
   };
 

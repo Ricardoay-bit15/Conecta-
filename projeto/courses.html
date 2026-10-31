@@ -270,7 +270,7 @@
                   </div>
 
                   <!-- Vídeo YouTube -->
-                  <div class="mb-4">
+                  <section id="video-section" class="mb-4" hidden>
                     <h5
                       id="submodule-title"
                       class="mb-3"
@@ -284,6 +284,15 @@
                         id="video-frame"
                         src=""
                         title="Vídeo do Sub-módulo"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allow="
+                          accelerometer;
+                          autoplay;
+                          clipboard-write;
+                          encrypted-media;
+                          gyroscope;
+                          picture-in-picture;
+                        "
                         allowfullscreen=""
                         loading="lazy"
                       ></iframe>
@@ -291,7 +300,16 @@
                     <small class="text-muted d-block mb-3" id="video-credit">
                       Créditos do vídeo
                     </small>
-                  </div>
+                    <a
+                      id="video-open-link"
+                      class="btn btn-outline-primary"
+                      href="#"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Abrir vídeo no YouTube
+                    </a>
+                  </section>
 
                   <!-- Documentos PDF -->
                   <div class="border-top pt-4">
