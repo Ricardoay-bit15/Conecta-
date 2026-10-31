@@ -4,12 +4,19 @@
   const bank = window.CONECTA_ASSESSMENTS;
   const root = document.getElementById("assessment-root");
   const kind = document.body.dataset.assessmentKind;
-  const moduleId = document.body.dataset.moduleId;
+  const requestedSubmoduleId =
+    document.body.dataset.submoduleId ||
+    new URLSearchParams(window.location.search).get("submodule");
+  const submoduleQuiz = requestedSubmoduleId
+    ? window.CONECTA_SUBMODULE_QUIZZES?.[requestedSubmoduleId]
+    : null;
+  const moduleId = submoduleQuiz?.moduleId ?? document.body.dataset.moduleId;
 
   if (
     !root ||
     !bank ||
     !bank.modules[moduleId] ||
+    (requestedSubmoduleId && !submoduleQuiz) ||
     !["quiz", "avaliacao"].includes(kind)
   ) {
     if (root) root.textContent = "Não foi possível carregar esta avaliação.";
@@ -18,15 +25,19 @@
 
   const courseModule = bank.modules[moduleId];
   const isQuiz = kind === "quiz";
-  const questions = isQuiz ? courseModule.quiz : courseModule.avaliacao;
+  const questions = isQuiz
+    ? (submoduleQuiz?.questions ?? courseModule.quiz)
+    : courseModule.avaliacao;
   const title = isQuiz ? "Quiz" : "Prova do módulo";
   const heading = document.getElementById("assessment-title");
   const moduleHeading = document.getElementById("module-title");
   const pageMeta = document.getElementById("assessment-meta");
 
-  document.title = `${title}: ${courseModule.name} | Conecta+`;
-  heading.textContent = title;
-  moduleHeading.textContent = courseModule.name;
+  document.title = `${title}: ${submoduleQuiz?.submoduleTitle ?? courseModule.name} | Conecta+`;
+  heading.textContent = submoduleQuiz ? "Quiz do submódulo" : title;
+  moduleHeading.textContent = submoduleQuiz
+    ? `${courseModule.name} · ${submoduleQuiz.submoduleTitle}`
+    : courseModule.name;
   pageMeta.textContent = `${questions.length} questões`;
 
   const form = document.createElement("form");
