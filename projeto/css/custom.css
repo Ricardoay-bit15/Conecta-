@@ -374,8 +374,26 @@ body.dark-theme h6.section-title::after {
 
 /* Sidebar */
 .module-sidebar {
-  max-height: calc(100vh - 250px);
-  overflow-y: auto;
+  position: static;
+  max-height: none;
+  overflow: visible;
+}
+
+.module-sidebar .card-body {
+  min-width: 0;
+}
+
+@media (min-width: 992px) {
+  .module-sidebar {
+    position: sticky;
+    top: calc(var(--course-navbar-offset, 6rem) + 1rem);
+    z-index: 100;
+    max-height: calc(100vh - var(--course-navbar-offset, 6rem) - 2rem);
+    max-height: calc(100dvh - var(--course-navbar-offset, 6rem) - 2rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
 }
 
 .module-sidebar::-webkit-scrollbar {
@@ -398,9 +416,14 @@ body.dark-theme h6.section-title::after {
 
 /* Submodule List Items */
 .submodule-item {
+  min-height: 3.25rem;
+  white-space: normal;
   padding: 0.75rem 1rem !important;
   border-left: 4px solid transparent !important;
-  transition: all 0.2s ease !important;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease !important;
 }
 
 .submodule-item:hover {
@@ -412,6 +435,11 @@ body.dark-theme h6.section-title::after {
   background-color: #f0fbfc !important;
   border-left-color: #06bbcc !important;
   font-weight: 600;
+}
+
+.submodule-item:focus-visible {
+  position: relative;
+  z-index: 1;
 }
 
 .submodule-item.active i {
@@ -500,13 +528,16 @@ body.dark-theme h6.section-title::after {
 /* Responsividade */
 @media (max-width: 768px) {
   .module-sidebar {
-    max-height: 300px;
+    position: static;
+    max-height: none;
+    overflow: visible;
     margin-bottom: 2rem;
-    order: 2;
   }
 
-  .main-content-card {
-    order: 1;
+  .module-sidebar .card-body {
+    max-height: min(45vh, 18rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .featured-card .card-body {
