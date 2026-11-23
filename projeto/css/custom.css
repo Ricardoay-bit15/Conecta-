@@ -772,3 +772,222 @@ body.dark-theme .mb-0 {
   justify-content: center;
   flex: 0 0 auto;
 }
+
+.admin-body {
+  min-height: 100vh;
+  background: #f4f7fc;
+  color: #1e2537;
+}
+
+.admin-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  min-height: 4.25rem;
+  padding: 0.65rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: #ffffff;
+  border-bottom: 1px solid #e6ebf4;
+  box-shadow: 0 3px 14px rgba(30, 37, 55, 0.05);
+}
+
+.admin-brand {
+  color: #1e2537;
+  font-family: "Nunito", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.admin-brand:hover {
+  color: var(--primary-color);
+}
+
+.admin-brand span {
+  color: var(--primary-color);
+}
+
+.admin-brand small {
+  display: block;
+  margin-top: -0.2rem;
+  color: #69758b;
+  font-family: "Heebo", sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.admin-account {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: #43506a;
+  font-size: 0.9rem;
+}
+
+.admin-account form {
+  margin: 0;
+}
+
+.admin-layout {
+  min-height: calc(100vh - 4.25rem);
+}
+
+.admin-sidebar {
+  padding: 1.25rem 1rem;
+  background: #ffffff;
+  border-bottom: 1px solid #e6ebf4;
+}
+
+.admin-menu summary {
+  padding: 0.75rem 0.85rem;
+  color: #43506a;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-nav {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+
+.admin-nav-link {
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.7rem;
+  color: #43506a;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.admin-nav-link:hover {
+  background: #f0f5ff;
+  color: var(--primary-color);
+}
+
+.admin-nav-link.active {
+  background: #eaf1ff;
+  color: var(--primary-color);
+}
+
+.admin-nav-mark {
+  width: 0.55rem;
+  height: 0.55rem;
+  flex: 0 0 0.55rem;
+  border: 2px solid currentColor;
+  border-radius: 0.2rem;
+  opacity: 0.75;
+}
+
+.admin-nav-link.active .admin-nav-mark {
+  background: currentColor;
+  opacity: 1;
+}
+
+.admin-public-links {
+  display: grid;
+  gap: 0.35rem;
+  margin: 1.5rem 0.85rem 0;
+  padding-top: 1rem;
+  border-top: 1px solid #e6ebf4;
+}
+
+.admin-public-links p {
+  margin-bottom: 0.35rem;
+  color: #7a879b;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.admin-public-links a {
+  width: fit-content;
+  padding: 0.2rem 0;
+  color: #53617a;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.admin-public-links a:hover {
+  color: var(--primary-color);
+  text-decoration: underline;
+}
+
+.admin-main {
+  min-width: 0;
+  padding: 1.5rem clamp(1rem, 3vw, 2.5rem) 3rem;
+}
+
+.admin-page-heading {
+  margin-bottom: 1.5rem;
+}
+
+.admin-page-heading h1 {
+  margin: 0;
+  color: #1e2537;
+  font-family: "Nunito", sans-serif;
+  font-size: clamp(1.7rem, 3vw, 2.25rem);
+  font-weight: 800;
+}
+
+.admin-eyebrow {
+  margin-bottom: 0.35rem;
+  color: #73819a;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 992px) {
+  .admin-layout {
+    display: grid;
+    grid-template-columns: 16.5rem minmax(0, 1fr);
+  }
+
+  .admin-sidebar {
+    position: sticky;
+    top: 4.25rem;
+    align-self: start;
+    height: calc(100vh - 4.25rem);
+    overflow-y: auto;
+    border-right: 1px solid #e6ebf4;
+    border-bottom: 0;
+  }
+
+  .admin-menu summary {
+    display: none;
+  }
+
+  .admin-nav {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 575px) {
+  .admin-topbar {
+    padding: 0.6rem 0.85rem;
+  }
+
+  .admin-account {
+    gap: 0.55rem;
+    font-size: 0.8rem;
+  }
+
+  .admin-nav {
+    grid-template-columns: 1fr;
+  }
+}

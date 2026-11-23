@@ -267,6 +267,8 @@ CREATE TABLE contato (
     email VARCHAR(150) NOT NULL,
     assunto VARCHAR(150),
     mensagem TEXT NOT NULL,
+    tipo VARCHAR(20) NOT NULL DEFAULT 'suporte'
+        CONSTRAINT ck_contato_tipo CHECK (tipo IN ('suporte', 'erro')),
     status VARCHAR(20) NOT NULL DEFAULT 'pendente'
         CHECK (status IN ('pendente', 'em_analise', 'respondido')),
     admin_id UUID,
