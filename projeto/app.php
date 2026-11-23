@@ -70,6 +70,22 @@ function redirecionar(string $destino): never
     exit;
 }
 
+function autenticar(string $papel, string $id, string $nome, ?string $permissao = null): never
+{
+    session_regenerate_id(true);
+    $_SESSION = [
+        'papel' => $papel,
+        $papel === 'admin' ? 'admin_id' : 'usuario_id' => $id,
+        'usuario_nome' => $nome,
+        'csrf_token' => bin2hex(random_bytes(32)),
+    ];
+    if ($papel === 'admin') {
+        $_SESSION['permissao_admin'] = $permissao;
+    }
+
+    redirecionar($papel === 'admin' ? 'painel_admin.php' : 'painel_usuario.php');
+}
+
 function mostrarErroAplicacao(int $status): never
 {
     if (!headers_sent()) {
