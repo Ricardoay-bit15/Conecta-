@@ -128,56 +128,83 @@ renderPortalStart($modulo['titulo'], 'usuario', $usuario['nome']);
 <p><?= escapar($modulo['descricao'] ?? '') ?></p>
 <p class="text-muted"><?= escapar($modulo['categoria']) ?></p>
 <?php if ($erro !== ''): ?><div class="alert alert-danger" role="alert"><?= escapar($erro) ?></div><?php endif; ?>
-<h2 class="h4 mt-4">Etapas do módulo</h2>
+<h2 class="h4 mt-4" id="etapas-do-modulo">Etapas do módulo</h2>
 <?php if ($submodulos === []): ?>
   <p>Este módulo ainda não tem etapas publicadas.</p>
 <?php else: ?>
-  <div class="list-group">
+  <div class="db-submodule-list">
     <?php foreach ($submodulos as $submodulo): ?>
-      <article class="list-group-item">
-        <div class="d-flex justify-content-between flex-wrap gap-2">
-          <h3 class="h5"><?= escapar($submodulo['titulo']) ?></h3>
-          <span class="badge bg-secondary align-self-start"><?= escapar(str_replace('_', ' ', $submodulo['status'])) ?></span>
-        </div>
-        <?php if ($submodulo['url_video'] && urlHttpsValida((string) $submodulo['url_video'])): ?>
-          <p><a href="<?= escapar($submodulo['url_video']) ?>" target="_blank" rel="noopener noreferrer">Assistir ao vídeo (abre em outra aba)</a></p>
-        <?php endif; ?>
-        <?php if ($submodulo['url_pdf'] && urlPdfValida((string) $submodulo['url_pdf'])): ?>
-          <div class="d-flex flex-wrap gap-2 mb-3">
-            <a class="btn btn-sm btn-outline-primary" href="<?= escapar($submodulo['url_pdf']) ?>" target="_blank" rel="noopener noreferrer">Visualizar PDF</a>
-            <a class="btn btn-sm btn-outline-secondary" href="<?= escapar($submodulo['url_pdf']) ?>" download>Baixar PDF</a>
+      <article class="db-submodule-card">
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-4">
+            <div class="db-submodule-activities">
+              <div class="db-submodule-heading">
+                <h3 class="h5"><?= escapar($submodulo['titulo']) ?></h3>
+                <span class="db-submodule-status"><?= escapar(str_replace('_', ' ', $submodulo['status'])) ?></span>
+              </div>
+              <section aria-labelledby="quizzes-<?= escapar((string) $submodulo['id']) ?>">
+                <h4 class="h6" id="quizzes-<?= escapar((string) $submodulo['id']) ?>">Quiz da etapa</h4>
+                <?php if (!empty($quizzesPorSubmodulo[$submodulo['id']])): ?>
+                  <ul class="db-submodule-quiz-list">
+                    <?php foreach ($quizzesPorSubmodulo[$submodulo['id']] as $quiz): ?>
+                      <li>
+                        <a class="btn btn-sm db-assessment-link" href="avaliacao.php?id=<?= rawurlencode((string) $quiz['id']) ?>">Fazer quiz: <?= escapar($quiz['nome']) ?></a>
+                      </li>
+                    <?php endforeach; ?>
+                  </ul>
+                <?php else: ?>
+                  <p class="text-muted mb-0">Nenhum quiz publicado para esta etapa.</p>
+                <?php endif; ?>
+              </section>
+              <form method="post" class="db-submodule-progress">
+                <input type="hidden" name="csrf_token" value="<?= escapar(tokenCsrf()) ?>" />
+                <input type="hidden" name="submodulo_id" value="<?= escapar((string) $submodulo['id']) ?>" />
+                <button class="btn btn-sm db-assessment-link" name="acao" value="iniciar" type="submit">Marcar em andamento</button>
+                <button class="btn btn-sm btn-primary" name="acao" value="concluir" type="submit">Concluir etapa</button>
+              </form>
+            </div>
           </div>
-        <?php endif; ?>
-        <?php if (!empty($quizzesPorSubmodulo[$submodulo['id']])): ?>
-          <section class="submodule-quizzes mb-3" aria-labelledby="quizzes-<?= escapar((string) $submodulo['id']) ?>">
-            <h4 class="h6" id="quizzes-<?= escapar((string) $submodulo['id']) ?>">Quiz desta etapa</h4>
-            <ul class="list-unstyled mb-0">
-              <?php foreach ($quizzesPorSubmodulo[$submodulo['id']] as $quiz): ?>
-                <li class="mb-2"><a class="btn btn-sm btn-outline-info" href="avaliacao.php?id=<?= rawurlencode((string) $quiz['id']) ?>">Fazer quiz: <?= escapar($quiz['nome']) ?></a></li>
-              <?php endforeach; ?>
-            </ul>
-          </section>
-        <?php endif; ?>
-        <form method="post" class="d-flex gap-2 flex-wrap">
-          <input type="hidden" name="csrf_token" value="<?= escapar(tokenCsrf()) ?>" />
-          <input type="hidden" name="submodulo_id" value="<?= escapar((string) $submodulo['id']) ?>" />
-          <button class="btn btn-sm btn-outline-primary" name="acao" value="iniciar" type="submit">Marcar em andamento</button>
-          <button class="btn btn-sm btn-primary" name="acao" value="concluir" type="submit">Concluir etapa</button>
-        </form>
+          <div class="col-lg-8">
+            <section class="db-submodule-materials" aria-labelledby="materiais-<?= escapar((string) $submodulo['id']) ?>">
+              <h4 id="materiais-<?= escapar((string) $submodulo['id']) ?>">Vídeos e materiais</h4>
+              <div class="db-submodule-material-links">
+                <?php if ($submodulo['url_video'] && urlHttpsValida((string) $submodulo['url_video'])): ?>
+                  <a class="btn db-material-link" href="<?= escapar($submodulo['url_video']) ?>" target="_blank" rel="noopener noreferrer">Assistir ao vídeo</a>
+                <?php endif; ?>
+                <?php if ($submodulo['url_pdf'] && urlPdfValida((string) $submodulo['url_pdf'])): ?>
+                  <a class="btn db-material-link" href="<?= escapar($submodulo['url_pdf']) ?>" target="_blank" rel="noopener noreferrer">Visualizar PDF</a>
+                  <a class="btn db-material-link" href="<?= escapar($submodulo['url_pdf']) ?>" download>Baixar PDF</a>
+                <?php endif; ?>
+              </div>
+              <?php if ((!$submodulo['url_video'] || !urlHttpsValida((string) $submodulo['url_video'])) && (!$submodulo['url_pdf'] || !urlPdfValida((string) $submodulo['url_pdf']))): ?>
+                <p class="text-muted mb-0">Ainda não há materiais publicados para esta etapa.</p>
+              <?php endif; ?>
+            </section>
+          </div>
+        </div>
       </article>
     <?php endforeach; ?>
   </div>
 <?php endif; ?>
-<section class="mt-5" aria-labelledby="avaliacoes-do-modulo">
-  <h2 class="h4" id="avaliacoes-do-modulo">Avaliações gerais do módulo</h2>
+<section class="db-module-assessments" aria-labelledby="avaliacoes-do-modulo">
+  <h2 class="h4" id="avaliacoes-do-modulo">Avaliações do módulo</h2>
   <?php if ($avaliacoesGerais === []): ?>
-      <p>Não há avaliações gerais publicadas. Os quizzes ficam dentro de cada etapa, logo após os materiais de estudo.</p>
+    <p class="text-muted">Ainda não há avaliações gerais publicadas. Os quizzes das etapas aparecem na coluna de atividades.</p>
   <?php else: ?>
-    <ul>
+    <div class="row g-3">
       <?php foreach ($avaliacoesGerais as $avaliacao): ?>
-        <li><a href="avaliacao.php?id=<?= rawurlencode((string) $avaliacao['id']) ?>"><?= escapar($avaliacao['nome']) ?></a> (<?= escapar($avaliacao['tipo']) ?><?= $avaliacao['tipo'] === 'quiz' ? ' · quiz ainda sem submódulo associado' : '' ?>)</li>
+        <article class="col-md-6">
+          <div class="db-module-assessment-card">
+            <h3><?= escapar($avaliacao['nome']) ?></h3>
+            <?php if ($avaliacao['descricao'] !== null && $avaliacao['descricao'] !== ''): ?>
+              <p><?= escapar($avaliacao['descricao']) ?></p>
+            <?php endif; ?>
+            <p class="small">Avaliação geral · <?= escapar($avaliacao['tipo']) ?><?= $avaliacao['tipo'] === 'quiz' ? ' · quiz sem etapa associada' : '' ?></p>
+            <a class="btn db-assessment-link" href="avaliacao.php?id=<?= rawurlencode((string) $avaliacao['id']) ?>">Iniciar avaliação</a>
+          </div>
+        </article>
       <?php endforeach; ?>
-    </ul>
+    </div>
   <?php endif; ?>
 </section>
 <?php renderPortalEnd(); ?>

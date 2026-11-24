@@ -631,6 +631,47 @@
     const submodule = module.submodules.find((s) => s.id === submoduleId);
 
     if (submodule) {
+      const quiz = window.CONECTA_SUBMODULE_QUIZZES?.[submodule.id];
+      const quizPanel = document.getElementById("submodule-quiz-panel");
+      const quizMeta = document.getElementById("submodule-quiz-meta");
+      const quizLink = document.getElementById("submodule-quiz-link");
+      if (quizPanel && quizMeta && quizLink) {
+        quizPanel.hidden = !quiz || quiz.questions.length === 0;
+        if (quiz && quiz.questions.length > 0) {
+          quizMeta.textContent = `${quiz.questions.length} questões para ${quiz.submoduleTitle}.`;
+          quizLink.href = `assessment.html?tipo=quiz&modulo=${encodeURIComponent(module.id)}&submodulo=${encodeURIComponent(submodule.id)}`;
+          quizLink.textContent = `Iniciar quiz · ${quiz.questions.length} questões`;
+          quizLink.setAttribute(
+            "aria-label",
+            `Iniciar quiz de ${quiz.submoduleTitle}, com ${quiz.questions.length} questões`,
+          );
+        }
+      }
+
+      const moduleQuestions =
+        window.CONECTA_ASSESSMENTS?.modules?.[module.id]?.avaliacao;
+      const assessmentPanel = document.getElementById(
+        "module-assessment-panel",
+      );
+      const assessmentMeta = document.getElementById(
+        "module-assessment-meta",
+      );
+      const assessmentLink = document.getElementById(
+        "module-assessment-link",
+      );
+      if (assessmentPanel && assessmentMeta && assessmentLink) {
+        assessmentPanel.hidden =
+          !Array.isArray(moduleQuestions) || moduleQuestions.length === 0;
+        if (Array.isArray(moduleQuestions) && moduleQuestions.length > 0) {
+          assessmentMeta.textContent = `${moduleQuestions.length} questões sobre o conteúdo deste módulo.`;
+          assessmentLink.href = `assessment.html?tipo=prova&modulo=${encodeURIComponent(module.id)}`;
+          assessmentLink.setAttribute(
+            "aria-label",
+            `Iniciar prova do módulo ${module.name}, com ${moduleQuestions.length} questões`,
+          );
+        }
+      }
+
       const normalizedPdfUrl = submodule.pdfUrl.startsWith("/")
         ? submodule.pdfUrl.slice(1)
         : submodule.pdfUrl;

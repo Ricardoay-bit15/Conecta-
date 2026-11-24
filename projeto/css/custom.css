@@ -406,12 +406,12 @@ body.dark-theme h6.section-title::after {
 }
 
 .module-sidebar::-webkit-scrollbar-thumb {
-  background: #06bbcc;
+  background: var(--primary-color);
   border-radius: 3px;
 }
 
 .module-sidebar::-webkit-scrollbar-thumb:hover {
-  background: #049ba5;
+  background: var(--secondary-color);
 }
 
 /* Submodule List Items */
@@ -427,13 +427,15 @@ body.dark-theme h6.section-title::after {
 }
 
 .submodule-item:hover {
-  background-color: #f0f8ff !important;
-  border-left-color: #06bbcc !important;
+  background-color: #f1f6ff !important;
+  border-left-color: var(--primary-color) !important;
+  color: var(--primary-color) !important;
 }
 
 .submodule-item.active {
-  background-color: #f0fbfc !important;
-  border-left-color: #06bbcc !important;
+  background-color: #edf3ff !important;
+  border-left-color: var(--primary-color) !important;
+  color: var(--primary-color) !important;
   font-weight: 600;
 }
 
@@ -443,7 +445,7 @@ body.dark-theme h6.section-title::after {
 }
 
 .submodule-item.active i {
-  color: #06bbcc !important;
+  color: var(--primary-color) !important;
 }
 
 /* Main Content Card */
@@ -490,14 +492,14 @@ body.dark-theme h6.section-title::after {
 }
 
 .btn-outline-info {
-  color: #17a2b8;
-  border-color: #17a2b8;
+  color: var(--secondary-color);
+  border-color: var(--secondary-color);
   transition: all 0.3s ease;
 }
 
 .btn-outline-info:hover {
-  background-color: #17a2b8;
-  border-color: #17a2b8;
+  background-color: var(--secondary-color);
+  border-color: var(--secondary-color);
   transform: translateY(-2px);
 }
 
@@ -561,7 +563,7 @@ body.dark-theme h6.section-title::after {
 /* Scrollbar melhorado para Firefox */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #06bbcc #f1f1f1;
+  scrollbar-color: var(--primary-color) #f1f1f1;
 }
 
 svg {
@@ -1860,4 +1862,210 @@ body.dark-theme .dashboard-result-item + .dashboard-result-item {
     align-items: flex-start;
     flex-direction: column;
   }
+}
+
+.course-assessment-panel {
+  padding: 1rem;
+  border: 1px solid rgba(27, 92, 235, 0.18);
+  border-radius: 0.9rem;
+  background: #f7f9ff;
+}
+
+.course-assessment-eyebrow {
+  margin-bottom: 0.35rem;
+  color: var(--secondary-color);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.course-assessment-panel h3,
+.course-assessment-panel h5 {
+  color: var(--dark-color);
+  font-weight: 800;
+}
+
+.course-assessment-meta {
+  margin-bottom: 0.85rem;
+  color: #58647a;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.course-assessment-panel .btn {
+  display: inline-flex;
+  min-height: 2.7rem;
+  align-items: center;
+  justify-content: center;
+  white-space: normal;
+}
+
+#module-detail-section .btn-outline-primary {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+#module-detail-section .btn-outline-primary:hover {
+  background: var(--primary-color);
+  color: #ffffff;
+}
+
+.db-submodule-card {
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid #e1e8f2 !important;
+  border-radius: 1rem !important;
+  box-shadow: 0 0.65rem 1.7rem rgba(30, 37, 55, 0.06);
+}
+
+.db-submodule-card + .db-submodule-card {
+  margin-top: 1rem;
+}
+
+.db-submodule-activities {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.db-submodule-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.db-submodule-heading h3 {
+  margin: 0;
+  color: var(--dark-color);
+  font-weight: 800;
+}
+
+.db-submodule-status {
+  flex: 0 0 auto;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  background: #edf3ff;
+  color: var(--primary-color);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.db-submodule-quiz-list {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.db-assessment-link,
+.db-material-link {
+  border: 1px solid var(--primary-color);
+  color: var(--primary-color);
+}
+
+.db-assessment-link:hover,
+.db-material-link:hover {
+  background: var(--primary-color);
+  color: #ffffff;
+}
+
+.db-submodule-quiz-list .db-assessment-link {
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+}
+
+.db-submodule-progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.db-submodule-materials {
+  height: 100%;
+  padding: 1.15rem;
+  border: 1px solid #e1e8f2;
+  border-radius: 0.9rem;
+  background: #f7f9ff;
+}
+
+.db-submodule-materials h4 {
+  margin-bottom: 0.9rem;
+  color: var(--dark-color);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.db-submodule-material-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.db-module-assessments {
+  margin-top: 2.25rem;
+}
+
+.db-module-assessment-card {
+  height: 100%;
+  padding: 1.25rem;
+  border: 1px solid #e1e8f2;
+  border-radius: 0.9rem;
+  background: #ffffff;
+  box-shadow: 0 0.5rem 1.5rem rgba(30, 37, 55, 0.05);
+}
+
+.db-module-assessment-card h3 {
+  color: var(--dark-color);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.db-module-assessment-card p {
+  color: #58647a;
+}
+
+body.dark-theme .course-assessment-panel,
+body.dark-theme .db-submodule-materials,
+body.dark-theme .db-module-assessment-card {
+  border-color: #334058;
+  background: #1b2538;
+  color: #e8edf7;
+}
+
+body.dark-theme .course-assessment-panel h3,
+body.dark-theme .course-assessment-panel h5,
+body.dark-theme .db-submodule-heading h3,
+body.dark-theme .db-submodule-materials h4,
+body.dark-theme .db-module-assessment-card h3 {
+  color: #f3f6fc;
+}
+
+body.dark-theme .course-assessment-meta,
+body.dark-theme .db-module-assessment-card p {
+  color: #b7c3d6;
+}
+
+body.dark-theme .db-submodule-card {
+  border-color: #334058 !important;
+  background: #1b2538;
+}
+
+body.dark-theme .db-submodule-status {
+  background: #1d365b;
+  color: #a9ccff;
+}
+
+body.dark-theme .db-assessment-link,
+body.dark-theme .db-material-link {
+  border-color: #7aa9e8;
+  color: #9dc5ff;
+}
+
+body.dark-theme .db-assessment-link:hover,
+body.dark-theme .db-material-link:hover {
+  background: #27466e;
+  color: #ffffff;
 }
