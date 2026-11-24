@@ -1020,6 +1020,18 @@ body.dark-theme .mb-0 {
   color: var(--accent-color);
 }
 
+.auth-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.auth-topbar .auth-brand {
+  margin-bottom: 0;
+}
+
 .auth-card {
   display: grid;
   grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
@@ -1173,5 +1185,371 @@ body.dark-theme .mb-0 {
 
   .auth-content {
     padding: 2rem;
+  }
+}
+
+.portal-brand-mark {
+  display: inline-grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: 0.65rem;
+  background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.portal-navbar .navbar-brand {
+  gap: 0.55rem;
+  color: var(--dark-color);
+  font-family: "Nunito", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.portal-navbar .navbar-nav .nav-link {
+  min-height: 3.75rem;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+}
+
+@media (min-width: 1200px) {
+  .portal-navbar .navbar-nav .nav-link {
+    margin-right: 0;
+    padding-right: 0.3rem;
+    padding-left: 0.3rem;
+  }
+}
+
+@media (min-width: 1400px) {
+  .portal-navbar .navbar-nav .nav-link {
+    font-size: 0.9rem;
+  }
+}
+
+.portal-navbar-actions,
+.resource-navbar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.theme-toggle {
+  display: inline-grid !important;
+  width: 2.65rem;
+  height: 2.65rem;
+  flex: 0 0 2.65rem;
+  place-items: center;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.portal-account-name {
+  max-width: min(18rem, 34vw);
+  overflow: hidden;
+  color: var(--dark-color);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.portal-account-name:hover {
+  color: var(--primary-color);
+  text-decoration: underline;
+}
+
+.home-account-name {
+  width: auto !important;
+  max-width: min(18rem, 34vw);
+  height: 2.65rem !important;
+  padding: 0.55rem 1rem !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.resource-navbar-actions {
+  padding: 0 1.5rem;
+}
+
+.resource-login {
+  width: auto !important;
+  min-width: 4.5rem;
+  height: 2.65rem !important;
+  padding: 0.5rem 0.85rem !important;
+}
+
+.portal-settings-card {
+  max-width: 54rem;
+  border: 1px solid #e4eaf3;
+  border-radius: 1rem;
+  box-shadow: 0 0.75rem 2rem rgba(30, 37, 55, 0.06);
+}
+
+.theme-toggle:focus-visible,
+.portal-navbar a:focus-visible,
+.resource-navbar-actions a:focus-visible {
+  outline-offset: 3px;
+}
+
+body.dark-theme,
+body.admin-body.dark-theme {
+  background-color: #121a2a !important;
+  color: #e8edf7;
+}
+
+body.dark-theme .portal-navbar,
+body.dark-theme .admin-topbar,
+body.dark-theme .admin-sidebar {
+  background-color: #1b2538 !important;
+  border-color: #334058 !important;
+}
+
+body.dark-theme .portal-navbar .navbar-brand,
+body.dark-theme .portal-account-name,
+body.dark-theme .admin-brand,
+body.dark-theme .admin-account,
+body.dark-theme .admin-page-heading h1,
+body.dark-theme .admin-menu summary,
+body.dark-theme .admin-nav-link,
+body.dark-theme .admin-public-links a {
+  color: #edf3ff !important;
+}
+
+body.dark-theme .portal-navbar .nav-link {
+  color: #cbd5e7 !important;
+}
+
+body.dark-theme .portal-navbar .nav-link:hover,
+body.dark-theme .portal-navbar .nav-link.active,
+body.dark-theme .admin-nav-link:hover,
+body.dark-theme .admin-nav-link.active,
+body.dark-theme .admin-public-links a:hover {
+  color: #80b4ff !important;
+}
+
+body.dark-theme .admin-body,
+body.dark-theme .admin-main,
+body.dark-theme main.container {
+  background-color: #121a2a;
+  color: #e8edf7;
+}
+
+body.dark-theme .card,
+body.dark-theme .list-group-item,
+body.dark-theme .portal-settings-card {
+  background-color: #1b2538 !important;
+  border-color: #334058 !important;
+  color: #e8edf7 !important;
+}
+
+body.dark-theme .resource-card {
+  background-color: #1b2538 !important;
+  border-color: #334058 !important;
+  color: #e8edf7 !important;
+}
+
+body.dark-theme .resource-card h5 {
+  color: #f3f6fc !important;
+}
+
+body.dark-theme .resource-card p {
+  color: #b7c3d6 !important;
+}
+
+body.dark-theme .card h2,
+body.dark-theme .card h3,
+body.dark-theme .card h4,
+body.dark-theme .card h5,
+body.dark-theme .list-group-item h2,
+body.dark-theme .list-group-item h3 {
+  color: #f3f6fc;
+}
+
+body.dark-theme .text-muted,
+body.dark-theme .form-text,
+body.dark-theme .admin-eyebrow {
+  color: #aab8cf !important;
+}
+
+body.dark-theme .form-control,
+body.dark-theme .form-select,
+body.dark-theme .input-group-text {
+  background-color: #121a2a;
+  border-color: #46546d;
+  color: #f2f5fb;
+}
+
+body.dark-theme .form-control::placeholder {
+  color: #aab8cf;
+}
+
+body.dark-theme .form-check-input {
+  background-color: #121a2a;
+  border-color: #71809a;
+}
+
+body.dark-theme .table {
+  --bs-table-bg: #1b2538;
+  --bs-table-color: #e8edf7;
+  --bs-table-striped-bg: #222f46;
+  --bs-table-striped-color: #e8edf7;
+  color: #e8edf7;
+}
+
+body.dark-theme .table > :not(caption) > * > * {
+  border-color: #334058;
+}
+
+body.dark-theme .admin-nav-link:hover,
+body.dark-theme .admin-nav-link.active {
+  background: #273853;
+}
+
+body.dark-theme .admin-public-links {
+  border-color: #334058;
+}
+
+body.dark-theme .btn-outline-primary,
+body.dark-theme .btn-outline-secondary,
+body.dark-theme .btn-outline-info,
+body.dark-theme .btn-outline-dark {
+  background: transparent !important;
+  color: #9dc5ff !important;
+  border-color: #7aa9e8 !important;
+}
+
+body.dark-theme .btn-outline-primary:hover,
+body.dark-theme .btn-outline-secondary:hover,
+body.dark-theme .btn-outline-info:hover,
+body.dark-theme .btn-outline-dark:hover {
+  background: #27466e !important;
+  color: #ffffff !important;
+}
+
+body.dark-theme .btn-primary {
+  background-color: #2464c9 !important;
+  border-color: #2464c9 !important;
+  color: #ffffff !important;
+}
+
+body.dark-theme .btn-danger {
+  background-color: #b42318 !important;
+  border-color: #b42318 !important;
+}
+
+body.dark-theme .btn-success {
+  background-color: #16834a !important;
+  border-color: #16834a !important;
+}
+
+body.dark-theme .btn-warning {
+  background-color: #e3a72f !important;
+  border-color: #e3a72f !important;
+  color: #1e2537 !important;
+}
+
+body.dark-theme .auth-page {
+  background:
+    radial-gradient(circle at 8% 12%, rgba(17, 173, 181, 0.15), transparent 28rem),
+    linear-gradient(145deg, #121a2a, #19263a 52%, #142b35);
+  color: #e8edf7;
+}
+
+body.dark-theme .auth-card,
+body.dark-theme .auth-content {
+  background-color: #1b2538;
+}
+
+body.dark-theme .auth-content h2,
+body.dark-theme .auth-content .form-label {
+  color: #f3f6fc;
+}
+
+body.dark-theme .auth-description,
+body.dark-theme .auth-switch,
+body.dark-theme .auth-footnote {
+  color: #b7c3d6;
+}
+
+body.dark-theme .auth-input {
+  background-color: #121a2a;
+  border-color: #46546d;
+  color: #f2f5fb;
+}
+
+#theme-status:not(.visually-hidden) {
+  max-width: 18rem;
+  color: #a11212;
+  font-size: 0.8rem;
+}
+
+body.dark-theme #theme-status:not(.visually-hidden) {
+  color: #ffb4b4;
+}
+
+@media (max-width: 1199.98px) {
+  .portal-navbar-actions,
+  .resource-navbar-actions {
+    justify-content: flex-start;
+    padding: 0 1.5rem 1rem;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .portal-navbar-user {
+    flex-wrap: wrap;
+  }
+
+  .portal-navbar-user .navbar-toggler {
+    display: block;
+  }
+
+  .portal-navbar-user .navbar-collapse:not(.show):not(.collapsing) {
+    display: none !important;
+  }
+
+  .portal-navbar-user .navbar-collapse.show {
+    display: flex !important;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .portal-navbar-user .navbar-collapse.show .navbar-nav {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .portal-navbar .navbar-nav .nav-link {
+    min-height: 2.75rem;
+  }
+
+  .portal-account-name {
+    max-width: min(65vw, 18rem);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .portal-navbar .navbar-brand,
+  .resource-navbar-actions {
+    padding-left: 1rem !important;
+  }
+
+  .portal-navbar-actions {
+    flex-wrap: wrap;
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .portal-account-name {
+    max-width: calc(100vw - 12rem);
   }
 }

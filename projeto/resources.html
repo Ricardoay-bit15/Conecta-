@@ -3,52 +3,52 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Recursos</title>
+    <title>Recursos | Conecta+</title>
     <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/custom.css" />
     <link rel="stylesheet" href="css/pdf-viewer.css" />
     <link href="img/tech.png" rel="icon" />
   </head>
-  <body>
+  <body data-theme="claro" data-theme-source="local">
     <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
-    <!-- Navbar -->
-    <nav
-      class="navbar navbar-expand-lg navbar-light bg-light"
-      aria-label="Navegação principal"
-    >
-      <a class="navbar-brand" href="index.html">Conecta+</a>
-      <button
-        class="navbar-toggler"
-        type="button"
-        data-toggle="collapse"
-        data-target="#navbarNav"
-        aria-controls="navbarNav"
-        aria-expanded="false"
-        aria-label="Menu principal"
-      >
+    <nav class="navbar navbar-expand-xl bg-white navbar-light shadow sticky-top p-0" aria-label="Navegação principal">
+      <a href="index.html" class="navbar-brand d-flex align-items-center px-4 px-lg-5">
+        <h2 class="m-0 text-primary"><span class="portal-brand-mark me-2" aria-hidden="true">C+</span>Conecta+</h2>
+      </a>
+      <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Abrir menu">
         <span class="navbar-toggler-icon"></span>
       </button>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav">
-          <li class="nav-item">
-            <a class="nav-link" href="index.html">Início</a>
-          </li>
-          <li class="nav-item active">
-            <a class="nav-link" href="resources.html" aria-current="page"
-              >Recursos</a
-            >
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="about.html">Sobre</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="contact.html">Contato</a>
-          </li>
-        </ul>
+      <div class="collapse navbar-collapse" id="navbarCollapse">
+        <div class="navbar-nav ms-auto p-4 p-lg-0">
+          <a href="index.html" class="nav-item nav-link">Início</a>
+          <a href="about.html" class="nav-item nav-link">Sobre</a>
+          <a href="courses.html" class="nav-item nav-link">Cursos</a>
+          <a href="resources.html" class="nav-item nav-link active" aria-current="page">Recursos</a>
+          <div class="nav-item dropdown">
+            <button type="button" class="nav-link dropdown-toggle border-0 bg-transparent" data-bs-toggle="dropdown" aria-controls="pages-menu" aria-expanded="false">Páginas</button>
+            <div id="pages-menu" class="dropdown-menu fade-down m-0">
+              <a href="team.html" class="dropdown-item">Nossa Equipe</a>
+              <a href="testimonial.html" class="dropdown-item">Depoimentos</a>
+              <a href="404.html" class="dropdown-item">Página 404</a>
+            </div>
+          </div>
+          <a href="contact.html" class="nav-item nav-link">Contato</a>
+        </div>
+        <div class="resource-navbar-actions">
+          <button id="theme-toggle" class="btn btn-outline-dark theme-toggle" type="button" data-theme-toggle aria-label="Ativar tema escuro" aria-pressed="false">
+            <span aria-hidden="true">☾</span>
+          </button>
+          <span id="theme-status" class="visually-hidden" role="status" aria-live="polite"></span>
+          <a id="login" class="btn btn-outline-dark resource-login" href="login.php" aria-label="Entrar">
+            <span aria-hidden="true">Entrar</span>
+          </a>
+        </div>
       </div>
     </nav>
 
     <!-- Resource Library -->
-    <main id="main-content" class="container mt-5" tabindex="-1">
+    <main id="main-content" class="container py-5" tabindex="-1">
       <h1 class="text-center">Biblioteca de Recursos</h1>
       <p class="text-center">
         Explore nossos guias, tutoriais e manuais disponíveis para download ou
@@ -60,6 +60,9 @@
       </div>
     </main>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/session-nav.js"></script>
     <script src="js/pdf-handler.js"></script>
   </body>
 </html>

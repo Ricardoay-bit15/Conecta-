@@ -841,22 +841,6 @@ document.addEventListener("DOMContentLoaded", function () {
     loadPDFResources();
   }
 });
-// alternância de tema
-const themeToggle = document.getElementById("theme-toggle");
-if (themeToggle) {
-  themeToggle.addEventListener("click", () => {
-    const darkThemeEnabled = document.body.classList.toggle("dark-theme");
-    themeToggle.setAttribute("aria-pressed", String(darkThemeEnabled));
-    if (darkThemeEnabled) {
-      themeToggle.innerHTML = '<i data-lucide="sun"></i>';
-      lucide.createIcons();
-    } else {
-      themeToggle.innerHTML = '<i data-lucide="moon"></i>';
-      lucide.createIcons();
-    }
-  });
-}
-
 lucide.createIcons();
 
 // VLIBRAS CODIGO API

@@ -78,11 +78,13 @@ $csrf = escapar(tokenCsrf());
     <link href="css/style.css" rel="stylesheet" />
     <link href="css/custom.css" rel="stylesheet" />
   </head>
-  <body class="auth-page">
+  <body class="auth-page" data-theme="claro" data-theme-source="local">
     <main class="auth-shell" id="main-content">
-      <a class="auth-brand" href="index.html" aria-label="Conecta+, início">
-        Conecta<span>+</span>
-      </a>
+      <div class="auth-topbar">
+        <a class="auth-brand" href="index.html" aria-label="Conecta+, início">Conecta<span>+</span></a>
+        <button class="btn btn-outline-dark theme-toggle" type="button" data-theme-toggle aria-label="Ativar tema escuro" aria-pressed="false"><span aria-hidden="true">☾</span></button>
+      </div>
+      <span id="theme-status" class="visually-hidden" role="status" aria-live="polite"></span>
       <div class="auth-card">
         <aside class="auth-aside">
           <span class="auth-kicker">Seu próximo passo começa aqui</span>
@@ -123,5 +125,6 @@ $csrf = escapar(tokenCsrf());
       </div>
       <p class="auth-footnote">Ao criar sua conta, você terá acesso à área de aprendizado do Conecta+.</p>
     </main>
+    <script src="js/theme.js"></script>
   </body>
 </html>

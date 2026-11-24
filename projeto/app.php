@@ -21,6 +21,21 @@ function escapar(string $valor): string
     return htmlspecialchars($valor, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
+function nomeExibicaoUsuario(string $nome, ?string $email, string $preferencia): string
+{
+    if ($preferencia !== 'inicial') {
+        return $nome;
+    }
+
+    $identidade = trim($nome) !== '' ? trim($nome) : trim((string) $email);
+    if ($identidade === '') {
+        return '';
+    }
+
+    preg_match('/^\X/u', $identidade, $inicial);
+    return $inicial[0] ?? substr($identidade, 0, 1);
+}
+
 function valorPost(string $nome): string
 {
     $valor = $_POST[$nome] ?? '';
@@ -70,13 +85,25 @@ function redirecionar(string $destino): never
     exit;
 }
 
-function autenticar(string $papel, string $id, string $nome, ?string $permissao = null): never
+function autenticar(
+    string $papel,
+    string $id,
+    string $nome,
+    ?string $permissao = null,
+    string $preferenciaNome = 'completo',
+    string $preferenciaTema = 'claro'
+): never
 {
     session_regenerate_id(true);
     $_SESSION = [
         'papel' => $papel,
         $papel === 'admin' ? 'admin_id' : 'usuario_id' => $id,
         'usuario_nome' => $nome,
+        'usuario_nome_exibicao' => $papel === 'usuario'
+            ? nomeExibicaoUsuario($nome, null, $preferenciaNome)
+            : $nome,
+        'preferencia_nome' => $preferenciaNome,
+        'preferencia_tema' => $preferenciaTema,
         'csrf_token' => bin2hex(random_bytes(32)),
     ];
     if ($papel === 'admin') {
@@ -116,8 +143,9 @@ function mostrarErroAplicacao(int $status): never
         <title><?= escapar($titulo) ?> | Conecta+</title>
         <link href="css/bootstrap.min.css" rel="stylesheet" />
         <link href="css/style.css" rel="stylesheet" />
+        <link href="css/custom.css" rel="stylesheet" />
       </head>
-      <body>
+      <body data-theme="claro" data-theme-source="local">
         <main class="container py-5" id="main-content">
           <div class="mx-auto text-center" style="max-width: 42rem">
             <p class="display-1 fw-bold text-primary"><?= $status ?></p>
@@ -125,8 +153,11 @@ function mostrarErroAplicacao(int $status): never
             <p class="lead"><?= escapar($mensagem) ?></p>
             <a class="btn btn-primary me-2" href="index.html">Voltar ao início</a>
             <a class="btn btn-outline-primary" href="suporte.php?tipo=erro">Relatar um problema</a>
+            <div class="mt-4"><button class="btn btn-outline-dark theme-toggle" type="button" data-theme-toggle aria-label="Ativar tema escuro" aria-pressed="false"><span aria-hidden="true">☾</span> Alterar tema</button></div>
+            <span id="theme-status" class="visually-hidden" role="status" aria-live="polite"></span>
           </div>
         </main>
+        <script src="js/theme.js"></script>
       </body>
     </html>
     <?php
@@ -134,7 +165,10 @@ function mostrarErroAplicacao(int $status): never
 }
 
 set_exception_handler(static function (Throwable $erro): void {
-    error_log('Falha não tratada na aplicação: ' . get_class($erro));
+    error_log(
+        'Falha não tratada na aplicação (' . get_class($erro)
+        . ', código ' . $erro->getCode() . '): ' . $erro->getMessage()
+    );
     mostrarErroAplicacao(500);
 });
 
@@ -166,7 +200,8 @@ function exigirUsuario(PDO $banco): array
     }
 
     $consulta = $banco->prepare(
-        'SELECT id, nome, email, status FROM usuario WHERE id = :id LIMIT 1'
+        'SELECT id, nome, email, status, preferencia_tema, preferencia_nome '
+        . 'FROM usuario WHERE id = :id LIMIT 1'
     );
     $consulta->execute(['id' => $_SESSION['usuario_id']]);
     $usuario = $consulta->fetch();
@@ -177,6 +212,14 @@ function exigirUsuario(PDO $banco): array
         $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
         redirecionar('login.php');
     }
+
+    $_SESSION['preferencia_tema'] = $usuario['preferencia_tema'];
+    $_SESSION['preferencia_nome'] = $usuario['preferencia_nome'];
+    $_SESSION['usuario_nome_exibicao'] = nomeExibicaoUsuario(
+        $usuario['nome'],
+        $usuario['email'],
+        $usuario['preferencia_nome']
+    );
 
     return $usuario;
 }

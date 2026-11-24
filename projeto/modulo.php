@@ -106,13 +106,22 @@ $submodulosQuery->execute(['usuario_id' => $usuario['id'], 'modulo_id' => $id]);
 $submodulos = $submodulosQuery->fetchAll();
 
 $avaliacoesQuery = $banco->prepare(
-    'SELECT id, nome, tipo, descricao FROM avaliacao '
+    'SELECT a.id, a.nome, a.tipo, a.descricao, a.submodulo_id FROM avaliacao a '
     . 'WHERE modulo_id = :modulo_id AND (ativo = TRUE OR EXISTS ('
-    . 'SELECT 1 FROM tentativa_avaliacao t WHERE t.avaliacao_id = avaliacao.id '
+    . 'SELECT 1 FROM tentativa_avaliacao t WHERE t.avaliacao_id = a.id '
     . 'AND t.usuario_id = :usuario_id AND t.concluida = FALSE)) ORDER BY criado_em'
 );
 $avaliacoesQuery->execute(['modulo_id' => $id, 'usuario_id' => $usuario['id']]);
 $avaliacoes = $avaliacoesQuery->fetchAll();
+$quizzesPorSubmodulo = [];
+$avaliacoesGerais = [];
+foreach ($avaliacoes as $avaliacao) {
+    if ($avaliacao['tipo'] === 'quiz' && $avaliacao['submodulo_id'] !== null) {
+        $quizzesPorSubmodulo[$avaliacao['submodulo_id']][] = $avaliacao;
+    } else {
+        $avaliacoesGerais[] = $avaliacao;
+    }
+}
 
 renderPortalStart($modulo['titulo'], 'usuario', $usuario['nome']);
 ?>
@@ -134,7 +143,20 @@ renderPortalStart($modulo['titulo'], 'usuario', $usuario['nome']);
           <p><a href="<?= escapar($submodulo['url_video']) ?>" target="_blank" rel="noopener noreferrer">Assistir ao vídeo (abre em outra aba)</a></p>
         <?php endif; ?>
         <?php if ($submodulo['url_pdf'] && urlPdfValida((string) $submodulo['url_pdf'])): ?>
-          <p><a href="<?= escapar($submodulo['url_pdf']) ?>" target="_blank" rel="noopener noreferrer">Abrir material em PDF</a></p>
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <a class="btn btn-sm btn-outline-primary" href="<?= escapar($submodulo['url_pdf']) ?>" target="_blank" rel="noopener noreferrer">Visualizar PDF</a>
+            <a class="btn btn-sm btn-outline-secondary" href="<?= escapar($submodulo['url_pdf']) ?>" download>Baixar PDF</a>
+          </div>
+        <?php endif; ?>
+        <?php if (!empty($quizzesPorSubmodulo[$submodulo['id']])): ?>
+          <section class="submodule-quizzes mb-3" aria-labelledby="quizzes-<?= escapar((string) $submodulo['id']) ?>">
+            <h4 class="h6" id="quizzes-<?= escapar((string) $submodulo['id']) ?>">Quiz desta etapa</h4>
+            <ul class="list-unstyled mb-0">
+              <?php foreach ($quizzesPorSubmodulo[$submodulo['id']] as $quiz): ?>
+                <li class="mb-2"><a class="btn btn-sm btn-outline-info" href="avaliacao.php?id=<?= rawurlencode((string) $quiz['id']) ?>">Fazer quiz: <?= escapar($quiz['nome']) ?></a></li>
+              <?php endforeach; ?>
+            </ul>
+          </section>
         <?php endif; ?>
         <form method="post" class="d-flex gap-2 flex-wrap">
           <input type="hidden" name="csrf_token" value="<?= escapar(tokenCsrf()) ?>" />
@@ -147,13 +169,13 @@ renderPortalStart($modulo['titulo'], 'usuario', $usuario['nome']);
   </div>
 <?php endif; ?>
 <section class="mt-5" aria-labelledby="avaliacoes-do-modulo">
-  <h2 class="h4" id="avaliacoes-do-modulo">Avaliações</h2>
-  <?php if ($avaliacoes === []): ?>
-    <p>Não há avaliações publicadas neste módulo.</p>
+  <h2 class="h4" id="avaliacoes-do-modulo">Avaliações gerais do módulo</h2>
+  <?php if ($avaliacoesGerais === []): ?>
+      <p>Não há avaliações gerais publicadas. Os quizzes ficam dentro de cada etapa, logo após os materiais de estudo.</p>
   <?php else: ?>
     <ul>
-      <?php foreach ($avaliacoes as $avaliacao): ?>
-        <li><a href="avaliacao.php?id=<?= rawurlencode((string) $avaliacao['id']) ?>"><?= escapar($avaliacao['nome']) ?></a> (<?= escapar($avaliacao['tipo']) ?>)</li>
+      <?php foreach ($avaliacoesGerais as $avaliacao): ?>
+        <li><a href="avaliacao.php?id=<?= rawurlencode((string) $avaliacao['id']) ?>"><?= escapar($avaliacao['nome']) ?></a> (<?= escapar($avaliacao['tipo']) ?><?= $avaliacao['tipo'] === 'quiz' ? ' · quiz ainda sem submódulo associado' : '' ?>)</li>
       <?php endforeach; ?>
     </ul>
   <?php endif; ?>

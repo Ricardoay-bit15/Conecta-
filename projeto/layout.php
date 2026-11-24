@@ -15,6 +15,11 @@ function renderPortalStart(string $titulo, ?string $papel = null, string $nome =
     }
     $menuAdmin[] = ['admin_relatorios.php', 'Suporte e relatos'];
     $paginaAtual = basename($_SERVER['SCRIPT_NAME'] ?? '');
+    $tema = $papel === 'usuario' ? ($_SESSION['preferencia_tema'] ?? 'claro') : 'claro';
+    $origemTema = $papel === 'usuario' ? 'database' : 'local';
+    $nomeMenu = $papel === 'usuario'
+        ? (string) ($_SESSION['usuario_nome_exibicao'] ?? $nome)
+        : $nome;
     ?>
     <!doctype html>
     <html lang="pt-BR">
@@ -27,13 +32,18 @@ function renderPortalStart(string $titulo, ?string $papel = null, string $nome =
         <link href="css/style.css" rel="stylesheet" />
         <link href="css/custom.css" rel="stylesheet" />
       </head>
-      <body class="<?= $papel === 'admin' ? 'admin-body' : '' ?>">
+      <body class="<?= trim(($papel === 'admin' ? 'admin-body ' : '') . ($tema === 'escuro' ? 'dark-theme' : '')) ?>"
+            data-theme="<?= escapar($tema) ?>" data-theme-source="<?= escapar($origemTema) ?>">
         <a class="sr-only sr-only-focusable" href="#main-content">Ir para o conteúdo principal</a>
         <?php if ($papel === 'admin'): ?>
           <header class="admin-topbar">
             <a class="admin-brand" href="painel_admin.php">Conecta<span>+</span><small>Administração</small></a>
             <div class="admin-account">
               <span><?= escapar($nome) ?></span>
+              <button class="btn btn-outline-dark btn-sm theme-toggle" type="button" data-theme-toggle aria-label="Ativar tema escuro" aria-pressed="false">
+                <span aria-hidden="true">☾</span>
+              </button>
+              <span id="theme-status" class="visually-hidden" role="status" aria-live="polite"></span>
               <form action="login.php" method="post">
                 <input type="hidden" name="csrf_token" value="<?= $csrf ?>" />
                 <input type="hidden" name="acao" value="sair" />
@@ -69,40 +79,61 @@ function renderPortalStart(string $titulo, ?string $papel = null, string $nome =
                 <h1><?= $tituloSeguro ?></h1>
               </div>
         <?php else: ?>
-          <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm" aria-label="Navegação principal">
-            <div class="container">
-              <a class="navbar-brand fw-bold" href="index.html">Conecta+</a>
-              <div class="navbar-nav flex-row flex-wrap me-auto">
+          <nav class="navbar navbar-expand-xl navbar-light bg-white shadow sticky-top portal-navbar<?= $papel === 'usuario' ? ' portal-navbar-user' : '' ?>" aria-label="Navegação principal">
+            <a class="navbar-brand d-flex align-items-center px-4" href="index.html">
+              <span class="portal-brand-mark" aria-hidden="true">C+</span>
+              <span>Conecta+</span>
+            </a>
+            <button class="navbar-toggler me-3" type="button" data-bs-toggle="collapse" data-bs-target="#portalNavbar" aria-controls="portalNavbar" aria-expanded="false" aria-label="Abrir menu">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="portalNavbar">
+              <div class="navbar-nav ms-auto p-3 p-lg-0">
                 <?php if ($papel === 'usuario'): ?>
-                  <a class="nav-link" href="painel_usuario.php">Meu aprendizado</a>
-                  <a class="nav-link" href="courses.html">Cursos</a>
-                  <a class="nav-link" href="resources.html">Recursos</a>
-                  <a class="nav-link" href="avaliacoes.php">Avaliações</a>
-                  <a class="nav-link" href="perfil.php">Meu progresso</a>
-                  <a class="nav-link" href="about.html">Sobre</a>
-                  <a class="nav-link" href="contact.html">Contato</a>
+                  <?php foreach ([
+                      'painel_usuario.php' => 'Meu aprendizado',
+                      'courses.html' => 'Cursos',
+                      'resources.html' => 'Recursos',
+                      'avaliacoes.php' => 'Avaliações',
+                      'perfil.php' => 'Meu progresso',
+                      'personalizacao.php' => 'Personalização',
+                      'about.html' => 'Sobre',
+                      'contact.html' => 'Contato',
+                  ] as $href => $rotulo): ?>
+                    <a class="nav-item nav-link<?= $paginaAtual === $href ? ' active' : '' ?>" href="<?= escapar($href) ?>"<?= $paginaAtual === $href ? ' aria-current="page"' : '' ?>><?= escapar($rotulo) ?></a>
+                  <?php endforeach; ?>
                 <?php elseif ($papel === 'admin'): ?>
-                  <a class="nav-link" href="painel_admin.php">Painel</a>
-                  <a class="nav-link" href="admin_usuarios.php">Usuários</a>
+                  <a class="nav-item nav-link" href="painel_admin.php">Painel</a>
+                  <a class="nav-item nav-link" href="admin_usuarios.php">Usuários</a>
                   <?php if (in_array($_SESSION['permissao_admin'] ?? '', ['superadmin', 'editor'], true)): ?>
-                    <a class="nav-link" href="admin_conteudo.php">Conteúdo</a>
-                    <a class="nav-link" href="admin_avaliacoes.php">Avaliações</a>
+                    <a class="nav-item nav-link" href="admin_conteudo.php">Conteúdo</a>
+                    <a class="nav-item nav-link" href="admin_avaliacoes.php">Avaliações</a>
                   <?php endif; ?>
-                  <a class="nav-link" href="admin_relatorios.php">Suporte e relatos</a>
-                  <a class="nav-link" href="index.html">Início</a>
-                  <a class="nav-link" href="courses.html">Cursos públicos</a>
-                  <a class="nav-link" href="resources.html">Recursos</a>
-                  <a class="nav-link" href="about.html">Sobre</a>
-                  <a class="nav-link" href="contact.html">Contato</a>
+                  <a class="nav-item nav-link" href="admin_relatorios.php">Suporte e relatos</a>
                 <?php else: ?>
-                  <a class="nav-link" href="index.html">Início</a>
-                  <a class="nav-link" href="courses.html">Cursos</a>
-                  <a class="nav-link" href="resources.html">Recursos</a>
-                  <a class="nav-link" href="about.html">Sobre</a>
-                  <a class="nav-link" href="contact.html">Contato</a>
+                  <a class="nav-item nav-link" href="index.html">Início</a>
+                  <a class="nav-item nav-link" href="courses.html">Cursos</a>
+                  <a class="nav-item nav-link" href="resources.html">Recursos</a>
+                  <a class="nav-item nav-link" href="about.html">Sobre</a>
+                  <a class="nav-item nav-link" href="contact.html">Contato</a>
                 <?php endif; ?>
-                <?php if ($papel !== null): ?>
-                  <span class="navbar-text me-3"><?= escapar($nome) ?></span>
+              </div>
+              <div class="portal-navbar-actions px-3 px-lg-2 pb-3 pb-lg-0">
+                <button class="btn btn-outline-dark theme-toggle" type="button" data-theme-toggle
+                        data-persist="<?= $papel === 'usuario' ? 'database' : 'local' ?>"
+                        <?= $papel === 'usuario' ? 'data-csrf="' . $csrf . '"' : '' ?>
+                        aria-label="Ativar tema escuro" aria-pressed="false">
+                  <span aria-hidden="true">☾</span>
+                </button>
+                <span id="theme-status" class="visually-hidden" role="status" aria-live="polite"></span>
+                <?php if ($papel === 'usuario'): ?>
+                  <a class="portal-account-name" href="perfil.php" title="Abrir perfil"><?= escapar($nomeMenu) ?></a>
+                  <form action="login.php" method="post">
+                    <input type="hidden" name="csrf_token" value="<?= $csrf ?>" />
+                    <input type="hidden" name="acao" value="sair" />
+                    <button class="btn btn-outline-primary btn-sm" type="submit">Sair</button>
+                  </form>
+                <?php elseif ($papel !== null): ?>
                   <form action="login.php" method="post">
                     <input type="hidden" name="csrf_token" value="<?= $csrf ?>" />
                     <input type="hidden" name="acao" value="sair" />
@@ -126,6 +157,8 @@ function renderPortalEnd(): void
     ?>
         </main>
         <?php if ($ehAdmin): ?></div><?php endif; ?>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="js/theme.js" defer></script>
       </body>
     </html>
     <?php

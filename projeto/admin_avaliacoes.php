@@ -7,6 +7,11 @@ $banco = conectarBanco();
 $admin = exigirAdmin($banco, ['superadmin', 'editor']);
 $erro = '';
 $modulos = $banco->query('SELECT id, titulo FROM modulo WHERE ativo = TRUE ORDER BY ordem, titulo')->fetchAll();
+$submodulos = $banco->query(
+    'SELECT sm.id, sm.modulo_id, sm.titulo, m.titulo AS modulo '
+    . 'FROM submodulo sm JOIN modulo m ON m.id = sm.modulo_id '
+    . 'WHERE sm.ativo = TRUE AND m.ativo = TRUE ORDER BY m.ordem, sm.ordem, sm.titulo'
+)->fetchAll();
 $avaliacaoEdicao = null;
 $perguntaEdicao = null;
 $editarAvaliacaoId = is_string($_GET['editar'] ?? null) ? $_GET['editar'] : '';
@@ -51,6 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $tipo = valorPost('tipo');
             $descricao = valorPost('descricao');
             $moduloId = valorPost('modulo_id');
+            $submoduloId = valorPost('submodulo_id');
             $notaMinima = filter_var($_POST['nota_minima'] ?? null, FILTER_VALIDATE_FLOAT);
             $limiteRaw = valorPost('limite_tentativas');
             $limite = $limiteRaw === '' ? null : filter_var($limiteRaw, FILTER_VALIDATE_INT);
@@ -58,31 +64,52 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $erro = 'Selecione um módulo válido.';
             } elseif ($nome === '' || strlen($nome) > 180 || !in_array($tipo, ['quiz', 'prova'], true)) {
                 $erro = 'Informe um nome e um tipo válidos.';
+            } elseif ($tipo === 'quiz' && !preg_match('/^[0-9a-f-]{36}$/i', $submoduloId)) {
+                $erro = 'Selecione o submódulo ao qual este quiz pertence.';
+            } elseif ($tipo === 'prova' && $submoduloId !== '') {
+                $erro = 'Provas gerais devem ficar vinculadas somente ao módulo.';
             } elseif ($notaMinima === false || $notaMinima < 0 || $notaMinima > 100 || ($limiteRaw !== '' && ($limite === false || $limite < 1))) {
                 $erro = 'Confira a nota mínima e o limite de tentativas.';
             } elseif (strlen($descricao) > 5000) {
                 $erro = 'A descrição deve ter até 5.000 bytes.';
             } else {
-                if ($id === '') {
+                $submoduloValido = null;
+                if ($tipo === 'quiz') {
+                    $validarSubmodulo = $banco->prepare(
+                        'SELECT id FROM submodulo WHERE id = :id AND modulo_id = :modulo_id AND ativo = TRUE'
+                    );
+                    $validarSubmodulo->execute(['id' => $submoduloId, 'modulo_id' => $moduloId]);
+                    $submoduloValido = $validarSubmodulo->fetchColumn();
+                    if (!$submoduloValido) {
+                        $erro = 'O submódulo selecionado não pertence ao módulo escolhido.';
+                    }
+                }
+
+                if ($erro !== '') {
+                    $guardar = null;
+                } elseif ($id === '') {
                     $guardar = $banco->prepare(
-                        'INSERT INTO avaliacao (nome, tipo, descricao, modulo_id, nota_minima, limite_tentativas) '
-                        . 'VALUES (:nome, :tipo, :descricao, :modulo_id, :nota_minima, :limite_tentativas)'
+                        'INSERT INTO avaliacao (nome, tipo, descricao, modulo_id, submodulo_id, nota_minima, limite_tentativas) '
+                        . 'VALUES (:nome, :tipo, :descricao, :modulo_id, :submodulo_id, :nota_minima, :limite_tentativas)'
                     );
                 } else {
                     $guardar = $banco->prepare(
-                        'UPDATE avaliacao SET nome = :nome, tipo = :tipo, descricao = :descricao, modulo_id = :modulo_id, '
+                        'UPDATE avaliacao SET nome = :nome, tipo = :tipo, descricao = :descricao, modulo_id = :modulo_id, submodulo_id = :submodulo_id, '
                         . 'nota_minima = :nota_minima, limite_tentativas = :limite_tentativas, atualizado_em = NOW() WHERE id = :id'
                     );
                     $guardar->bindValue(':id', $id);
                 }
-                $guardar->bindValue(':nome', $nome);
-                $guardar->bindValue(':tipo', $tipo);
-                $guardar->bindValue(':descricao', $descricao !== '' ? $descricao : null, $descricao !== '' ? PDO::PARAM_STR : PDO::PARAM_NULL);
-                $guardar->bindValue(':modulo_id', $moduloId);
-                $guardar->bindValue(':nota_minima', $notaMinima);
-                $guardar->bindValue(':limite_tentativas', $limite, $limite === null ? PDO::PARAM_NULL : PDO::PARAM_INT);
-                $guardar->execute();
-                redirecionar('admin_avaliacoes.php');
+                if ($guardar !== null) {
+                    $guardar->bindValue(':nome', $nome);
+                    $guardar->bindValue(':tipo', $tipo);
+                    $guardar->bindValue(':descricao', $descricao !== '' ? $descricao : null, $descricao !== '' ? PDO::PARAM_STR : PDO::PARAM_NULL);
+                    $guardar->bindValue(':modulo_id', $moduloId);
+                    $guardar->bindValue(':submodulo_id', $submoduloValido ?: null, $submoduloValido ? PDO::PARAM_STR : PDO::PARAM_NULL);
+                    $guardar->bindValue(':nota_minima', $notaMinima);
+                    $guardar->bindValue(':limite_tentativas', $limite, $limite === null ? PDO::PARAM_NULL : PDO::PARAM_INT);
+                    $guardar->execute();
+                    redirecionar('admin_avaliacoes.php');
+                }
             }
         } elseif ($acao === 'status_avaliacao') {
             $id = valorPost('id');
@@ -208,8 +235,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $avaliacoes = $banco->query(
-    'SELECT av.id, av.nome, av.tipo, av.ativo, av.nota_minima, av.limite_tentativas, av.modulo_id, m.titulo AS modulo '
-    . 'FROM avaliacao av JOIN modulo m ON m.id = av.modulo_id ORDER BY m.ordem, av.criado_em DESC'
+    'SELECT av.id, av.nome, av.tipo, av.ativo, av.nota_minima, av.limite_tentativas, av.modulo_id, '
+    . 'av.submodulo_id, m.titulo AS modulo, sm.titulo AS submodulo '
+    . 'FROM avaliacao av JOIN modulo m ON m.id = av.modulo_id '
+    . 'LEFT JOIN submodulo sm ON sm.id = av.submodulo_id '
+    . 'ORDER BY m.ordem, m.titulo, sm.ordem NULLS FIRST, av.criado_em DESC'
 )->fetchAll();
 $perguntas = $banco->query(
     'SELECT p.id, p.avaliacao_id, p.enunciado, p.tipo, p.pontos, p.obrigatoria, a.nome AS avaliacao '
@@ -226,6 +256,7 @@ renderPortalStart('Gerenciar avaliações e quizzes', 'admin', $admin['nome']);
       <input type="hidden" name="csrf_token" value="<?= escapar(tokenCsrf()) ?>" /><input type="hidden" name="acao" value="salvar_avaliacao" /><input type="hidden" name="avaliacao_id" value="<?= escapar((string) ($avaliacaoEdicao['id'] ?? '')) ?>" />
       <div class="col-md-5"><label class="form-label" for="av-nome">Nome</label><input class="form-control" id="av-nome" name="nome" maxlength="180" value="<?= escapar($avaliacaoEdicao['nome'] ?? '') ?>" required /></div>
       <div class="col-md-3"><label class="form-label" for="av-modulo">Módulo</label><select class="form-select" id="av-modulo" name="modulo_id" required><?php foreach ($modulos as $modulo): ?><option value="<?= escapar((string) $modulo['id']) ?>" <?= ($avaliacaoEdicao['modulo_id'] ?? '') === $modulo['id'] ? 'selected' : '' ?>><?= escapar($modulo['titulo']) ?></option><?php endforeach; ?></select></div>
+      <div class="col-md-3"><label class="form-label" for="av-submodulo">Submódulo do quiz</label><select class="form-select" id="av-submodulo" name="submodulo_id"><option value="">Prova geral (sem submódulo)</option><?php foreach ($submodulos as $submodulo): ?><option value="<?= escapar((string) $submodulo['id']) ?>" <?= ($avaliacaoEdicao['submodulo_id'] ?? '') === $submodulo['id'] ? 'selected' : '' ?>><?= escapar($submodulo['modulo'] . ' — ' . $submodulo['titulo']) ?></option><?php endforeach; ?></select><small class="form-text">Obrigatório para quizzes; deixe vazio para uma prova geral.</small></div>
       <div class="col-md-2"><label class="form-label" for="av-tipo">Tipo</label><select class="form-select" id="av-tipo" name="tipo"><option value="quiz" <?= ($avaliacaoEdicao['tipo'] ?? '') === 'quiz' ? 'selected' : '' ?>>Quiz</option><option value="prova" <?= ($avaliacaoEdicao['tipo'] ?? '') === 'prova' ? 'selected' : '' ?>>Prova</option></select></div>
       <div class="col-md-2"><label class="form-label" for="nota-minima">Nota mínima (%)</label><input class="form-control" id="nota-minima" name="nota_minima" type="number" min="0" max="100" step="0.01" value="<?= escapar((string) ($avaliacaoEdicao['nota_minima'] ?? '70')) ?>" required /></div>
       <div class="col-md-3"><label class="form-label" for="limite">Limite de tentativas (vazio = sem limite)</label><input class="form-control" id="limite" name="limite_tentativas" type="number" min="1" value="<?= escapar((string) ($avaliacaoEdicao['limite_tentativas'] ?? '')) ?>" /></div>
@@ -262,7 +293,7 @@ renderPortalStart('Gerenciar avaliações e quizzes', 'admin', $admin['nome']);
 <?php foreach ($avaliacoes as $avaliacao): ?>
   <article class="card card-body mb-3">
     <div class="d-flex justify-content-between flex-wrap gap-2">
-      <div><h3 class="h5"><?= escapar($avaliacao['nome']) ?></h3><p><?= escapar($avaliacao['modulo']) ?> · <?= escapar($avaliacao['tipo']) ?> · <?= booleanoBanco($avaliacao['ativo']) ? 'Publicada' : 'Inativa' ?></p></div>
+      <div><h3 class="h5"><?= escapar($avaliacao['nome']) ?></h3><p><?= escapar($avaliacao['modulo']) ?><?= $avaliacao['submodulo'] ? ' · ' . escapar($avaliacao['submodulo']) : '' ?> · <?= escapar($avaliacao['tipo']) ?><?= $avaliacao['tipo'] === 'quiz' && $avaliacao['submodulo_id'] === null ? ' · Quiz sem submódulo' : '' ?> · <?= booleanoBanco($avaliacao['ativo']) ? 'Publicada' : 'Inativa' ?></p></div>
       <div class="d-flex gap-2 align-items-start"><a class="btn btn-sm btn-outline-primary" href="?editar=<?= rawurlencode((string) $avaliacao['id']) ?>">Editar</a>
         <form method="post"><input type="hidden" name="csrf_token" value="<?= escapar(tokenCsrf()) ?>" /><input type="hidden" name="acao" value="status_avaliacao" /><input type="hidden" name="id" value="<?= escapar((string) $avaliacao['id']) ?>" /><input type="hidden" name="ativo" value="<?= booleanoBanco($avaliacao['ativo']) ? '0' : '1' ?>" /><button class="btn btn-sm btn-outline-secondary" type="submit"><?= booleanoBanco($avaliacao['ativo']) ? 'Desativar' : 'Publicar' ?></button></form>
       </div>

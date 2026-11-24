@@ -95,14 +95,16 @@ const resources = [
 // Render resources dynamically
 resources.forEach((resource) => {
   const card = document.createElement("div");
-  card.className = "col-md-4 resource-card";
+  card.className = "col-12 col-md-6 col-lg-4 resource-card";
   card.innerHTML = `
         <h5>${resource.title}</h5>
         <p>${resource.description}</p>
         <p><strong>Tamanho:</strong> ${resource.fileSize}</p>
         <p><strong>Adicionado em:</strong> ${resource.dateAdded}</p>
-        <a href="${resource.fileName}" class="btn btn-primary" target="_blank" aria-label="Visualizar ${resource.title} (PDF)">Visualizar</a>
-        <a href="${resource.fileName}" class="btn btn-secondary" download aria-label="Baixar ${resource.title} (PDF)">Baixar</a>
+        <div class="resource-card-actions">
+          <a href="${resource.fileName}" class="btn btn-primary" target="_blank" aria-label="Visualizar ${resource.title} (PDF)">Visualizar</a>
+          <a href="${resource.fileName}" class="btn btn-secondary" download aria-label="Baixar ${resource.title} (PDF)">Baixar</a>
+        </div>
     `;
   resourceList.appendChild(card);
 });

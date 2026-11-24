@@ -11,9 +11,12 @@ if (!preg_match('/^[0-9a-f-]{36}$/i', $avaliacaoId)) {
 }
 
 $consultaAvaliacao = $banco->prepare(
-    'SELECT av.id, av.nome, av.tipo, av.descricao, av.limite_tentativas, av.nota_minima, m.titulo AS modulo '
+    'SELECT av.id, av.nome, av.tipo, av.descricao, av.limite_tentativas, av.nota_minima, '
+    . 'm.titulo AS modulo, sm.titulo AS submodulo '
     . 'FROM avaliacao av JOIN modulo m ON m.id = av.modulo_id '
-    . 'WHERE av.id = :id AND ((av.ativo = TRUE AND m.ativo = TRUE) OR EXISTS ('
+    . 'LEFT JOIN submodulo sm ON sm.id = av.submodulo_id '
+    . 'WHERE av.id = :id AND ((av.ativo = TRUE AND m.ativo = TRUE '
+    . 'AND (av.submodulo_id IS NULL OR sm.ativo = TRUE)) OR EXISTS ('
     . 'SELECT 1 FROM tentativa_avaliacao t WHERE t.avaliacao_id = av.id '
     . 'AND t.usuario_id = :usuario_id AND t.concluida = FALSE))'
 );
@@ -242,7 +245,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 renderPortalStart($avaliacao['nome'], 'usuario', $usuario['nome']);
 ?>
 <p><?= escapar($avaliacao['descricao'] ?? '') ?></p>
-<p class="text-muted"><?= escapar($avaliacao['modulo']) ?> · <?= escapar($avaliacao['tipo']) ?> · Nota mínima: <?= escapar((string) $avaliacao['nota_minima']) ?>%</p>
+<p class="text-muted"><?= escapar($avaliacao['modulo']) ?><?= $avaliacao['submodulo'] ? ' · ' . escapar($avaliacao['submodulo']) : '' ?> · <?= escapar($avaliacao['tipo']) ?> · Nota mínima: <?= escapar((string) $avaliacao['nota_minima']) ?>%</p>
 <?php if ($resultado !== null): ?>
   <div class="alert <?= $resultado['aprovada'] ? 'alert-success' : 'alert-info' ?>" role="status">
     Resultado: <?= escapar(number_format((float) $resultado['nota'], 2, ',', '.')) ?>%.
