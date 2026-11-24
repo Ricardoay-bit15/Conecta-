@@ -11,15 +11,11 @@ if (!in_array($papel, ['usuario', 'admin'], true)) {
     exit;
 }
 
-$nome = $_SESSION['usuario_nome_exibicao'] ?? $_SESSION['usuario_nome'] ?? '';
+$nome = $_SESSION['usuario_nome'] ?? '';
 $destino = $papel === 'admin' ? 'painel_admin.php' : 'painel_usuario.php';
 $resposta = [
     'autenticado' => true,
     'nome' => is_string($nome) ? $nome : '',
     'destino' => $destino,
 ];
-if ($papel === 'usuario') {
-    $resposta['tema'] = $_SESSION['preferencia_tema'] ?? 'claro';
-    $resposta['csrf_token'] = $_SESSION['csrf_token'] ?? '';
-}
 echo json_encode($resposta);

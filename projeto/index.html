@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
@@ -71,7 +71,7 @@
     </style>
   </head>
 
-  <body data-theme="claro" data-theme-source="local">
+  <body>
     <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
     <!-- Spinner Start -->
     <div
@@ -91,7 +91,7 @@
     <!-- Navbar Start -->
     <nav
       aria-label="Navegação principal"
-      class="navbar navbar-expand-xl bg-white navbar-light shadow sticky-top p-0"
+      class="navbar navbar-expand-lg bg-white navbar-light shadow sticky-top p-0"
     >
       <a
         href="index.html"
@@ -122,22 +122,6 @@
           >
           <a href="about.html" class="nav-item nav-link">Sobre</a>
           <a href="courses.html" class="nav-item nav-link">Cursos</a>
-          <div class="nav-item dropdown">
-            <button
-              type="button"
-              class="nav-link dropdown-toggle border-0 bg-transparent"
-              data-bs-toggle="dropdown"
-              aria-controls="pages-menu"
-              aria-expanded="false"
-            >
-              Páginas
-            </button>
-            <div id="pages-menu" class="dropdown-menu fade-down m-0">
-              <a href="team.html" class="dropdown-item">Nossa Equipe</a>
-              <a href="testimonial.html" class="dropdown-item">Depoimentos</a>
-              <a href="404.html" class="dropdown-item">Página 404</a>
-            </div>
-          </div>
           <a href="contact.html" class="nav-item nav-link">Contato</a>
         </div>
         <button
@@ -145,12 +129,17 @@
           class="btn btn-outline-dark ms-3"
           type="button"
           data-theme-toggle
-          aria-label="Tema escuro"
+          aria-label="Ativar tema escuro"
           aria-pressed="false"
         >
           <span aria-hidden="true">☾</span>
         </button>
-        <span id="theme-status" class="visually-hidden" role="status" aria-live="polite"></span>
+        <span
+          id="theme-status"
+          class="visually-hidden"
+          role="status"
+          aria-live="polite"
+        ></span>
 
         <a
           id="login"
@@ -160,6 +149,12 @@
         >
           <i data-lucide="user"></i>
         </a>
+        <span
+          id="account-status"
+          class="visually-hidden"
+          role="status"
+          aria-live="polite"
+        ></span>
       </div>
     </nav>
 
@@ -253,7 +248,7 @@
                 <a
                   class="p-4 service-link"
                   id="div-register"
-                  href="cadastro.php"
+                  href="contact.html"
                   aria-labelledby="register-title"
                   aria-describedby="register-description"
                 >
@@ -505,8 +500,6 @@
             <h4 class="text-white mb-3">Links Rápidos</h4>
             <a class="btn btn-link" href="about.html">Sobre Nós</a>
             <a class="btn btn-link" href="contact.html">Fale Conosco</a>
-            <a class="btn btn-link" href="">Política de Privacidade</a>
-            <a class="btn btn-link" href="">Termos e Condições</a>
             <a class="btn btn-link" href="about.html">Ajuda e FAQ</a>
           </div>
           <div class="col-lg-3 col-md-6">
@@ -516,8 +509,12 @@
               <br />
               São Paulo - SP
             </p>
-            <p class="mb-2"><a href="suporte.php?tipo=suporte">Fale com o suporte</a></p>
-            <p class="mb-2"><a href="suporte.php?tipo=erro">Relate um problema</a></p>
+            <p class="mb-2">
+              <a href="suporte.php?tipo=suporte">Fale com o suporte</a>
+            </p>
+            <p class="mb-2">
+              <a href="suporte.php?tipo=erro">Relate um problema</a>
+            </p>
           </div>
         </div>
       </div>
@@ -540,10 +537,10 @@
     <script src="lib/waypoints/waypoints.min.js"></script>
     <script src="lib/owlcarousel/owl.carousel.min.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
-
-    <!-- Template Javascript -->
     <script src="js/theme.js"></script>
     <script src="js/session-nav.js"></script>
+
+    <!-- Template Javascript -->
     <script src="js/main.js"></script>
   </body>
 </html>

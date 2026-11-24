@@ -33,8 +33,6 @@ CREATE TABLE usuario (
     senha_hash VARCHAR(255),
     telefone VARCHAR(20),
     sessao_anonima UUID UNIQUE DEFAULT gen_random_uuid(),
-    preferencia_tema VARCHAR(10) NOT NULL DEFAULT 'claro',
-    preferencia_nome VARCHAR(12) NOT NULL DEFAULT 'completo',
     data_nascimento DATE,
     status VARCHAR(20) NOT NULL DEFAULT 'ativo'
         CHECK (status IN ('ativo', 'inativo', 'bloqueado')),
@@ -46,11 +44,7 @@ CREATE TABLE usuario (
             (email IS NULL AND senha_hash IS NULL)
             OR
             (email IS NOT NULL AND senha_hash IS NOT NULL)
-        ),
-    CONSTRAINT ck_usuario_preferencia_tema
-        CHECK (preferencia_tema IN ('claro', 'escuro')),
-    CONSTRAINT ck_usuario_preferencia_nome
-        CHECK (preferencia_nome IN ('completo', 'inicial'))
+        )
 );
 
 -- ============================================================

@@ -64,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         } else {
             $consultaUsuario = $banco->prepare(
-                'SELECT id, nome, senha_hash, status, preferencia_nome, preferencia_tema '
+                'SELECT id, nome, senha_hash, status '
                 . 'FROM usuario WHERE LOWER(email) = :email LIMIT 1'
             );
             $consultaUsuario->execute(['email' => $email]);
@@ -88,14 +88,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         'id' => $usuario['id'],
                     ]);
                 }
-                autenticar(
-                    'usuario',
-                    $usuario['id'],
-                    $usuario['nome'],
-                    null,
-                    $usuario['preferencia_nome'],
-                    $usuario['preferencia_tema']
-                );
+                autenticar('usuario', $usuario['id'], $usuario['nome']);
             }
         }
     }
@@ -114,7 +107,7 @@ $csrf = escapar(tokenCsrf());
     <link href="css/style.css" rel="stylesheet" />
     <link href="css/custom.css" rel="stylesheet" />
   </head>
-  <body class="auth-page" data-theme="claro" data-theme-source="local">
+  <body class="auth-page">
     <main class="auth-shell" id="main-content">
       <div class="auth-topbar">
         <a class="auth-brand" href="index.html" aria-label="Conecta+, início">Conecta<span>+</span></a>

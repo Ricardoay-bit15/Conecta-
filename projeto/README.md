@@ -9,7 +9,7 @@
 
 ## Banco de dados
 
-Em uma instalação nova, aplique `conecta_plus_banco.sql`. Em uma base existente, aplique `migracoes/001_tipo_contato.sql` para suporte/relatos e `migracoes/002_preferencias_usuario.sql` para tema e personalização do nome, conectando como proprietário das tabelas. A role configurada em `DB_USER` precisa ter permissão de leitura e atualização nas colunas de preferência de `usuario`.
+Em uma instalação nova, aplique `conecta_plus_banco.sql`. Em uma base existente, aplique `migracoes/001_tipo_contato.sql` para suporte/relatos. Se a base já tiver as antigas colunas de preferências de usuário, aplique `migracoes/003_remover_preferencias_usuario.sql`, conectando como proprietário das tabelas.
 
 Cada quiz deve ser associado a um submódulo no painel de avaliações; provas gerais ficam no nível do módulo. Quizzes existentes sem submódulo precisam ser associados manualmente pela equipe, pois o sistema não consegue inferir a etapa correta.
 
@@ -32,6 +32,6 @@ O arquivo `.htaccess` configura páginas de erro para Apache. Em hospedagem Ngin
 - `login.php` autentica admins e estudantes. O cadastro público cria somente estudantes.
 - `superadmin` e `editor` podem manter conteúdo e avaliações; os três perfis admin podem atender relatos.
 - O painel de usuários mostra somente nome, e-mail, status e resumo de progresso.
-- O estudante pode salvar o tema claro/escuro e escolher exibir o nome completo ou apenas a inicial em `personalizacao.php`.
+- O botão com ícone de lua alterna o tema e salva a escolha apenas no navegador.
 - O formulário aceita links HTTPS para vídeos e uploads PDF de até 12 MB.
 - A recuperação de senha é manual pelo suporte. Não há SMTP nem envio automático de respostas configurado; o contato da pessoa fica disponível para a equipe responder pelo canal apropriado.

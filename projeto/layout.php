@@ -15,10 +15,8 @@ function renderPortalStart(string $titulo, ?string $papel = null, string $nome =
     }
     $menuAdmin[] = ['admin_relatorios.php', 'Suporte e relatos'];
     $paginaAtual = basename($_SERVER['SCRIPT_NAME'] ?? '');
-    $tema = $papel === 'usuario' ? ($_SESSION['preferencia_tema'] ?? 'claro') : 'claro';
-    $origemTema = $papel === 'usuario' ? 'database' : 'local';
     $nomeMenu = $papel === 'usuario'
-        ? (string) ($_SESSION['usuario_nome_exibicao'] ?? $nome)
+        ? (string) ($_SESSION['usuario_nome'] ?? $nome)
         : $nome;
     ?>
     <!doctype html>
@@ -32,8 +30,7 @@ function renderPortalStart(string $titulo, ?string $papel = null, string $nome =
         <link href="css/style.css" rel="stylesheet" />
         <link href="css/custom.css" rel="stylesheet" />
       </head>
-      <body class="<?= trim(($papel === 'admin' ? 'admin-body ' : '') . ($tema === 'escuro' ? 'dark-theme' : '')) ?>"
-            data-theme="<?= escapar($tema) ?>" data-theme-source="<?= escapar($origemTema) ?>">
+      <body class="<?= $papel === 'admin' ? 'admin-body' : '' ?>">
         <a class="sr-only sr-only-focusable" href="#main-content">Ir para o conteúdo principal</a>
         <?php if ($papel === 'admin'): ?>
           <header class="admin-topbar">
@@ -81,7 +78,6 @@ function renderPortalStart(string $titulo, ?string $papel = null, string $nome =
         <?php else: ?>
           <nav class="navbar navbar-expand-xl navbar-light bg-white shadow sticky-top portal-navbar<?= $papel === 'usuario' ? ' portal-navbar-user' : '' ?>" aria-label="Navegação principal">
             <a class="navbar-brand d-flex align-items-center px-4" href="index.html">
-              <span class="portal-brand-mark" aria-hidden="true">C+</span>
               <span>Conecta+</span>
             </a>
             <button class="navbar-toggler me-3" type="button" data-bs-toggle="collapse" data-bs-target="#portalNavbar" aria-controls="portalNavbar" aria-expanded="false" aria-label="Abrir menu">
@@ -96,7 +92,6 @@ function renderPortalStart(string $titulo, ?string $papel = null, string $nome =
                       'resources.html' => 'Recursos',
                       'avaliacoes.php' => 'Avaliações',
                       'perfil.php' => 'Meu progresso',
-                      'personalizacao.php' => 'Personalização',
                       'about.html' => 'Sobre',
                       'contact.html' => 'Contato',
                   ] as $href => $rotulo): ?>
@@ -120,8 +115,6 @@ function renderPortalStart(string $titulo, ?string $papel = null, string $nome =
               </div>
               <div class="portal-navbar-actions px-3 px-lg-2 pb-3 pb-lg-0">
                 <button class="btn btn-outline-dark theme-toggle" type="button" data-theme-toggle
-                        data-persist="<?= $papel === 'usuario' ? 'database' : 'local' ?>"
-                        <?= $papel === 'usuario' ? 'data-csrf="' . $csrf . '"' : '' ?>
                         aria-label="Ativar tema escuro" aria-pressed="false">
                   <span aria-hidden="true">☾</span>
                 </button>

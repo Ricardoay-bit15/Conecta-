@@ -127,7 +127,7 @@
   transition: 0.5s;
 }
 
-@media (min-width: 992px) {
+@media (min-width: 1200px) {
   .navbar .nav-item .dropdown-menu {
     display: block;
     margin-top: 0;
