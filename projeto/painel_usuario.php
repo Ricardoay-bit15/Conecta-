@@ -137,11 +137,9 @@ renderPortalStart('Meu aprendizado', 'usuario', $usuario['nome']);
   </section>
 
 
-      <script src="js/main.js"></script>
+          <script src="js/main.js"></script>
   <?php include __DIR__ . '/ajuda_partial.php'; ?>
   <script src="js/ajuda.js"></script>
-</div>
-<?php renderPortalEnd(); ?>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       const parametros = new URLSearchParams(window.location.search);
@@ -165,7 +163,5 @@ renderPortalStart('Meu aprendizado', 'usuario', $usuario['nome']);
       }
     });
   </script>
-</div>
-<?php renderPortalEnd(); ?>
 </div>
 <?php renderPortalEnd(); ?>

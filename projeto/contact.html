@@ -105,7 +105,12 @@
         >
           <span aria-hidden="true">☾</span>
         </button>
-        <span id="theme-status" class="visually-hidden" role="status" aria-live="polite"></span>
+        <span
+          id="theme-status"
+          class="visually-hidden"
+          role="status"
+          aria-live="polite"
+        ></span>
 
         <a
           id="login"
@@ -115,7 +120,12 @@
         >
           <i data-lucide="user"></i>
         </a>
-        <span id="account-status" class="visually-hidden" role="status" aria-live="polite"></span>
+        <span
+          id="account-status"
+          class="visually-hidden"
+          role="status"
+          aria-live="polite"
+        ></span>
       </div>
     </nav>
     <!-- Navbar End -->
@@ -202,7 +212,10 @@
                 </div>
                 <div class="ms-3">
                   <h5 class="text-primary">Suporte</h5>
-                  <p class="mb-0">Você receberá um número de referência para acompanhar com a equipe.</p>
+                  <p class="mb-0">
+                    Você receberá um número de referência para acompanhar com a
+                    equipe.
+                  </p>
                 </div>
               </div>
             </div>
@@ -226,7 +239,10 @@
                   Envie dúvidas, sugestões ou relate um problema. Sua mensagem
                   ficará disponível para a equipe de suporte.
                 </p>
-                <a class="btn btn-primary w-100 py-3" href="suporte.php?tipo=suporte">
+                <a
+                  class="btn btn-primary w-100 py-3"
+                  href="suporte.php?tipo=suporte"
+                >
                   Abrir formulário de suporte
                 </a>
               </div>
@@ -257,8 +273,12 @@
               <br />
               São Paulo - SP
             </p>
-            <p class="mb-2"><a href="suporte.php?tipo=suporte">Fale com o suporte</a></p>
-            <p class="mb-2"><a href="suporte.php?tipo=erro">Relate um problema</a></p>
+            <p class="mb-2">
+              <a href="suporte.php?tipo=suporte">Fale com o suporte</a>
+            </p>
+            <p class="mb-2">
+              <a href="suporte.php?tipo=erro">Relate um problema</a>
+            </p>
           </div>
         </div>
       </div>
@@ -272,6 +292,46 @@
       aria-label="Voltar ao topo"
       ><i class="bi bi-arrow-up"></i
     ></a>
+    <button
+      type="button"
+      id="botao-ajuda"
+      class="btn btn-lg btn-primary btn-lg-square botao-ajuda"
+      aria-label="Ajuda sobre o site"
+      aria-expanded="false"
+      aria-controls="banner-ajuda"
+    >
+      <i class="bi bi-question-lg"></i>
+    </button>
+
+    <div
+      id="banner-ajuda"
+      class="banner-ajuda"
+      role="region"
+      aria-label="Ajuda rápida"
+      hidden
+    >
+      <div
+        class="banner-ajuda-conteudo container d-flex flex-wrap align-items-start justify-content-between gap-3"
+      >
+        <div>
+          <h2 class="h6 mb-2">Precisa de ajuda?</h2>
+          <ul class="list-unstyled small mb-0 d-flex flex-wrap gap-3">
+            <li><a href="cadastro.php">Como criar minha conta</a></li>
+            <li>
+              <a href="painel_usuario.php">Como acompanhar meu progresso</a>
+            </li>
+            <li><a href="#">Como emitir meu certificado</a></li>
+            <li><a href="suporte.php?tipo=suporte">Falar com o suporte</a></li>
+          </ul>
+        </div>
+        <button
+          type="button"
+          class="btn-close"
+          id="fechar-ajuda"
+          aria-label="Fechar ajuda"
+        ></button>
+      </div>
+    </div>
 
     <!-- JavaScript Libraries -->
     <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>

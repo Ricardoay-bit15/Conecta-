@@ -653,12 +653,8 @@
       const assessmentPanel = document.getElementById(
         "module-assessment-panel",
       );
-      const assessmentMeta = document.getElementById(
-        "module-assessment-meta",
-      );
-      const assessmentLink = document.getElementById(
-        "module-assessment-link",
-      );
+      const assessmentMeta = document.getElementById("module-assessment-meta");
+      const assessmentLink = document.getElementById("module-assessment-link");
       if (assessmentPanel && assessmentMeta && assessmentLink) {
         assessmentPanel.hidden =
           !Array.isArray(moduleQuestions) || moduleQuestions.length === 0;
@@ -882,8 +878,9 @@ document.addEventListener("DOMContentLoaded", function () {
     loadPDFResources();
   }
 });
-lucide.createIcons();
-
+if (typeof lucide !== "undefined") {
+  lucide.createIcons();
+}
 // VLIBRAS CODIGO API
 // Aguarda o documento estar pronto para evitar erros de renderização
 window.addEventListener(

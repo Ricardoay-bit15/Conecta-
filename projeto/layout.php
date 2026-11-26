@@ -30,6 +30,7 @@ function renderPortalStart(string $titulo, ?string $papel = null, string $nome =
         <link href="css/bootstrap.min.css" rel="stylesheet" />
         <link href="css/style.css" rel="stylesheet" />
         <link href="css/custom.css" rel="stylesheet" />
+        <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
       </head>
       <body class="<?= $papel === 'admin' ? 'admin-body' : '' ?>">
         <a class="sr-only sr-only-focusable" href="#main-content">Ir para o conteúdo principal</a>
