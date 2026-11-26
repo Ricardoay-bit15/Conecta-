@@ -28,5 +28,10 @@ renderPortalStart('Painel administrativo', 'admin', $admin['nome']);
   <?php endif; ?>
   <div class="col-md-6"><a class="card card-body h-100 text-decoration-none" href="admin_relatorios.php"><h2 class="h5">Suporte e relatos</h2><p class="mb-0">Revise problemas reportados e mensagens de suporte.</p></a></div>
   <div class="col-md-6"><a class="card card-body h-100 text-decoration-none" href="about.html"><h2 class="h5">Páginas públicas</h2><p class="mb-0">Sobre, cursos, recursos e contato do Conecta+.</p></a></div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/main.js"></script>
+  <?php include __DIR__ . '/ajuda_partial.php'; ?>
+  <script src="js/ajuda.js"></script>
 </div>
 <?php renderPortalEnd(); ?>

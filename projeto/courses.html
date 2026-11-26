@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
@@ -107,7 +107,12 @@
         >
           <span aria-hidden="true">☾</span>
         </button>
-        <span id="theme-status" class="visually-hidden" role="status" aria-live="polite"></span>
+        <span
+          id="theme-status"
+          class="visually-hidden"
+          role="status"
+          aria-live="polite"
+        ></span>
 
         <a
           id="login"
@@ -117,7 +122,12 @@
         >
           <i data-lucide="user"></i>
         </a>
-        <span id="account-status" class="visually-hidden" role="status" aria-live="polite"></span>
+        <span
+          id="account-status"
+          class="visually-hidden"
+          role="status"
+          aria-live="polite"
+        ></span>
       </div>
     </nav>
     <!-- Navbar End -->
@@ -242,17 +252,15 @@
               >
                 <p class="course-assessment-eyebrow">Prática da etapa</p>
                 <h3 class="h6" id="submodule-quiz-title">Quiz desta etapa</h3>
-                <p
-                  class="course-assessment-meta"
-                  id="submodule-quiz-meta"
-                ></p>
+                <p class="course-assessment-meta" id="submodule-quiz-meta"></p>
                 <a
                   id="submodule-quiz-link"
                   class="btn btn-primary w-100"
                   href="assessment.html"
                   target="_blank"
                   rel="noopener noreferrer"
-                >Iniciar quiz</a>
+                  >Iniciar quiz</a
+                >
               </section>
             </div>
 
@@ -353,7 +361,9 @@
                       aria-labelledby="module-assessment-title"
                       hidden
                     >
-                      <p class="course-assessment-eyebrow">Conclusão do módulo</p>
+                      <p class="course-assessment-eyebrow">
+                        Conclusão do módulo
+                      </p>
                       <h5 class="h6" id="module-assessment-title">
                         Prova do módulo
                       </h5>
@@ -367,7 +377,8 @@
                         href="assessment.html"
                         target="_blank"
                         rel="noopener noreferrer"
-                      >Iniciar prova do módulo</a>
+                        >Iniciar prova do módulo</a
+                      >
                     </section>
                   </div>
                 </div>
@@ -400,8 +411,12 @@
               <i class="fa fa-map-marker-alt me-3"></i>Rua Exemplo, São Paulo,
               Brasil
             </p>
-            <p class="mb-2"><a href="suporte.php?tipo=suporte">Fale com o suporte</a></p>
-            <p class="mb-2"><a href="suporte.php?tipo=erro">Relate um problema</a></p>
+            <p class="mb-2">
+              <a href="suporte.php?tipo=suporte">Fale com o suporte</a>
+            </p>
+            <p class="mb-2">
+              <a href="suporte.php?tipo=erro">Relate um problema</a>
+            </p>
           </div>
         </div>
       </div>
@@ -415,6 +430,46 @@
       aria-label="Voltar ao topo"
       ><i class="bi bi-arrow-up"></i
     ></a>
+    <button
+      type="button"
+      id="botao-ajuda"
+      class="btn btn-lg btn-primary btn-lg-square botao-ajuda posicao-padrao"
+      aria-label="Ajuda sobre o site"
+      aria-expanded="false"
+      aria-controls="banner-ajuda"
+    >
+      <i class="bi bi-question-lg"></i>
+    </button>
+
+    <div
+      id="banner-ajuda"
+      class="banner-ajuda"
+      role="region"
+      aria-label="Ajuda rápida"
+      hidden
+    >
+      <div
+        class="banner-ajuda-conteudo container d-flex flex-wrap align-items-start justify-content-between gap-3"
+      >
+        <div>
+          <h2 class="h6 mb-2">Precisa de ajuda?</h2>
+          <ul class="list-unstyled small mb-0 d-flex flex-wrap gap-3">
+            <li><a href="cadastro.php">Como criar minha conta</a></li>
+            <li>
+              <a href="painel_usuario.php">Como acompanhar meu progresso</a>
+            </li>
+            <li><a href="#">Como emitir meu certificado</a></li>
+            <li><a href="suporte.php?tipo=suporte">Falar com o suporte</a></li>
+          </ul>
+        </div>
+        <button
+          type="button"
+          class="btn-close"
+          id="fechar-ajuda"
+          aria-label="Fechar ajuda"
+        ></button>
+      </div>
+    </div>
 
     <!-- JavaScript Libraries -->
     <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
@@ -431,5 +486,8 @@
     <script src="js/theme.js"></script>
     <script src="js/session-nav.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/pdf-handler.js"></script>
+    <script src="js/assessment-app.js"></script>
+    <script src="js/ajuda.js"></script>
   </body>
 </html>

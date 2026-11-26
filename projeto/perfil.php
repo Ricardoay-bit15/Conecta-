@@ -114,4 +114,39 @@ renderPortalStart('Meu perfil e progresso', 'usuario', $usuario['nome']);
     <?php endif; ?>
   <?php endif; ?>
 </section>
+<?php include __DIR__ . '/ajuda_partial.php'; ?>
+<script src="js/ajuda.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const parametros = new URLSearchParams(window.location.search);
+    if (parametros.get("ajuda") === "progresso") {
+      iniciarTourAjuda([
+        {
+          seletor: "#dados-conta",
+          texto: "Aqui ficam os dados da sua conta: nome e e-mail cadastrados.",
+        },
+        {
+          seletor: "#historico-progresso",
+          texto: "Nesta seção você acompanha o andamento de cada módulo e submódulo que já iniciou.",
+        },
+        <?php if ($progresso !== []): ?>
+        {
+          seletor: "#historico-progresso ~ .table-responsive",
+          texto: "Cada linha mostra o módulo, a etapa e o quanto você já concluiu dela.",
+        },
+        <?php endif; ?>
+        {
+          seletor: "#historico-avaliacoes",
+          texto: "Aqui ficam as avaliações e quizzes que você já concluiu.",
+        },
+        <?php if ($avaliacoes !== []): ?>
+        {
+          seletor: "#historico-avaliacoes ~ .table-responsive",
+          texto: "Veja sua nota, se foi aprovado e a data de conclusão de cada avaliação.",
+        },
+        <?php endif; ?>
+      ]);
+    }
+  });
+</script>
 <?php renderPortalEnd(); ?>

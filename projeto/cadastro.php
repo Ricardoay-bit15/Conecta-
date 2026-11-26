@@ -74,6 +74,7 @@ $csrf = escapar(tokenCsrf());
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title>Crie sua conta | Conecta+</title>
     <link href="img/tech.png" rel="icon" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet" />
     <link href="css/bootstrap.min.css" rel="stylesheet" />
     <link href="css/style.css" rel="stylesheet" />
     <link href="css/custom.css" rel="stylesheet" />
@@ -126,5 +127,33 @@ $csrf = escapar(tokenCsrf());
       <p class="auth-footnote">Ao criar sua conta, você terá acesso à área de aprendizado do Conecta+.</p>
     </main>
     <script src="js/theme.js"></script>
+     <script src="js/main.js"></script>
+      <?php include __DIR__ . '/ajuda_partial.php'; ?>
+    <script src="js/ajuda.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const parametros = new URLSearchParams(window.location.search);
+        if (parametros.get("ajuda") === "criar-conta") {
+          iniciarTourAjuda([
+            {
+              seletor: "#cadastro-nome",
+              texto: "Comece digitando seu nome completo aqui.",
+            },
+            {
+              seletor: "#cadastro-email",
+              texto: "Depois, informe um e-mail válido — ele será usado pra entrar na sua conta.",
+            },
+            {
+              seletor: "#cadastro-senha",
+              texto: "Crie uma senha com pelo menos 12 caracteres.",
+            },
+            {
+              seletor: ".auth-submit",
+              texto: "Por fim, clique aqui para criar sua conta. Boa sorte nos estudos!",
+            },
+          ]);
+        }
+      });
+    </script>
   </body>
 </html>

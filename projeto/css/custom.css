@@ -997,7 +997,11 @@ body.dark-theme .mb-0 {
 .auth-page {
   min-height: 100vh;
   background:
-    radial-gradient(circle at 8% 12%, rgba(17, 173, 181, 0.12), transparent 28rem),
+    radial-gradient(
+      circle at 8% 12%,
+      rgba(17, 173, 181, 0.12),
+      transparent 28rem
+    ),
     linear-gradient(145deg, #f2f6ff, #f8fbff 52%, #eef9fa);
   color: var(--dark-color);
 }
@@ -1050,7 +1054,12 @@ body.dark-theme .mb-0 {
   justify-content: center;
   min-height: 34rem;
   padding: clamp(2rem, 5vw, 3.75rem);
-  background: linear-gradient(145deg, var(--primary-color), var(--secondary-color) 58%, var(--accent-color));
+  background: linear-gradient(
+    145deg,
+    var(--primary-color),
+    var(--secondary-color) 58%,
+    var(--accent-color)
+  );
   color: #ffffff;
 }
 
@@ -1439,7 +1448,11 @@ body.dark-theme .btn-warning {
 
 body.dark-theme .auth-page {
   background:
-    radial-gradient(circle at 8% 12%, rgba(17, 173, 181, 0.15), transparent 28rem),
+    radial-gradient(
+      circle at 8% 12%,
+      rgba(17, 173, 181, 0.15),
+      transparent 28rem
+    ),
     linear-gradient(145deg, #121a2a, #19263a 52%, #142b35);
   color: #e8edf7;
 }
@@ -2068,4 +2081,65 @@ body.dark-theme .db-assessment-link:hover,
 body.dark-theme .db-material-link:hover {
   background: #27466e;
   color: #ffffff;
+}
+
+.botao-ajuda {
+  z-index: 1050;
+  transition:
+    top 0.2s ease,
+    left 0.2s ease;
+  border-radius: 25%;
+}
+
+.botao-ajuda.posicao-padrao {
+  position: fixed;
+  bottom: 90px; /* empilha acima do back-to-top */
+  right: 20px;
+}
+
+.banner-ajuda {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1060; /* acima da navbar sticky-top */
+  background: var(--bs-body-bg, #fff);
+  color: var(--bs-body-color, #000);
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.15);
+  padding: 1rem 0;
+  animation: slide-down 0.2s ease-out;
+}
+
+@keyframes slide-down {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 576px) {
+  .banner-ajuda-conteudo ul {
+    flex-direction: column;
+    gap: 0.5rem !important;
+  }
+}
+.balao-tour {
+  z-index: 1070;
+  max-width: 280px;
+  background: var(--bs-body-bg, #fff);
+  color: var(--bs-body-color, #000);
+  border-radius: 0.5rem;
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.25);
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+}
+
+.tour-destacado {
+  outline: 3px solid #0d6efd;
+  outline-offset: 2px;
+  border-radius: 0.25rem;
+  position: relative;
+  z-index: 1065;
 }

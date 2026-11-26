@@ -135,5 +135,37 @@ renderPortalStart('Meu aprendizado', 'usuario', $usuario['nome']);
       </ul>
     <?php endif; ?>
   </section>
+
+
+      <script src="js/main.js"></script>
+  <?php include __DIR__ . '/ajuda_partial.php'; ?>
+  <script src="js/ajuda.js"></script>
+</div>
+<?php renderPortalEnd(); ?>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const parametros = new URLSearchParams(window.location.search);
+      if (parametros.get("ajuda") === "cursos") {
+        iniciarTourAjuda([
+          <?php if ($modulos !== []): ?>
+          {
+            seletor: ".dashboard-open-module",
+            texto: "Clique em \"Abrir módulo\" para começar ou continuar uma aula.",
+          },
+          <?php endif; ?>
+          {
+            seletor: ".dashboard-quick-links a[href='courses.html']",
+            texto: "Aqui você vê o catálogo completo de cursos disponíveis na plataforma.",
+          },
+          {
+            seletor: "#dashboard-modules-title",
+            texto: "Aqui ficam os módulos que você já começou ou pode continuar estudando.",
+          },
+        ]);
+      }
+    });
+  </script>
+</div>
+<?php renderPortalEnd(); ?>
 </div>
 <?php renderPortalEnd(); ?>
