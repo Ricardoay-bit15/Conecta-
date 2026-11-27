@@ -1,0 +1,20 @@
+﻿# Segredos e configuração local
+.env
+.env.*
+!.env.example
+*.local.php
+iniciar.ps1
+
+# Backups e dumps do banco
+*.dump
+*.sql.bak
+backup_*
+
+# Arquivos enviados por usuários (PDFs do admin)
+projeto/uploads/
+
+# Editor, sistema e logs
+.vscode/
+.idea/
+Thumbs.db
+*.log

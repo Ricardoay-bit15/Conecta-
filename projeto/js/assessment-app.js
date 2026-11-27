@@ -104,7 +104,11 @@
   feedback.setAttribute("role", "status");
   feedback.setAttribute("aria-live", "polite");
   feedback.tabIndex = -1;
-  form.append(actions, feedback);
+  const saveStatus = document.createElement("p");
+  saveStatus.className = "result-message";
+  saveStatus.setAttribute("role", "status");
+  saveStatus.setAttribute("aria-live", "polite");
+  form.append(actions, feedback, saveStatus);
   root.replaceChildren(form);
 
   form.addEventListener("submit", (event) => {
@@ -145,6 +149,10 @@
 
     submitButton.disabled = true;
     feedback.focus();
+
+    saveStatus.textContent = "Salvando seu resultado…";
+    saveStatus.classList.add("result-visible");
+    registrarTentativa(answers).then(mostrarStatusGravacao);
   });
 
   form.addEventListener("reset", () => {
@@ -163,9 +171,69 @@
       });
       feedback.textContent = "";
       feedback.classList.remove("result-visible");
+      saveStatus.textContent = "";
+      saveStatus.classList.remove("result-visible");
       submitButton.disabled = false;
     }, 0);
   });
+
+  // Identificador da avaliação no banco (gerado por importar_conteudo.sql).
+  function avaliacaoSlug() {
+    if (isQuiz) return submoduleQuiz ? `quiz:${requestedSubmoduleId}` : null;
+    return `prova:${moduleId}`;
+  }
+
+  async function registrarTentativa(answers) {
+    const slug = avaliacaoSlug();
+    if (!slug) return { estado: "ignorado" };
+    try {
+      const sessaoRes = await fetch("api_curso.php", {
+        credentials: "same-origin",
+        headers: { Accept: "application/json" },
+      });
+      const tipo = sessaoRes.headers.get("content-type") || "";
+      if (
+        !sessaoRes.ok ||
+        sessaoRes.redirected ||
+        !tipo.includes("application/json")
+      ) {
+        return { estado: "anonimo" };
+      }
+      const sessao = await sessaoRes.json();
+      const res = await fetch("api_curso.php", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { Accept: "application/json" },
+        body: new URLSearchParams({
+          csrf_token: sessao.csrf,
+          acao: "tentativa",
+          avaliacao: slug,
+          respostas: JSON.stringify(answers),
+        }),
+      });
+      const dados = await res.json().catch(() => ({}));
+      if (!res.ok) return { estado: "erro", mensagem: dados.erro };
+      return { estado: "ok", dados };
+    } catch (erro) {
+      return { estado: "erro" };
+    }
+  }
+
+  function mostrarStatusGravacao(resultado) {
+    if (resultado.estado === "ok") {
+      const { nota, aprovada } = resultado.dados;
+      saveStatus.textContent = `Resultado salvo na sua conta: nota ${nota}%${aprovada ? " · Aprovado" : ""}.`;
+    } else if (resultado.estado === "anonimo") {
+      saveStatus.textContent =
+        "Entre na sua conta para salvar seus resultados no painel.";
+    } else if (resultado.estado === "erro") {
+      saveStatus.textContent =
+        resultado.mensagem || "Não foi possível salvar o resultado agora.";
+    } else {
+      saveStatus.textContent = "";
+      saveStatus.classList.remove("result-visible");
+    }
+  }
 
   function createQuestion(question, index) {
     const fieldset = document.createElement("fieldset");

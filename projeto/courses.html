@@ -327,7 +327,28 @@
                   </section>
 
                   <!-- Documentos PDF -->
-                  <div class="border-top pt-4">
+                  <!-- Progresso da etapa (salvo no banco quando há login) -->
+                  <div
+                    id="step-progress"
+                    class="d-flex flex-wrap align-items-center justify-content-between gap-3 border rounded p-3 mb-4"
+                    hidden
+                  >
+                    <p
+                      id="step-progress-status"
+                      class="mb-0"
+                      role="status"
+                      aria-live="polite"
+                    ></p>
+                    <button
+                      type="button"
+                      id="step-complete-btn"
+                      class="btn btn-primary btn-sm"
+                    >
+                      Concluir etapa
+                    </button>
+                  </div>
+
+                  <div class="border-top pt-4" id="pdf-section">
                     <h5 class="mb-3">
                       <i class="fa fa-file-pdf text-danger me-2"></i>Documentos
                       de Estudo

@@ -11,7 +11,7 @@ if (!preg_match('/^[0-9a-f-]{36}$/i', $id)) {
 }
 
 $consulta = $banco->prepare(
-    'SELECT id, titulo, descricao, categoria FROM modulo WHERE id = :id AND ativo = TRUE'
+    'SELECT id, slug, titulo, descricao, categoria FROM modulo WHERE id = :id AND ativo = TRUE'
 );
 $consulta->execute(['id' => $id]);
 $modulo = $consulta->fetch();
@@ -96,7 +96,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $submodulosQuery = $banco->prepare(
-    'SELECT sm.id, sm.titulo, sm.url_video, sm.url_pdf, sm.ordem, '
+    'SELECT sm.id, sm.slug, sm.titulo, sm.url_video, sm.url_pdf, sm.ordem, '
     . "COALESCE(p.status, 'nao_iniciado') AS status "
     . 'FROM submodulo sm LEFT JOIN progresso p '
     . 'ON p.submodulo_id = sm.id AND p.usuario_id = :usuario_id '
@@ -165,19 +165,31 @@ renderPortalStart($modulo['titulo'], 'usuario', $usuario['nome']);
             </div>
           </div>
           <div class="col-lg-8">
+            <?php
+            $linkCurso = 'courses.html?modulo=' . rawurlencode((string) ($modulo['slug'] ?: $modulo['id']))
+                . '&submodulo=' . rawurlencode((string) ($submodulo['slug'] ?: $submodulo['id']))
+                . '&mid=' . rawurlencode((string) $modulo['id']);
+            ?>
             <section class="db-submodule-materials" aria-labelledby="materiais-<?= escapar((string) $submodulo['id']) ?>">
               <h4 id="materiais-<?= escapar((string) $submodulo['id']) ?>">Vídeos e materiais</h4>
-              <div class="db-submodule-material-links">
-                <?php if ($submodulo['url_video'] && urlHttpsValida((string) $submodulo['url_video'])): ?>
-                  <a class="btn db-material-link" href="<?= escapar($submodulo['url_video']) ?>" target="_blank" rel="noopener noreferrer">Assistir ao vídeo</a>
+              <?php if ($linkCurso !== null): ?>
+                <p>Assista ao vídeo e acesse os PDFs desta etapa sem sair da plataforma.</p>
+                <div class="db-submodule-material-links">
+                  <a class="btn db-material-link" href="<?= escapar($linkCurso) ?>">Estudar esta etapa</a>
+                </div>
+              <?php else: ?>
+                <div class="db-submodule-material-links">
+                  <?php if ($submodulo['url_video'] && urlHttpsValida((string) $submodulo['url_video'])): ?>
+                    <a class="btn db-material-link" href="<?= escapar($submodulo['url_video']) ?>" target="_blank" rel="noopener noreferrer">Assistir ao vídeo</a>
+                  <?php endif; ?>
+                  <?php if ($submodulo['url_pdf'] && urlPdfValida((string) $submodulo['url_pdf'])): ?>
+                    <a class="btn db-material-link" href="<?= escapar($submodulo['url_pdf']) ?>" target="_blank" rel="noopener noreferrer">Visualizar PDF</a>
+                    <a class="btn db-material-link" href="<?= escapar($submodulo['url_pdf']) ?>" download>Baixar PDF</a>
+                  <?php endif; ?>
+                </div>
+                <?php if ((!$submodulo['url_video'] || !urlHttpsValida((string) $submodulo['url_video'])) && (!$submodulo['url_pdf'] || !urlPdfValida((string) $submodulo['url_pdf']))): ?>
+                  <p class="text-muted mb-0">Ainda não há materiais publicados para esta etapa.</p>
                 <?php endif; ?>
-                <?php if ($submodulo['url_pdf'] && urlPdfValida((string) $submodulo['url_pdf'])): ?>
-                  <a class="btn db-material-link" href="<?= escapar($submodulo['url_pdf']) ?>" target="_blank" rel="noopener noreferrer">Visualizar PDF</a>
-                  <a class="btn db-material-link" href="<?= escapar($submodulo['url_pdf']) ?>" download>Baixar PDF</a>
-                <?php endif; ?>
-              </div>
-              <?php if ((!$submodulo['url_video'] || !urlHttpsValida((string) $submodulo['url_video'])) && (!$submodulo['url_pdf'] || !urlPdfValida((string) $submodulo['url_pdf']))): ?>
-                <p class="text-muted mb-0">Ainda não há materiais publicados para esta etapa.</p>
               <?php endif; ?>
             </section>
           </div>

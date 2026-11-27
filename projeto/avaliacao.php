@@ -10,8 +10,22 @@ if (!preg_match('/^[0-9a-f-]{36}$/i', $avaliacaoId)) {
     mostrarErroAplicacao(404);
 }
 
+// Quando o aluno chega pelo courses.html, o "Voltar" retorna ao curso.
+$origemCurso = ($_GET['origem'] ?? '') === 'curso';
+$moduloOrigem = is_string($_GET['mid'] ?? null) && preg_match('/^[0-9a-f-]{36}$/i', $_GET['mid']) === 1
+    ? $_GET['mid'] : null;
+$parametrosUrl = ['id' => $avaliacaoId];
+if ($origemCurso) {
+    $parametrosUrl['origem'] = 'curso';
+    if ($moduloOrigem !== null) {
+        $parametrosUrl['mid'] = $moduloOrigem;
+    }
+}
+$urlAvaliacao = 'avaliacao.php?' . http_build_query($parametrosUrl);
+
 $consultaAvaliacao = $banco->prepare(
     'SELECT av.id, av.nome, av.tipo, av.descricao, av.limite_tentativas, av.nota_minima, '
+    . 'av.modulo_id, av.submodulo_id, m.slug AS modulo_slug, sm.slug AS submodulo_slug, '
     . 'm.titulo AS modulo, sm.titulo AS submodulo '
     . 'FROM avaliacao av JOIN modulo m ON m.id = av.modulo_id '
     . 'LEFT JOIN submodulo sm ON sm.id = av.submodulo_id '
@@ -76,7 +90,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } elseif (array_filter($perguntas, static fn(array $p): bool => $p['tipo'] === 'discursiva') !== []) {
             $erro = 'Esta avaliação contém uma pergunta que precisa de correção manual e ainda não está disponível online.';
         } elseif ($tentativaAberta) {
-            redirecionar('avaliacao.php?id=' . rawurlencode($avaliacaoId));
+            redirecionar($urlAvaliacao);
         } elseif ($limite !== null && $numeroTentativa > $limite) {
             $erro = 'Você já utilizou o limite de tentativas desta avaliação.';
         } else {
@@ -90,7 +104,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'usuario_id' => $usuario['id'],
                     'numero_tentativa' => $numeroTentativa,
                 ]);
-                redirecionar('avaliacao.php?id=' . rawurlencode($avaliacaoId));
+                redirecionar($urlAvaliacao);
             } catch (PDOException $excecao) {
                 if ($excecao->getCode() === '23505') {
                     $erro = 'Já existe uma tentativa em andamento. Atualize a página para continuar.';
@@ -225,7 +239,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             'nota' => $nota,
                             'aprovada' => booleanoBanco($aprovada),
                         ];
-                        redirecionar('avaliacao.php?id=' . rawurlencode($avaliacaoId));
+                        redirecionar($urlAvaliacao);
                     } else {
                         $banco->rollBack();
                     }
@@ -242,48 +256,111 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-renderPortalStart($avaliacao['nome'], 'usuario', $usuario['nome']);
+$chaveModulo = (string) ($avaliacao['modulo_slug'] ?: $avaliacao['modulo_id']);
+$chaveEtapa = $avaliacao['submodulo_id'] !== null
+    ? (string) ($avaliacao['submodulo_slug'] ?: $avaliacao['submodulo_id'])
+    : null;
+if ($origemCurso) {
+    $voltarHref = 'courses.html?modulo=' . rawurlencode($chaveModulo)
+        . ($chaveEtapa !== null ? '&submodulo=' . rawurlencode($chaveEtapa) : '')
+        . ($moduloOrigem !== null ? '&mid=' . rawurlencode($moduloOrigem) : '');
+    $voltarTexto = 'Voltar ao curso';
+} else {
+    $voltarHref = 'modulo.php?id=' . rawurlencode((string) $avaliacao['modulo_id']);
+    $voltarTexto = 'Voltar ao módulo';
+}
+$temDiscursiva = array_filter($perguntas, static fn(array $p): bool => $p['tipo'] === 'discursiva') !== [];
+$notaMinimaTexto = rtrim(rtrim(number_format((float) $avaliacao['nota_minima'], 2, ',', ''), '0'), ',');
 ?>
-<p><?= escapar($avaliacao['descricao'] ?? '') ?></p>
-<p class="text-muted"><?= escapar($avaliacao['modulo']) ?><?= $avaliacao['submodulo'] ? ' · ' . escapar($avaliacao['submodulo']) : '' ?> · <?= escapar($avaliacao['tipo']) ?> · Nota mínima: <?= escapar((string) $avaliacao['nota_minima']) ?>%</p>
-<?php if ($resultado !== null): ?>
-  <div class="alert <?= $resultado['aprovada'] ? 'alert-success' : 'alert-info' ?>" role="status">
-    Resultado: <?= escapar(number_format((float) $resultado['nota'], 2, ',', '.')) ?>%.
-    <?= $resultado['aprovada'] ? 'Parabéns, você foi aprovado(a)!' : 'Continue estudando e tente novamente se ainda houver tentativas.' ?>
-  </div>
-<?php endif; ?>
-<?php if ($erro !== ''): ?><div class="alert alert-danger" role="alert"><?= escapar($erro) ?></div><?php endif; ?>
-<?php if ($perguntas === []): ?>
-  <p>Esta avaliação ainda não tem perguntas.</p>
-<?php elseif (array_filter($perguntas, static fn(array $p): bool => $p['tipo'] === 'discursiva') !== []): ?>
-  <div class="alert alert-info">Esta avaliação contém uma questão discursiva e ainda não está disponível para resposta online.</div>
-<?php elseif ($tentativaAberta): ?>
-  <p>Tentativa <?= (int) $tentativaAberta['numero_tentativa'] ?>. Responda com atenção; suas respostas serão registradas ao enviar.</p>
-  <form method="post">
-    <input type="hidden" name="csrf_token" value="<?= escapar(tokenCsrf()) ?>" />
-    <input type="hidden" name="acao" value="enviar" />
-    <?php foreach ($perguntas as $indice => $pergunta): ?>
-      <fieldset class="card card-body mb-3">
-        <legend class="h5"><?= ($indice + 1) ?>. <?= escapar($pergunta['enunciado']) ?><?= booleanoBanco($pergunta['obrigatoria']) ? ' *' : '' ?></legend>
-        <?php foreach (($alternativas[(string) $pergunta['id']] ?? []) as $opcao): ?>
-          <?php $multipla = $pergunta['tipo'] === 'multipla_selecao'; ?>
-          <div class="form-check">
-            <input class="form-check-input" id="opcao-<?= escapar((string) $opcao['id']) ?>" name="resposta[<?= escapar((string) $pergunta['id']) ?>]<?= $multipla ? '[]' : '' ?>" type="<?= $multipla ? 'checkbox' : 'radio' ?>" value="<?= escapar((string) $opcao['id']) ?>" <?= booleanoBanco($pergunta['obrigatoria']) && !$multipla ? 'required' : '' ?> />
-            <label class="form-check-label" for="opcao-<?= escapar((string) $opcao['id']) ?>"><?= escapar($opcao['texto']) ?></label>
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f7fc" />
+    <title><?= escapar($avaliacao['nome']) ?> | Conecta+</title>
+    <link rel="stylesheet" href="css/assessment.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#assessment-root">Pular para as questões</a>
+    <main class="page-shell" id="main-content">
+      <header class="page-header">
+        <a class="back-link" href="<?= escapar($voltarHref) ?>"><?= escapar($voltarTexto) ?></a>
+        <p class="eyebrow">Conecta+ · avaliação de aprendizagem</p>
+        <h1 id="assessment-title"><?= escapar($avaliacao['nome']) ?></h1>
+        <p class="module-title"><?= escapar($avaliacao['modulo']) ?><?= $avaliacao['submodulo'] ? ' · ' . escapar($avaliacao['submodulo']) : '' ?></p>
+        <span class="assessment-meta"><?= count($perguntas) ?> <?= count($perguntas) === 1 ? 'questão' : 'questões' ?> · nota mínima <?= escapar($notaMinimaTexto) ?>%<?= $limite !== null ? ' · até ' . $limite . ($limite === 1 ? ' tentativa' : ' tentativas') : '' ?></span>
+      </header>
+      <?php if (($avaliacao['descricao'] ?? '') !== ''): ?>
+        <p class="assessment-notice"><?= escapar($avaliacao['descricao']) ?></p>
+      <?php endif; ?>
+      <div id="assessment-root" role="region" aria-label="Questões da avaliação">
+        <?php if ($resultado !== null): ?>
+          <p class="result-message result-visible" role="status">
+            Resultado: <?= escapar(number_format((float) $resultado['nota'], 2, ',', '.')) ?>%.
+            <?= $resultado['aprovada'] ? 'Parabéns, você foi aprovado(a)!' : 'Continue estudando e tente novamente se ainda houver tentativas.' ?>
+          </p>
+          <div class="form-actions">
+            <a class="button button-secondary" href="<?= escapar($voltarHref) ?>"><?= escapar($voltarTexto) ?></a>
           </div>
-        <?php endforeach; ?>
-      </fieldset>
-    <?php endforeach; ?>
-    <button class="btn btn-primary" type="submit">Enviar respostas</button>
-  </form>
-<?php elseif ($limite !== null && $numeroTentativa > $limite): ?>
-  <p>Você já utilizou o limite de tentativas desta avaliação.</p>
-<?php else: ?>
-  <p>Ao iniciar, será registrada uma tentativa. As perguntas obrigatórias precisam ser respondidas antes do envio.</p>
-  <form method="post">
-    <input type="hidden" name="csrf_token" value="<?= escapar(tokenCsrf()) ?>" />
-    <input type="hidden" name="acao" value="iniciar" />
-    <button class="btn btn-primary" type="submit">Iniciar avaliação</button>
-  </form>
-<?php endif; ?>
-<?php renderPortalEnd(); ?>
+        <?php endif; ?>
+        <?php if ($erro !== ''): ?>
+          <p class="result-message result-visible" role="alert"><?= escapar($erro) ?></p>
+        <?php endif; ?>
+        <?php if ($perguntas === []): ?>
+          <p class="assessment-notice">Esta avaliação ainda não tem perguntas.</p>
+        <?php elseif ($temDiscursiva): ?>
+          <p class="assessment-notice">Esta avaliação contém uma questão discursiva e ainda não está disponível para resposta online.</p>
+        <?php elseif ($tentativaAberta): ?>
+          <p class="assessment-notice">Tentativa <?= (int) $tentativaAberta['numero_tentativa'] ?>. Responda com atenção; suas respostas serão registradas ao enviar.</p>
+          <form method="post">
+            <input type="hidden" name="csrf_token" value="<?= escapar(tokenCsrf()) ?>" />
+            <input type="hidden" name="acao" value="enviar" />
+            <div class="question-list">
+              <?php foreach ($perguntas as $indice => $pergunta): ?>
+                <?php
+                $multipla = $pergunta['tipo'] === 'multipla_selecao';
+                $obrigatoria = booleanoBanco($pergunta['obrigatoria']);
+                ?>
+                <fieldset class="question">
+                  <legend>
+                    <span class="question-number"><?= $indice + 1 ?></span>
+                    <span><?= escapar($pergunta['enunciado']) ?><?= $obrigatoria ? ' *' : '' ?><?= $multipla ? ' (marque todas as corretas)' : '' ?></span>
+                  </legend>
+                  <div class="options">
+                    <?php foreach (($alternativas[(string) $pergunta['id']] ?? []) as $posicao => $opcao): ?>
+                      <label class="option">
+                        <input
+                          name="resposta[<?= escapar((string) $pergunta['id']) ?>]<?= $multipla ? '[]' : '' ?>"
+                          type="<?= $multipla ? 'checkbox' : 'radio' ?>"
+                          value="<?= escapar((string) $opcao['id']) ?>"
+                          <?= $obrigatoria && !$multipla ? 'required' : '' ?>
+                        />
+                        <span class="option-marker"><?= chr(65 + ($posicao % 26)) ?>.</span>
+                        <span><?= escapar($opcao['texto']) ?></span>
+                      </label>
+                    <?php endforeach; ?>
+                  </div>
+                </fieldset>
+              <?php endforeach; ?>
+            </div>
+            <div class="form-actions">
+              <button class="button button-primary" type="submit">Enviar respostas</button>
+            </div>
+          </form>
+        <?php elseif ($limite !== null && $numeroTentativa > $limite): ?>
+          <p class="assessment-notice">Você já utilizou o limite de tentativas desta avaliação.</p>
+        <?php else: ?>
+          <p class="assessment-notice">Ao iniciar, será registrada uma tentativa. As perguntas obrigatórias precisam ser respondidas antes do envio.</p>
+          <form method="post">
+            <input type="hidden" name="csrf_token" value="<?= escapar(tokenCsrf()) ?>" />
+            <input type="hidden" name="acao" value="iniciar" />
+            <div class="form-actions">
+              <button class="button button-primary" type="submit"><?= $resultado !== null ? 'Fazer novamente' : 'Iniciar avaliação' ?></button>
+            </div>
+          </form>
+        <?php endif; ?>
+      </div>
+    </main>
+  </body>
+</html>

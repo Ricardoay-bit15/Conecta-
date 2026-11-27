@@ -475,9 +475,9 @@
           <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="${delay}s">
             <div class="card border-0 shadow-sm h-100 module-card">
               <div class="card-body p-4 text-center">
-                <div style="font-size: 3rem; margin-bottom: 1rem">${module.icon}</div>
-                <h5 class="card-title mb-2">${module.name}</h5>
-                <p class="card-text text-muted small mb-3">${module.description}</p>
+                <div style="font-size: 3rem; margin-bottom: 1rem">${esc(module.icon)}</div>
+                <h5 class="card-title mb-2">${esc(module.name)}</h5>
+                <p class="card-text text-muted small mb-3">${esc(module.description)}</p>
                 <button type="button" class="btn btn-primary btn-sm" onclick="openModule('${module.id}', this)">
                   Explorar <i class="fa fa-arrow-right ms-1"></i>
                 </button>
@@ -521,9 +521,9 @@
       card.innerHTML = `
             <div class="card border-0 shadow-sm h-100">
               <div class="card-body p-4 text-center">
-                <div style="font-size: 3rem; margin-bottom: 1rem">${module.icon}</div>
-                <h5 class="card-title mb-2">${module.name}</h5>
-                <p class="card-text text-muted small mb-3">${module.description}</p>
+                <div style="font-size: 3rem; margin-bottom: 1rem">${esc(module.icon)}</div>
+                <h5 class="card-title mb-2">${esc(module.name)}</h5>
+                <p class="card-text text-muted small mb-3">${esc(module.description)}</p>
                 <button type="button" class="btn btn-primary btn-sm" onclick="window.location.href='courses.html#category-${module.category}'">
                   Ver Curso <i class="fa fa-arrow-right ms-1"></i>
                 </button>
@@ -555,7 +555,7 @@
               class="list-group-item list-group-item-action border-0 text-start submodule-item ${currentSubmoduleId === submodule.id ? "active" : ""}"
               aria-pressed="${currentSubmoduleId === submodule.id}"
               onclick="selectSubmodule('${moduleId}', '${submodule.id}', event)">
-              ${submodule.title}
+              ${esc(submodule.title)}${sessaoCurso && sessaoCurso.progresso[submodule.id] === "concluido" ? ' <span class="ms-1 text-success" aria-label="etapa concluída">✓</span>' : ""}
             </button>
           `;
       ul.appendChild(li);
@@ -631,71 +631,89 @@
     const submodule = module.submodules.find((s) => s.id === submoduleId);
 
     if (submodule) {
-      const quiz = window.CONECTA_SUBMODULE_QUIZZES?.[submodule.id];
+      // Quiz da etapa e prova do módulo (mesma tela do banco: avaliacao.php)
+      const quizInfo = infoQuiz(module, submodule);
       const quizPanel = document.getElementById("submodule-quiz-panel");
       const quizMeta = document.getElementById("submodule-quiz-meta");
       const quizLink = document.getElementById("submodule-quiz-link");
       if (quizPanel && quizMeta && quizLink) {
-        quizPanel.hidden = !quiz || quiz.questions.length === 0;
-        if (quiz && quiz.questions.length > 0) {
-          quizMeta.textContent = `${quiz.questions.length} questões para ${quiz.submoduleTitle}.`;
-          quizLink.href = `assessment.html?tipo=quiz&modulo=${encodeURIComponent(module.id)}&submodulo=${encodeURIComponent(submodule.id)}`;
-          quizLink.textContent = `Iniciar quiz · ${quiz.questions.length} questões`;
+        quizPanel.hidden = !quizInfo;
+        if (quizInfo) {
+          quizMeta.textContent = `${quizInfo.total} questões para ${submodule.title}.`;
+          quizLink.href = quizInfo.href;
+          quizLink.textContent = `Iniciar quiz · ${quizInfo.total} questões`;
           quizLink.setAttribute(
             "aria-label",
-            `Iniciar quiz de ${quiz.submoduleTitle}, com ${quiz.questions.length} questões`,
+            `Iniciar quiz de ${submodule.title}, com ${quizInfo.total} questões`,
           );
         }
       }
 
-      const moduleQuestions =
-        window.CONECTA_ASSESSMENTS?.modules?.[module.id]?.avaliacao;
+      const provaInfo = infoProva(module);
       const assessmentPanel = document.getElementById(
         "module-assessment-panel",
       );
       const assessmentMeta = document.getElementById("module-assessment-meta");
       const assessmentLink = document.getElementById("module-assessment-link");
       if (assessmentPanel && assessmentMeta && assessmentLink) {
-        assessmentPanel.hidden =
-          !Array.isArray(moduleQuestions) || moduleQuestions.length === 0;
-        if (Array.isArray(moduleQuestions) && moduleQuestions.length > 0) {
-          assessmentMeta.textContent = `${moduleQuestions.length} questões sobre o conteúdo deste módulo.`;
-          assessmentLink.href = `assessment.html?tipo=prova&modulo=${encodeURIComponent(module.id)}`;
+        assessmentPanel.hidden = !provaInfo;
+        if (provaInfo) {
+          assessmentMeta.textContent = `${provaInfo.total} questões sobre o conteúdo deste módulo.`;
+          assessmentLink.href = provaInfo.href;
           assessmentLink.setAttribute(
             "aria-label",
-            `Iniciar prova do módulo ${module.name}, com ${moduleQuestions.length} questões`,
+            `Iniciar prova do módulo ${module.name}, com ${provaInfo.total} questões`,
           );
         }
       }
 
-      const normalizedPdfUrl = submodule.pdfUrl.startsWith("/")
-        ? submodule.pdfUrl.slice(1)
-        : submodule.pdfUrl;
-      const pdfFileName = normalizedPdfUrl.split("/").pop() || "document.pdf";
-
+      // Vídeo (opcional): o título da etapa fica sempre visível
       document.getElementById("submodule-title").textContent = submodule.title;
       const videoSection = document.getElementById("video-section");
       const videoFrame = document.getElementById("video-frame");
       const videoCredit = document.getElementById("video-credit");
       const videoOpenLink = document.getElementById("video-open-link");
+      const videoBox = videoFrame.parentElement;
 
+      videoSection.hidden = false;
       if (submodule.videoUrl) {
-        videoSection.hidden = false;
+        videoBox.hidden = false;
         videoFrame.src = submodule.videoUrl;
         videoFrame.title = `Videoaula: ${submodule.title}`;
-        videoCredit.textContent = submodule.videoCredit;
-        videoOpenLink.href = submodule.videoWatchUrl;
       } else {
         videoFrame.removeAttribute("src");
-        videoSection.hidden = true;
+        videoBox.hidden = true;
+      }
+      videoCredit.textContent = submodule.videoCredit || "";
+      videoCredit.hidden = !submodule.videoCredit;
+      if (submodule.videoWatchUrl) {
+        videoOpenLink.hidden = false;
+        videoOpenLink.href = submodule.videoWatchUrl;
+        videoOpenLink.textContent = /youtube\.com|youtu\.be/.test(
+          submodule.videoWatchUrl,
+        )
+          ? "Abrir vídeo no YouTube"
+          : "Abrir vídeo";
+      } else {
+        videoOpenLink.hidden = true;
       }
 
-      const pdfDownloadBtn = document.getElementById("pdf-download-btn");
-      const pdfViewBtn = document.getElementById("pdf-view-btn");
-      pdfDownloadBtn.href = normalizedPdfUrl;
-      pdfDownloadBtn.download = pdfFileName;
-      if (pdfViewBtn) {
-        pdfViewBtn.href = normalizedPdfUrl;
+      // PDF (opcional)
+      const pdfSection = document.getElementById("pdf-section");
+      const rawPdfUrl = submodule.pdfUrl || "";
+      if (pdfSection) pdfSection.hidden = !rawPdfUrl;
+      if (rawPdfUrl) {
+        const normalizedPdfUrl = rawPdfUrl.startsWith("/")
+          ? rawPdfUrl.slice(1)
+          : rawPdfUrl;
+        const pdfFileName = normalizedPdfUrl.split("/").pop() || "document.pdf";
+        const pdfDownloadBtn = document.getElementById("pdf-download-btn");
+        const pdfViewBtn = document.getElementById("pdf-view-btn");
+        pdfDownloadBtn.href = normalizedPdfUrl;
+        pdfDownloadBtn.download = pdfFileName;
+        if (pdfViewBtn) {
+          pdfViewBtn.href = normalizedPdfUrl;
+        }
       }
 
       // Atualizar descrição do recomendado
@@ -703,11 +721,18 @@
         document.getElementById("featured-rec-description").textContent =
           `Este é um submódulo recomendado para iniciar seus estudos!`;
       }
+
+      aoAbrirEtapa(module.id, submodule.id);
     }
   }
 
   // Voltar à lista
   function goBackToList() {
+    if (origemModuloId) {
+      window.location.href = `modulo.php?id=${encodeURIComponent(origemModuloId)}`;
+      return;
+    }
+
     const listSection = document.getElementById("modules-list-section");
     const detailSection = document.getElementById("module-detail-section");
 
@@ -753,17 +778,230 @@
     descEl.textContent = module.description;
   }
 
+  // ---- Integração com o banco: login, progresso e origem (modulo.php) ----
+  const API_CURSO = "api_curso.php";
+  const parametrosPagina = new URLSearchParams(window.location.search);
+  const origemParam = parametrosPagina.get("mid") || "";
+  // Só aceita um UUID: o botão Voltar leva a modulo.php?id=<uuid>.
+  const origemModuloId = /^[0-9a-f-]{36}$/i.test(origemParam)
+    ? origemParam
+    : null;
+  let sessaoCurso = null; // { csrf, progresso } ou null (sem login)
+  let sessaoCursoCarregada = false;
+  let sessaoCursoPromessa = null;
+
+  function esc(texto) {
+    return String(texto ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  // Módulos, etapas, quizzes e provas publicados no banco (api_modulos.php).
+  // Sem o servidor PHP, continua valendo o coursesData estático acima.
+  let modulosDoBanco = false;
+
+  function carregarModulosDoBanco() {
+    const temAreaDeCursos = [
+      "modules-sections-container",
+      "popular-courses-grid",
+      "featured-title",
+    ].some((id) => document.getElementById(id));
+    if (!temAreaDeCursos) return Promise.resolve(false);
+
+    return fetch("api_modulos.php", { headers: { Accept: "application/json" } })
+      .then((res) => {
+        const tipo = res.headers.get("content-type") || "";
+        return res.ok && tipo.includes("application/json") ? res.json() : null;
+      })
+      .then((dados) => {
+        if (dados && Array.isArray(dados.modules) && dados.modules.length > 0) {
+          coursesData.modules = dados.modules;
+          coursesData.featured = dados.featured;
+          modulosDoBanco = true;
+        }
+        return modulosDoBanco;
+      })
+      .catch(() => false);
+  }
+
+  function linkAvaliacao(id) {
+    const params = new URLSearchParams({ id, origem: "curso" });
+    if (origemModuloId) params.set("mid", origemModuloId);
+    return `avaliacao.php?${params.toString()}`;
+  }
+
+  function infoQuiz(courseModule, courseSubmodule) {
+    if (modulosDoBanco) {
+      const quiz = courseSubmodule.quiz;
+      return quiz && quiz.total > 0
+        ? { total: quiz.total, href: linkAvaliacao(quiz.id) }
+        : null;
+    }
+    const quiz = window.CONECTA_SUBMODULE_QUIZZES?.[courseSubmodule.id];
+    if (!quiz || quiz.questions.length === 0) return null;
+    return {
+      total: quiz.questions.length,
+      href: `assessment.html?tipo=quiz&modulo=${encodeURIComponent(courseModule.id)}&submodulo=${encodeURIComponent(courseSubmodule.id)}`,
+    };
+  }
+
+  function infoProva(courseModule) {
+    if (modulosDoBanco) {
+      const prova = courseModule.prova;
+      return prova && prova.total > 0
+        ? { total: prova.total, href: linkAvaliacao(prova.id) }
+        : null;
+    }
+    const perguntas =
+      window.CONECTA_ASSESSMENTS?.modules?.[courseModule.id]?.avaliacao;
+    if (!Array.isArray(perguntas) || perguntas.length === 0) return null;
+    return {
+      total: perguntas.length,
+      href: `assessment.html?tipo=prova&modulo=${encodeURIComponent(courseModule.id)}`,
+    };
+  }
+
+  // Link direto para uma etapa: courses.html?modulo=<id>&submodulo=<id>
+  function abrirEtapaDoLink() {
+    const params = new URLSearchParams(window.location.search);
+    const courseModule = coursesData.modules.find(
+      (m) => m.id === params.get("modulo"),
+    );
+    if (!courseModule) return;
+
+    openModule(courseModule.id);
+
+    const courseSubmodule = courseModule.submodules.find(
+      (s) => s.id === params.get("submodulo"),
+    );
+    if (courseSubmodule) {
+      currentSubmoduleId = courseSubmodule.id;
+      renderSubmodulesList(courseModule.id);
+      loadSubmoduleContent(courseModule.id, courseSubmodule.id);
+    }
+  }
+
+  function carregarSessaoCurso() {
+    if (!sessaoCursoPromessa) {
+      sessaoCursoPromessa = fetch(API_CURSO, {
+        credentials: "same-origin",
+        headers: { Accept: "application/json" },
+      })
+        .then((res) => {
+          const tipo = res.headers.get("content-type") || "";
+          if (!res.ok || res.redirected || !tipo.includes("application/json")) {
+            return null;
+          }
+          return res.json();
+        })
+        .catch(() => null)
+        .then((dados) => {
+          sessaoCurso = dados && dados.csrf ? dados : null;
+          sessaoCursoCarregada = true;
+          return sessaoCurso;
+        });
+    }
+    return sessaoCursoPromessa;
+  }
+
+  function atualizarPainelEtapa(moduleId, submoduleId) {
+    const painel = document.getElementById("step-progress");
+    const statusEl = document.getElementById("step-progress-status");
+    const botao = document.getElementById("step-complete-btn");
+    if (!painel || !statusEl || !botao) return;
+
+    if (!sessaoCursoCarregada) {
+      painel.hidden = true;
+      return;
+    }
+    painel.hidden = false;
+
+    if (!sessaoCurso) {
+      statusEl.textContent =
+        "Entre na sua conta para salvar seu progresso nesta etapa.";
+      botao.hidden = true;
+      return;
+    }
+
+    const rotulos = {
+      nao_iniciado: "Não iniciada",
+      em_andamento: "Em andamento",
+      concluido: "Concluída",
+    };
+    const status = sessaoCurso.progresso[submoduleId] || "nao_iniciado";
+    statusEl.textContent = `Status da etapa: ${rotulos[status] || rotulos.nao_iniciado}`;
+    botao.hidden = status === "concluido";
+    botao.disabled = false;
+    botao.onclick = () => concluirEtapa(moduleId, submoduleId);
+  }
+
+  function enviarProgresso(moduleId, submoduleId, acao) {
+    if (!sessaoCurso) return Promise.resolve(null);
+    const corpo = new URLSearchParams({
+      csrf_token: sessaoCurso.csrf,
+      acao: "progresso",
+      modulo: moduleId,
+      submodulo: submoduleId,
+      status: acao,
+    });
+    return fetch(API_CURSO, {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { Accept: "application/json" },
+      body: corpo,
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((dados) => {
+        if (dados && dados.status) {
+          sessaoCurso.progresso[submoduleId] = dados.status;
+          if (currentModuleId === moduleId) renderSubmodulesList(moduleId);
+          if (currentSubmoduleId === submoduleId) {
+            atualizarPainelEtapa(moduleId, submoduleId);
+          }
+        }
+        return dados;
+      })
+      .catch(() => null);
+  }
+
+  function concluirEtapa(moduleId, submoduleId) {
+    const botao = document.getElementById("step-complete-btn");
+    if (botao) botao.disabled = true;
+    enviarProgresso(moduleId, submoduleId, "concluir").then((dados) => {
+      if (!dados && botao) botao.disabled = false;
+    });
+  }
+
+  function aoAbrirEtapa(moduleId, submoduleId) {
+    atualizarPainelEtapa(moduleId, submoduleId);
+    carregarSessaoCurso().then((sessao) => {
+      // Ignora se o aluno já trocou de etapa enquanto a sessão carregava.
+      if (currentSubmoduleId !== submoduleId) return;
+      if (currentModuleId === moduleId) renderSubmodulesList(moduleId);
+      atualizarPainelEtapa(moduleId, submoduleId);
+      if (sessao && !sessao.progresso[submoduleId]) {
+        enviarProgresso(moduleId, submoduleId, "iniciar");
+      }
+    });
+  }
+
   // Expose page actions for inline onclick handlers
   window.openModule = openModule;
   window.selectSubmodule = selectSubmodule;
   window.goBackToList = goBackToList;
   window.openFeatured = openFeatured;
 
-  // Inicializar página
+  // Inicializar página (usa os módulos do banco quando disponíveis)
   document.addEventListener("DOMContentLoaded", function () {
-    renderFeaturedCard();
-    renderModulesList();
-    renderPopularCourses();
+    carregarModulosDoBanco().then(function () {
+      renderFeaturedCard();
+      renderModulesList();
+      renderPopularCourses();
+      abrirEtapaDoLink();
+    });
   });
 
   // Auto-initialize on DOMContentLoaded if we're on courses page
@@ -775,6 +1013,7 @@
       window.initCoursesPage();
     }
   });
+
   // Dropdown on mouse hover
   const $dropdown = $(".dropdown");
   const $dropdownToggle = $(".dropdown-toggle");
