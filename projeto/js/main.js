@@ -11,7 +11,9 @@
     }, 1);
   };
   spinner();
-  new WOW().init();
+  if (typeof WOW !== "undefined") {
+    new WOW().init();
+  }
 
   // Sticky Navbar
   $(window).scroll(function () {
@@ -1066,49 +1068,53 @@
 
   // Header carousel
   const $headerCarousel = $(".header-carousel");
-  $headerCarousel.owlCarousel({
-    autoplay: false,
-    smartSpeed: 1500,
-    items: 1,
-    dots: false,
-    loop: false,
-    nav: true,
-    navElement: "button",
-    navText: [
-      '<i class="bi bi-chevron-left" aria-hidden="true"></i>',
-      '<i class="bi bi-chevron-right" aria-hidden="true"></i>',
-    ],
-  });
-  $headerCarousel.find(".owl-prev").removeAttr("role").attr({
-    type: "button",
-    "aria-label": "Slide anterior",
-  });
-  $headerCarousel.find(".owl-next").removeAttr("role").attr({
-    type: "button",
-    "aria-label": "Próximo slide",
-  });
+  if (typeof $.fn.owlCarousel !== "undefined") {
+    $headerCarousel.owlCarousel({
+      autoplay: false,
+      smartSpeed: 1500,
+      items: 1,
+      dots: false,
+      loop: false,
+      nav: true,
+      navElement: "button",
+      navText: [
+        '<i class="bi bi-chevron-left" aria-hidden="true"></i>',
+        '<i class="bi bi-chevron-right" aria-hidden="true"></i>',
+      ],
+    });
+    $headerCarousel.find(".owl-prev").removeAttr("role").attr({
+      type: "button",
+      "aria-label": "Slide anterior",
+    });
+    $headerCarousel.find(".owl-next").removeAttr("role").attr({
+      type: "button",
+      "aria-label": "Próximo slide",
+    });
+  }
 
   // Testimonials carousel
-  $(".testimonial-carousel").owlCarousel({
-    autoplay: true,
-    smartSpeed: 1000,
-    center: true,
-    margin: 24,
-    dots: true,
-    loop: true,
-    nav: false,
-    responsive: {
-      0: {
-        items: 1,
+  if (typeof $.fn.owlCarousel !== "undefined") {
+    $(".testimonial-carousel").owlCarousel({
+      autoplay: true,
+      smartSpeed: 1000,
+      center: true,
+      margin: 24,
+      dots: true,
+      loop: true,
+      nav: false,
+      responsive: {
+        0: {
+          items: 1,
+        },
+        768: {
+          items: 2,
+        },
+        992: {
+          items: 3,
+        },
       },
-      768: {
-        items: 2,
-      },
-      992: {
-        items: 3,
-      },
-    },
-  });
+    });
+  }
 })(jQuery);
 
 document.addEventListener("DOMContentLoaded", function () {
