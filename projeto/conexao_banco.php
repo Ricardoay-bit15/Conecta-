@@ -1,6 +1,11 @@
 <?php
 declare(strict_types=1);
 
+// Em ambiente local, carrega as variáveis de um arquivo que NÃO vai pro GitHub
+if (file_exists(__DIR__ . '/config.local.php')) {
+	require __DIR__ . '/config.local.php';
+}
+
 function conectarBanco(): PDO
 {
 	static $conexao = null;
@@ -23,7 +28,7 @@ function conectarBanco(): PDO
 		throw new RuntimeException('DB_PORT deve ser uma porta válida.');
 	}
 
-	$dsn = sprintf('pgsql:host=%s;port=%s;dbname=%s', $host, $porta, $nome);
+	$dsn = sprintf('pgsql:host=%s;port=%s;dbname=%s;sslmode=require', $host, $porta, $nome);
 	$conexao = new PDO($dsn, $usuario, $senha, [
 		PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
 		PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
