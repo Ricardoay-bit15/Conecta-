@@ -60,6 +60,7 @@ renderPortalStart('Meu aprendizado', 'usuario', $usuario['nome']);
     <nav class="dashboard-quick-links" aria-label="Ações rápidas">
       <a class="btn btn-primary" href="courses.html">Ver cursos</a>
       <a class="btn btn-outline-primary" href="perfil.php">Meu progresso</a>
+      <a class="btn btn-outline-primary" href="certificado.php">Meu certificado</a>
       <a class="btn btn-outline-primary" href="suporte.php?tipo=suporte">Preciso de ajuda</a>
     </nav>
   </section>
@@ -158,6 +159,23 @@ renderPortalStart('Meu aprendizado', 'usuario', $usuario['nome']);
           {
             seletor: "#dashboard-modules-title",
             texto: "Aqui ficam os módulos que você já começou ou pode continuar estudando.",
+          },
+        ]);
+      } else if (parametros.get("ajuda") === "certificado") {
+        iniciarTourAjuda([
+          {
+            seletor: "#dashboard-modules-title",
+            texto: "O certificado é liberado quando todos os módulos abaixo chegam a 100% de progresso.",
+          },
+          <?php if ($modulos !== []): ?>
+          {
+            seletor: ".dashboard-module-card .progress",
+            texto: "Essa barra mostra o quanto falta em cada módulo. Continue até todas chegarem a 100%.",
+          },
+          <?php endif; ?>
+          {
+            seletor: ".dashboard-quick-links a[href='certificado.php']",
+            texto: "Quando concluir todos os módulos, volte aqui e clique em \"Meu certificado\" para emiti-lo.",
           },
         ]);
       }

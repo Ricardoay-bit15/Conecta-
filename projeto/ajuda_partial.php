@@ -16,7 +16,7 @@
         <li><a href="cadastro.php?ajuda=criar-conta">Como criar minha conta</a></li>
         <li><a href="painel_usuario.php?ajuda=cursos">Como acessar os cursos e aulas</a></li>
         <li><a href="perfil.php?ajuda=progresso">Como acompanhar meu progresso</a></li>
-        <li><a href="#">Como emitir meu certificado</a></li>
+        <li><a href="painel_usuario.php?ajuda=certificado">Como emitir meu certificado</a></li>
         <li><a href="suporte.php?tipo=suporte">Falar com o suporte</a></li>
       </ul>
     </div>
