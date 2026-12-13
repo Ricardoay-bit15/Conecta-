@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+*.local.php
+config.local.php
+*.dump
+*.dump.*
+*.sql
+*.sql.bak
+backup_*
+projeto/uploads/
+.git/
+.gitignore
+.vscode/
+.idea/
+node_modules/
+*.log
