@@ -10,28 +10,8 @@ O fluxo de cadastro e login fica em `projeto/login.php` e usa `projeto/conexao_b
 
 No pgAdmin, crie uma base vazia chamada `conecta_plus`, conecte-se a ela, abra o Query Tool, carregue `projeto/conecta_plus_banco.sql` e execute o script uma vez. Ele cria as tabelas, índices, funções e triggers, mas não insere módulos nem outros dados iniciais. Não execute o arquivo novamente sobre a mesma base: ele não é uma migração repetível.
 
-### Preparar o PHP
-
-O PHP não está disponível no PowerShell atual (`php` não foi encontrado). Instale PHP 8 ou superior para Windows, habilite a extensão `pdo_pgsql` no `php.ini` e adicione a pasta do PHP ao `PATH`. Confirme no PowerShell:
-
-```powershell
-php -v
-php -m | findstr /I "PDO pgsql"
-```
-
-O segundo comando deve listar `PDO` e `pdo_pgsql`. Depois configure as credenciais do PostgreSQL como variáveis de ambiente, sem gravá-las no repositório. Substitua os valores de usuário e senha pelos da sua instalação:
-
-```powershell
-$env:DB_HOST = "localhost"
-$env:DB_PORT = "5432"
-$env:DB_NAME = "conecta_plus"
-$env:DB_USER = "seu_usuario"
-$env:DB_PASSWORD = "sua_senha"
-php -S 127.0.0.1:8000 -t projeto
-```
-
-Com o comando em execução, acesse `http://127.0.0.1:8000/login.php`. O Live Server não executa PHP. Em produção, publique apenas atrás de HTTPS. As senhas são armazenadas com `password_hash()` e verificadas com `password_verify()`; e-mail e nome permanecem disponíveis para autenticação e exibição.
-
 ## Vídeos dos cursos
 
 Os vídeos do YouTube precisam ser exibidos dentro de uma página servida por HTTP ou HTTPS. Abrir `courses.html` diretamente como arquivo local (`file://`) pode causar o erro 153 por falta de origem/referência para o player. Para testar apenas o site estático, execute `python -m http.server 8000 --directory projeto` na raiz do repositório e acesse `http://localhost:8000/courses.html`.
+
+Este foi um projeto para o Trabalho de Conclusão de Curso (TCC) do curso de Analise e Desenvolvimento de Sistemas da Etec Raposo Tavares, O projeto foi desenvolvido por alunos da Etec Raposo Tavares e está disponível sob a licença MIT.
